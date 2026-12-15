@@ -93,6 +93,24 @@ h1, h2, h3, h4 {
 .float-up   { animation: float-up 0.5s ease-out both; }
 .slow-zoom  { animation: slow-zoom 18s ease-in-out infinite alternate; }
 
+/* Rising background particles (hero) */
+@keyframes particle-rise {
+  0%   { transform: translateY(0) scale(1); opacity: 0; }
+  12%  { opacity: 0.9; }
+  85%  { opacity: 0.9; }
+  100% { transform: translateY(-110vh) scale(0.5); opacity: 0; }
+}
+.particle {
+  position: absolute;
+  bottom: -12px;
+  border-radius: 9999px;
+  opacity: 0;
+  animation-name: particle-rise;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  pointer-events: none;
+}
+
 /* Reusable glow + sheen utilities for primary CTAs */
 @keyframes glow-pulse {
   0%, 100% { box-shadow: 0 10px 40px rgba(255,106,26,0.45); }
@@ -160,6 +178,6 @@ h1, h2, h3, h4 {
 }
 /* Honor reduced-motion for the remaining decorative animations */
 @media (prefers-reduced-motion: reduce) {
-  .slow-zoom, .float-up, .reward-pop { animation: none !important; }
+  .slow-zoom, .float-up, .reward-pop, .particle { animation: none !important; }
   html { scroll-behavior: auto; }
 }

@@ -1,41 +1,40 @@
-import { MessageCircle, Users, Flame, Compass, ArrowRight, Linkedin } from "lucide-react";
+import { MessageCircle, ArrowRight, Linkedin } from "lucide-react";
 import { SITE, WHATSAPP_URL } from "../../lib/config";
 
 const CORAL = "#FF6F91";
 const ORANGE = "#FF8A1F";
 const AMBER = "#FFC24D";
 
-const DOORS = [
-  {
-    href: "/connect",
-    label: "Connect",
-    accent: CORAL,
-    grad: "linear-gradient(135deg, #FF6F91 0%, #FFB347 100%)",
-    icon: Users,
-    line: "Turn any gathering into a real conversation.",
-    desc: "A question game for any group, on one phone.",
-    enter: "Start the questions",
-  },
-  {
-    href: "/habits",
-    label: "Habits",
-    accent: ORANGE,
-    grad: "linear-gradient(135deg, #FF6A1A 0%, #FFB347 100%)",
-    icon: Flame,
-    line: "Become the person you are deciding to be.",
-    desc: "A 3-week sprint for two habits that matter.",
-    enter: "Begin your sprint",
-  },
-  {
-    href: "/decide",
-    label: "Decide",
-    accent: AMBER,
-    grad: "linear-gradient(135deg, #FFB347 0%, #FFD98C 100%)",
-    icon: Compass,
-    line: "Make the hard choice with a clear head.",
-    desc: "A simple way to weigh a real decision.",
-    enter: "Think it through",
-  },
+const HERO_PATHS = [
+  { href: "/connect", label: "How we communicate", accent: CORAL },
+  { href: "/habits", label: "How we build habits", accent: ORANGE },
+  { href: "/decide", label: "How we make decisions", accent: AMBER },
+];
+
+// Fixed particle field (deterministic — safe for static render)
+const PARTICLES = [
+  { left: "5%", size: 3, color: "#FF6F91", dur: 13, delay: 0 },
+  { left: "11%", size: 2, color: "#FFC24D", dur: 16, delay: 2.5 },
+  { left: "17%", size: 4, color: "#FF8A1F", dur: 11, delay: 5 },
+  { left: "23%", size: 2, color: "rgba(255,255,255,0.8)", dur: 15, delay: 1 },
+  { left: "30%", size: 3, color: "#FFC24D", dur: 12, delay: 7 },
+  { left: "37%", size: 2, color: "#FF6F91", dur: 17, delay: 3 },
+  { left: "43%", size: 4, color: "#FF8A1F", dur: 10, delay: 6 },
+  { left: "50%", size: 2, color: "rgba(255,255,255,0.75)", dur: 14, delay: 0.5 },
+  { left: "56%", size: 3, color: "#FFC24D", dur: 13, delay: 4 },
+  { left: "62%", size: 2, color: "#FF6F91", dur: 16, delay: 8 },
+  { left: "68%", size: 4, color: "#FF8A1F", dur: 11, delay: 2 },
+  { left: "74%", size: 2, color: "rgba(255,255,255,0.8)", dur: 15, delay: 5.5 },
+  { left: "80%", size: 3, color: "#FFC24D", dur: 12, delay: 1.5 },
+  { left: "86%", size: 2, color: "#FF6F91", dur: 18, delay: 6.5 },
+  { left: "92%", size: 4, color: "#FF8A1F", dur: 10, delay: 3.5 },
+  { left: "8%", size: 2, color: "#FFC24D", dur: 14, delay: 9 },
+  { left: "27%", size: 3, color: "rgba(255,255,255,0.7)", dur: 13, delay: 7.5 },
+  { left: "47%", size: 2, color: "#FF8A1F", dur: 16, delay: 4.5 },
+  { left: "65%", size: 3, color: "#FF6F91", dur: 12, delay: 10 },
+  { left: "83%", size: 2, color: "#FFC24D", dur: 15, delay: 2.2 },
+  { left: "35%", size: 4, color: "rgba(255,255,255,0.8)", dur: 11, delay: 8.5 },
+  { left: "71%", size: 2, color: "#FF8A1F", dur: 17, delay: 5 },
 ];
 
 export default function Hub() {
@@ -53,29 +52,46 @@ export default function Hub() {
         <span className="mono-label" style={{ color: "#9A9AA8" }}>by Shani Koren</span>
       </nav>
 
-      {/* HERO — impressive Become opener with interactive moving background */}
+      {/* HERO — Become wordmark, method buttons, rising particles */}
       <section className="relative flex min-h-screen flex-col items-center justify-center px-6 text-center overflow-hidden">
-        <div aria-hidden="true" className="absolute inset-0 slow-zoom" style={{ backgroundImage: "url('/mountain-hero.webp')", backgroundSize: "cover", backgroundPosition: "center", opacity: 0.5 }} />
-        <div aria-hidden="true" className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(12,12,17,0.72) 0%, rgba(12,12,17,0.82) 55%, #0C0C11 100%)" }} />
+        <div aria-hidden="true" className="absolute inset-0 slow-zoom" style={{ backgroundImage: "url('/mountain-hero.webp')", backgroundSize: "cover", backgroundPosition: "center", opacity: 0.55 }} />
+        <div aria-hidden="true" className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(12,12,17,0.66) 0%, rgba(12,12,17,0.80) 60%, #0C0C11 100%)" }} />
 
-        <div className="relative z-10 max-w-3xl mx-auto float-up">
-          <span className="mono-label inline-block mb-7 px-3 py-1 rounded-full"
-            style={{ border: "1px solid rgba(255,179,71,0.4)", color: "#FFB347", backgroundColor: "rgba(255,106,26,0.08)" }}>
-            Become · a platform by Shani Koren
-          </span>
-
-          <h1 className="font-black" style={{ fontFamily: "var(--font-outfit)", fontSize: "clamp(32px, 6.4vw, 62px)", lineHeight: 1.14, letterSpacing: "-0.03em" }}>
-            I turned research into simple methods you can actually use.
-            <span className="block mt-4">
-              <span style={{ color: CORAL }}>How we communicate</span>,{" "}
-              <span style={{ color: ORANGE }}>how we build habits</span>, and{" "}
-              <span style={{ color: AMBER }}>how we make decisions</span>.
-            </span>
-          </h1>
-          <p className="mono-label mt-8" style={{ color: "rgba(255,255,255,0.55)" }}>Scroll to meet me &amp; pick a path</p>
+        {/* rising particles */}
+        <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
+          {PARTICLES.map((p, i) => (
+            <span
+              key={i}
+              className="particle"
+              style={{ left: p.left, width: p.size, height: p.size, backgroundColor: p.color, boxShadow: `0 0 6px ${p.color}`, animationDuration: `${p.dur}s`, animationDelay: `${p.delay}s` }}
+            />
+          ))}
         </div>
 
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2">
+        <div className="relative z-10 w-full max-w-2xl mx-auto float-up">
+          <h1 className="font-black" style={{ fontFamily: "var(--font-outfit)", fontSize: "clamp(72px, 15vw, 150px)", lineHeight: 0.92, letterSpacing: "-0.04em", background: "linear-gradient(135deg, #FF6A1A 0%, #FFB347 50%, #FFF4E0 100%)", WebkitBackgroundClip: "text", backgroundClip: "text", WebkitTextFillColor: "transparent" }}>
+            Become
+          </h1>
+          <p className="font-black text-white mt-5 mb-9 mx-auto" style={{ fontFamily: "var(--font-outfit)", fontSize: "clamp(26px, 4.6vw, 48px)", lineHeight: 1.08, letterSpacing: "-0.02em", maxWidth: "640px" }}>
+            I turned research into simple methods you can actually use.
+          </p>
+
+          <div id="paths" className="flex flex-col gap-3.5 mx-auto" style={{ maxWidth: "500px" }}>
+            {HERO_PATHS.map((p) => (
+              <a
+                key={p.href}
+                href={p.href}
+                className="group flex items-center justify-between rounded-2xl px-6 py-4 transition-all duration-300 hover:-translate-y-0.5"
+                style={{ background: "rgba(18,18,25,0.5)", border: `1px solid ${p.accent}66`, backdropFilter: "blur(6px)" }}
+              >
+                <span className="font-black" style={{ fontFamily: "var(--font-outfit)", fontSize: "clamp(18px, 3.2vw, 24px)", color: p.accent, letterSpacing: "-0.01em" }}>{p.label}</span>
+                <ArrowRight size={20} color={p.accent} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" style={{ color: "#FFB347" }}>
             <path d="M10 4v12M4 10l6 6 6-6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
@@ -109,39 +125,6 @@ export default function Hub() {
             className="inline-flex items-center gap-2 font-semibold" style={{ color: "#FF8A1F", fontFamily: "var(--font-inter)", fontSize: 15 }}>
             <Linkedin size={17} /> Connect with me on LinkedIn
           </a>
-        </div>
-      </section>
-
-      {/* THREE DOORS */}
-      <section id="paths" className="pt-2 pb-16 px-6" style={{ backgroundColor: "#0C0C11" }} aria-label="The three paths">
-        <div className="max-w-5xl mx-auto mb-7 text-center">
-          <span className="mono-label" style={{ color: "rgba(255,255,255,0.55)" }}>Become · pick a path</span>
-        </div>
-        <div className="max-w-5xl mx-auto grid md:grid-cols-3 gap-5">
-          {DOORS.map((d) => {
-            const Icon = d.icon;
-            return (
-              <a key={d.href} href={d.href}
-                aria-label={`${d.label}. ${d.line} ${d.desc}`}
-                className="group relative rounded-3xl p-7 flex flex-col transition-all duration-300 hover:-translate-y-1.5"
-                style={{ background: "linear-gradient(160deg, #17171F 0%, #121219 100%)", border: `1px solid ${d.accent}33` }}>
-                <div aria-hidden="true" className="w-14 h-14 rounded-2xl flex items-center justify-center mb-6" style={{ background: d.grad, boxShadow: `0 10px 30px ${d.accent}40` }}>
-                  <Icon size={26} color="#0C0C11" />
-                </div>
-                <span className="mono-label mb-2" style={{ color: d.accent }}>{d.label}</span>
-                <h2 className="font-black mb-2.5" style={{ fontFamily: "var(--font-outfit)", fontSize: 24, lineHeight: 1.12, letterSpacing: "-0.02em", color: "#fff" }}>
-                  {d.line}
-                </h2>
-                <p className="text-sm leading-relaxed mb-6 flex-1" style={{ color: "#A6A6B2", fontFamily: "var(--font-inter)" }}>
-                  {d.desc}
-                </p>
-                <span className="inline-flex items-center gap-2 font-semibold" style={{ color: d.accent, fontFamily: "var(--font-inter)", fontSize: 15 }}>
-                  {d.enter}
-                  <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
-                </span>
-              </a>
-            );
-          })}
         </div>
       </section>
 
