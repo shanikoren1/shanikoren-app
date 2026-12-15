@@ -53,8 +53,37 @@ export default function Hub() {
         <span className="mono-label" style={{ color: "#9A9AA8" }}>by Shani Koren</span>
       </nav>
 
-      {/* ABOUT — personal brand (top of page) */}
-      <section className="pt-28 pb-8 px-6" style={{ backgroundColor: "#0C0C11" }}>
+      {/* HERO — impressive Become opener with interactive moving background */}
+      <section className="relative flex min-h-screen flex-col items-center justify-center px-6 text-center overflow-hidden">
+        <div aria-hidden="true" className="absolute inset-0 slow-zoom" style={{ backgroundImage: "url('/mountain-hero.webp')", backgroundSize: "cover", backgroundPosition: "center", opacity: 0.5 }} />
+        <div aria-hidden="true" className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(12,12,17,0.72) 0%, rgba(12,12,17,0.82) 55%, #0C0C11 100%)" }} />
+
+        <div className="relative z-10 max-w-3xl mx-auto float-up">
+          <span className="mono-label inline-block mb-7 px-3 py-1 rounded-full"
+            style={{ border: "1px solid rgba(255,179,71,0.4)", color: "#FFB347", backgroundColor: "rgba(255,106,26,0.08)" }}>
+            Become · a platform by Shani Koren
+          </span>
+
+          <h1 className="font-black" style={{ fontFamily: "var(--font-outfit)", fontSize: "clamp(32px, 6.4vw, 62px)", lineHeight: 1.14, letterSpacing: "-0.03em" }}>
+            I turned research into simple methods you can actually use.
+            <span className="block mt-4">
+              <span style={{ color: CORAL }}>How we communicate</span>,{" "}
+              <span style={{ color: ORANGE }}>how we build habits</span>, and{" "}
+              <span style={{ color: AMBER }}>how we make decisions</span>.
+            </span>
+          </h1>
+          <p className="mono-label mt-8" style={{ color: "rgba(255,255,255,0.55)" }}>Scroll to meet me &amp; pick a path</p>
+        </div>
+
+        <div className="absolute bottom-10 left-1/2 -translate-x-1/2">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" style={{ color: "#FFB347" }}>
+            <path d="M10 4v12M4 10l6 6 6-6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+        </div>
+      </section>
+
+      {/* ABOUT — personal brand */}
+      <section className="pt-16 pb-8 px-6" style={{ backgroundColor: "#0C0C11" }}>
         <div className="max-w-2xl mx-auto rounded-3xl p-8 sm:p-9" style={{ background: "#121219", border: "1px solid rgba(255,255,255,0.07)" }}>
           <p className="mono-label mb-4" style={{ color: "#FF8A1F" }}>About Shani Koren</p>
           <h2 className="font-black mb-5" style={{ fontFamily: "var(--font-outfit)", fontSize: "clamp(26px, 5vw, 40px)", lineHeight: 1.12, letterSpacing: "-0.02em", color: "#fff" }}>
