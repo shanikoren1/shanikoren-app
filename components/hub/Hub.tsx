@@ -127,13 +127,32 @@ export default function Hub() {
         </section>
       )}
 
-      {/* ABOUT SHANI */}
+      {/* ABOUT SHANI — personal brand */}
       <section className="py-16 px-6" style={{ backgroundColor: "#0C0C11" }}>
         <div className="max-w-2xl mx-auto rounded-3xl p-8 sm:p-10" style={{ background: "#121219", border: "1px solid rgba(255,255,255,0.07)" }}>
-          <p className="mono-label mb-4" style={{ color: "#FF8A1F" }}>About</p>
-          <p className="text-lg leading-relaxed mb-6" style={{ color: "#D4D4DC", fontFamily: "var(--font-inter)" }}>
-            I&apos;m Shani Koren, 25, studying psychology and business with a focus on marketing and entrepreneurship. I turn research on how people think and act into simple methods anyone can use. My aim is to leave the world a little better than I found it.
+          <p className="mono-label mb-4" style={{ color: "#FF8A1F" }}>About Shani Koren</p>
+          <h2 className="font-black mb-5" style={{ fontFamily: "var(--font-outfit)", fontSize: "clamp(24px, 4vw, 36px)", lineHeight: 1.15, letterSpacing: "-0.02em", color: "#fff" }}>
+            I study people. I work with AI. I build the bridge between them.
+          </h2>
+          <p className="text-lg leading-relaxed mb-5" style={{ color: "#D4D4DC", fontFamily: "var(--font-inter)" }}>
+            I&apos;m Shani Koren — a Psychology &amp; Business student at Reichman University and an AI Optimization Specialist at Taboola, working at the intersection of psychology and AI (Human-AI Interaction). I turn research on how people think and act into simple methods anyone can use.
           </p>
+          <p className="text-lg leading-relaxed mb-7" style={{ color: "#D4D4DC", fontFamily: "var(--font-inter)" }}>
+            I founded Hastandart, lead the Innovation &amp; AI events at Reichman&apos;s entrepreneurship club (RUEC), and manage a community of 1,500+ builders. My aim is to leave the world a little better than I found it.
+          </p>
+          <div className="flex flex-wrap gap-2.5 mb-8">
+            {[
+              "Human-AI Interaction",
+              "AI Optimization · Taboola",
+              "Founder · Hastandart",
+              "Innovation & AI · RUEC",
+              "B.A. Psychology & Business · Reichman",
+            ].map((role) => (
+              <span key={role} className="px-4 py-2 text-sm rounded-xl" style={{ backgroundColor: "rgba(255,138,31,0.08)", color: "#FFC24D", fontFamily: "var(--font-inter)", fontWeight: 500, border: "1px solid rgba(255,138,31,0.2)" }}>
+                {role}
+              </span>
+            ))}
+          </div>
           <a href="https://www.linkedin.com/in/shani-koren-hastandart" target="_blank" rel="noopener noreferrer"
             className="inline-flex items-center gap-2 font-semibold" style={{ color: "#FF8A1F", fontFamily: "var(--font-inter)", fontSize: 15 }}>
             <Linkedin size={17} /> Connect with me on LinkedIn

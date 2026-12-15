@@ -21,20 +21,34 @@ const spaceMono = Space_Mono({
   weight: ["400", "700"],
 });
 
-const BASE_URL = "https://community.hastandart.com";
+const BASE_URL = "https://shanikoren.com";
 
 const PLATFORM_DESC =
-  "Research on how people think and act, turned into simple methods you can use. Three paths: how we communicate, how we build habits, and how we make decisions. By Shani Koren.";
+  "Shani Koren turns research on how people think and act into simple methods you can actually use — Connect, Habits, and Decide. AI Optimization Specialist at Taboola and Psychology & Business student at Reichman University, working at the intersection of psychology and AI (Human-AI Interaction).";
 
 export const metadata: Metadata = {
-  title: `${SITE.name} · Connect, Habits, Decide`,
+  title: `Shani Koren — ${SITE.name} | Connect · Habits · Decide`,
   description: PLATFORM_DESC,
   metadataBase: new URL(BASE_URL),
+  alternates: { canonical: "/" },
+  authors: [{ name: "Shani Koren" }],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
-    title: "Become · a platform by Shani Koren",
+    title: "Shani Koren — Become",
     description: PLATFORM_DESC,
     url: BASE_URL,
-    siteName: "Become",
+    siteName: "Shani Koren",
+    locale: "en_US",
     images: [
       {
         url: "/og-image.jpg",
@@ -47,10 +61,76 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Become · a platform by Shani Koren",
+    title: "Shani Koren — Become",
     description: PLATFORM_DESC,
     images: ["/og-image.jpg"],
   },
+};
+
+// ---- GEO: structured data (Person entity + FAQ) ----
+const PERSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Shani Koren",
+  alternateName: "שני קורן",
+  url: BASE_URL,
+  email: "mailto:shanikoren11@gmail.com",
+  jobTitle: "AI Optimization Specialist",
+  description:
+    "AI Optimization Specialist at Taboola and Psychology & Business student at Reichman University, working at the intersection of psychology and AI (Human-AI Interaction). Founder of Hastandart; leads Innovation & AI events at Reichman (RUEC) and manages the 1,500+ member builders community.",
+  worksFor: { "@type": "Organization", name: "Taboola" },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Reichman University", sameAs: "https://www.runi.ac.il/en/" },
+  homeLocation: { "@type": "Place", name: "Ramat Hasharon, Israel" },
+  nationality: "Israeli",
+  knowsLanguage: ["Hebrew", "English", "Spanish"],
+  knowsAbout: [
+    "Human-AI Interaction",
+    "AI Optimization",
+    "Prompt Engineering",
+    "Generative AI",
+    "Large Language Models",
+    "Workflow Automation",
+    "Process Optimization",
+    "Data Analysis",
+    "Entrepreneurship",
+    "Community Building",
+    "Psychology",
+  ],
+  sameAs: [
+    "https://www.linkedin.com/in/shani-koren-hastandart",
+    "https://github.com/shanikoren1",
+  ],
+};
+
+const FAQ_LD = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "Who is Shani Koren?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Shani Koren is an AI Optimization Specialist at Taboola and a Psychology & Business student at Reichman University. She works at the intersection of psychology and AI (Human-AI Interaction) and is the founder of Hastandart.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What is Become?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Become is a platform by Shani Koren that turns research on how people think and act into simple methods you can use, across three paths: Connect (communication), Habits (a 3-week habit sprint), and Decide (decision-making).",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What does Shani Koren help with?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Shani helps people and businesses use AI and automation to work smarter and focus on what matters, combining psychology with hands-on AI optimization.",
+      },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -64,6 +144,14 @@ export default function RootLayout({
     >
       <head>
         <link rel="preload" as="image" href="/mountain-hero.webp" type="image/webp" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_LD) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }}
+        />
       </head>
       <body className="min-h-screen">{children}</body>
     </html>
