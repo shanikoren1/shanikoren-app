@@ -53,7 +53,7 @@ export default function Hub() {
       </nav>
 
       {/* HERO — Become wordmark, method buttons, rising particles */}
-      <section className="relative flex min-h-screen flex-col items-center justify-center px-6 text-center overflow-hidden">
+      <section className="relative flex min-h-[84vh] flex-col items-center justify-center px-6 pt-24 pb-12 text-center overflow-hidden">
         <div aria-hidden="true" className="absolute inset-0 slow-zoom" style={{ backgroundImage: "url('/mountain-hero.webp')", backgroundSize: "cover", backgroundPosition: "center", opacity: 0.55 }} />
         <div aria-hidden="true" className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(12,12,17,0.66) 0%, rgba(12,12,17,0.80) 60%, #0C0C11 100%)" }} />
 
@@ -99,7 +99,7 @@ export default function Hub() {
       </section>
 
       {/* ABOUT — personal brand */}
-      <section className="pt-16 pb-8 px-6" style={{ backgroundColor: "#0C0C11" }}>
+      <section className="pt-2 pb-8 px-6" style={{ backgroundColor: "#0C0C11" }}>
         <div className="max-w-2xl mx-auto rounded-3xl p-8 sm:p-9" style={{ background: "#121219", border: "1px solid rgba(255,255,255,0.07)" }}>
           <p className="mono-label mb-4" style={{ color: "#FF8A1F" }}>About Shani Koren</p>
           <h2 className="font-black mb-5" style={{ fontFamily: "var(--font-outfit)", fontSize: "clamp(26px, 5vw, 40px)", lineHeight: 1.12, letterSpacing: "-0.02em", color: "#fff" }}>
