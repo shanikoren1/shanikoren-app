@@ -171,7 +171,7 @@ export default function JoinFlow({ onClose, initialStep, initialFocus, initialFi
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto overscroll-contain" style={{ backgroundColor: "#0C0C11", WebkitOverflowScrolling: "touch" }}>
       <div className="sticky top-0 z-10 px-5 py-4 flex items-center justify-between"
-        style={{ backgroundColor: "rgba(12,12,17,0.85)", backdropFilter: "blur(12px)", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
+        style={{ paddingTop: "calc(16px + env(safe-area-inset-top))", backgroundColor: "rgba(12,12,17,0.85)", backdropFilter: "blur(12px)", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
         <div className="flex items-center gap-2.5">
           <img src="/logo.webp" alt="Become" width={30} height={30} className="rounded-lg" />
           <span className="font-extrabold text-white" style={{ fontFamily: "var(--font-outfit)" }}>Become</span>

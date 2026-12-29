@@ -233,7 +233,7 @@ export default function HabitsLanding() {
 
       {/* Sticky CTA (mobile) */}
       {!showJoin && (
-        <div className="fixed bottom-0 inset-x-0 z-40 p-4 sm:hidden" style={{ background: "linear-gradient(180deg, rgba(12,12,17,0) 0%, rgba(12,12,17,0.9) 40%)" }}>
+        <div className="fixed bottom-0 inset-x-0 z-40 p-4 sm:hidden" style={{ paddingBottom: "calc(16px + env(safe-area-inset-bottom))", background: "linear-gradient(180deg, rgba(12,12,17,0) 0%, rgba(12,12,17,0.9) 40%)" }}>
           {hubData ? (
             <button onClick={openHub}
               className="w-full inline-flex items-center justify-center gap-2 py-4 rounded-xl font-bold text-black"

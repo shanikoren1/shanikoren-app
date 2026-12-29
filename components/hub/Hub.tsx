@@ -2,7 +2,7 @@ import { ArrowRight, Linkedin, MessageCircle } from "lucide-react";
 import { SITE, WHATSAPP_URL, PORTRAIT } from "../../lib/config";
 import { PATHS } from "../../lib/paths";
 import Motion from "../motion/Motion";
-import { ConnectDemo, HabitsDemo, DecideDemo } from "./Demos";
+import { ConnectDemo, HabitsDemo, DecideDemo, RoomDemo } from "./Demos";
 import "./hub.css";
 
 const SCENES = [
@@ -28,6 +28,8 @@ const SCENES = [
     Demo: DecideDemo,
   },
 ];
+
+const LINKEDIN = "https://www.linkedin.com/in/shani-koren-hastandart";
 
 const ROLES = [
   ["AI Optimization", "Taboola"],
@@ -58,6 +60,7 @@ export default function Hub() {
         <a href="/" className="brand" aria-label="Become home"><img src="/logo-mark.webp" alt="" width={34} height={34} /><span>Become</span></a>
         <nav aria-label="On this page">
           <a href="#paths">The three paths</a>
+          <a href="#ai">AI for teams</a>
           <a href="#shani">Meet Shani</a>
           {WHATSAPP_URL && <a href="#community">Community</a>}
         </nav>
@@ -90,6 +93,22 @@ export default function Hub() {
 
       {/* THE CLIMB: each path rises over the one before it, and the light warms */}
       <div className="ascent">
+        {/* An anchor on a pinned panel would jump to wherever it is pinned, so it gets its own marker. */}
+        <span id="ai" className="marker" />
+        <section className="scene predawn" data-scene style={css({ "--c": "#232A52" })} aria-labelledby="ai-title">
+          <Ridge />
+          <div className="scene-in">
+            <div className="say">
+              <p className="topic">AI for teams and organizations</p>
+              <h2 id="ai-title">Let AI carry the busywork.</h2>
+              <p>I&apos;m building an AI agency. I sit with your team, find the tasks that come back every single day, and put AI to work on them.</p>
+              <p>Once you know what to hand over, you get time back for the things that matter. For me, they are these three stones.</p>
+              <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="big-go" data-magnetic>Talk to me about your team <ArrowRight size={22} aria-hidden="true" /></a>
+            </div>
+            <RoomDemo />
+          </div>
+        </section>
+
         {SCENES.map(({ id, href, title, label, body, needs, action, color, Demo }) => (
           <section key={id} className="scene" data-scene style={css({ "--c": color })} aria-labelledby={`${id}-title`}>
             <Ridge />
@@ -115,7 +134,7 @@ export default function Hub() {
               <div>
                 <h2 data-reveal>I study people. I work with AI. I build the bridge between them.</h2>
                 <p data-reveal>I&apos;m Shani Koren. I turn research on how people think and act into simple methods anyone can use.</p>
-                <a href="https://www.linkedin.com/in/shani-koren-hastandart" target="_blank" rel="noopener noreferrer" className="ink-btn" data-magnetic data-reveal>
+                <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="ink-btn" data-magnetic data-reveal>
                   <Linkedin size={18} aria-hidden="true" /> Connect with me on LinkedIn
                 </a>
               </div>

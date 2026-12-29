@@ -14,7 +14,8 @@ import { useEffect } from "react";
  *                    end before it pins (without it, nothing pins)
  *   data-progress    --p: 0 to 1 while the element travels up the screen
  *   data-reveal      fades up once, only if it starts below the fold
- *   data-lantern     --mx / --my: pointer position inside the element
+ *   data-lantern     --mx / --my: pointer position inside the element. On a touch screen the
+ *                    light crosses the sky by itself, then follows the finger
  *   data-magnetic    --dx / --dy: leans a few pixels toward the pointer
  *   a[data-door]     grows into the next page (cross-document view transition)
  */
@@ -153,8 +154,36 @@ function start() {
     document.documentElement.addEventListener("pointerleave", () => { awake = false; ember.classList.remove("lit"); }, opts);
   }
 
+  // ---- touch: the same light, without a mouse ----
+  const sky = document.querySelector<HTMLElement>("[data-lantern]");
+  let sunFrame = 0;
+  if (sky && !window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    const began = performance.now();
+    const light = (x: number, y: number) => {
+      sky.style.setProperty("--mx", `${x.toFixed(1)}px`);
+      sky.style.setProperty("--my", `${y.toFixed(1)}px`);
+    };
+    const rise = (now: number) => {
+      const t = clamp((now - began) / 3200), e = 1 - (1 - t) ** 3;
+      light(sky.offsetWidth * (0.02 + e * 0.8), window.innerHeight * (0.42 - Math.sin(e * Math.PI) * 0.16));
+      sunFrame = t < 1 ? requestAnimationFrame(rise) : 0;
+    };
+    sunFrame = requestAnimationFrame(rise);
+    const finger = (e: TouchEvent) => {
+      const r = sky.getBoundingClientRect();
+      if (r.bottom < 0) return;
+      cancelAnimationFrame(sunFrame);
+      light(e.touches[0].clientX - r.left, e.touches[0].clientY - r.top);
+    };
+    sky.addEventListener("touchstart", finger, opts);
+    sky.addEventListener("touchmove", finger, opts);
+  }
+  // iOS shows :active press states only where a touch listener exists.
+  document.addEventListener("touchstart", () => {}, opts);
+
   return () => {
     abort.abort();
+    cancelAnimationFrame(sunFrame);
     seen.disconnect();
     heights.disconnect();
     cancelAnimationFrame(scrollFrame);

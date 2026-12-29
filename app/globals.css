@@ -29,6 +29,8 @@
 * { box-sizing: border-box; }
 
 html {
+  background-color: #0C0C11; /* what iOS shows when the page bounces */
+  -webkit-tap-highlight-color: transparent;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%; /* stop iOS auto-resizing text */
 }
@@ -214,6 +216,8 @@ h1, h2, h3, h4 {
 .ember.lit { opacity: 1; }
 .ember.over::before { scale: 2.1; background: transparent; box-shadow: 0 0 0 1.5px #FFF4E0, 0 0 22px 4px rgba(255,138,31,.45); }
 
+a, button, label, input { touch-action: manipulation; }
+
 /* Scroll reveal: .waiting is added only to what is still below the fold */
 [data-reveal] { transition: opacity .7s, transform .7s cubic-bezier(.16, 1, .3, 1); }
 [data-reveal].waiting { opacity: 0; transform: translateY(36px); }
@@ -221,7 +225,7 @@ h1, h2, h3, h4 {
 /* Header shared by the path pages */
 .brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; font-family: var(--font-outfit), sans-serif; font-weight: 800; font-size: 19px; }
 .brand img { border-radius: 9px; }
-.pathnav { position: relative; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px max(4vw, 16px); }
+.pathnav { position: relative; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: calc(12px + env(safe-area-inset-top)) max(4vw, 16px, env(safe-area-inset-right)) 12px max(4vw, 16px, env(safe-area-inset-left)); }
 .pathnav nav { display: flex; gap: 4px; }
 .pathnav nav a { padding: 9px 16px; border-radius: 99px; color: #E4E0DC; font-size: 15px; font-weight: 600; line-height: 1.4; transition: background .25s, color .25s; }
 .pathnav nav a:hover { background: color-mix(in srgb, var(--c) 22%, transparent); color: #fff; }

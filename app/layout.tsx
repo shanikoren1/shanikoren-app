@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Outfit, Inter, Space_Mono } from "next/font/google";
 import "./globals.css";
 import { SITE } from "../lib/config";
@@ -26,7 +26,17 @@ const BASE_URL = "https://shanikoren.com";
 const PLATFORM_DESC =
   "Shani Koren turns research on how people think and act into simple methods you can actually use — Connect, Habits, and Decide. AI Optimization Specialist at Taboola and Psychology & Business student at Reichman University, working at the intersection of psychology and AI (Human-AI Interaction).";
 
+// Draw under the notch and the home bar; the headers and the footer add the safe-area padding.
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#0C0C11",
+};
+
 export const metadata: Metadata = {
+  icons: { icon: "/icon-192.png", apple: "/apple-touch-icon.png" },
+  appleWebApp: { capable: true, title: "Become", statusBarStyle: "black-translucent" },
   title: `Shani Koren — ${SITE.name} | Connect · Habits · Decide`,
   description: PLATFORM_DESC,
   metadataBase: new URL(BASE_URL),
