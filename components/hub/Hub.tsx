@@ -1,5 +1,5 @@
 import { ArrowRight, Linkedin, MessageCircle } from "lucide-react";
-import { SITE, WHATSAPP_URL, PORTRAIT } from "../../lib/config";
+import { SITE, WHATSAPP_URL, PORTRAIT, STAGE_PHOTO } from "../../lib/config";
 import { PATHS } from "../../lib/paths";
 import Motion from "../motion/Motion";
 import { ConnectDemo, HabitsDemo, DecideDemo, RoomDemo } from "./Demos";
@@ -157,6 +157,10 @@ export default function Hub() {
               <text x="112" y="196" textAnchor="middle">People</text>
               <text x="1082" y="196" textAnchor="middle">AI</text>
             </svg>
+
+            <figure className="stage-photo" data-progress data-reveal>
+              <img src={STAGE_PHOTO.src} alt={STAGE_PHOTO.alt} loading="lazy" />
+            </figure>
 
             <dl className="roles">
               {ROLES.map(([role, place]) => <div key={place} data-reveal><dt>{role}</dt><dd>{place}</dd></div>)}
