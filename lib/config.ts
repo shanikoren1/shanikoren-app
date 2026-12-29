@@ -22,6 +22,19 @@ export const SITE = {
 export const WHATSAPP_URL = "https://chat.whatsapp.com/Ksu4PL1OZCB9vFou2TzqyZ?mode=gi_t";
 
 /**
+ * Shani's photo for the "Meet Shani" section on the home page.
+ *   Put the file in public/ (portrait, about 1000x1250) and write its path here,
+ *   for example "/shani.jpg". While it is empty the section shows without a photo.
+ */
+export const PORTRAIT: string = "/shani.webp";
+
+/** The wide photo under "Meet Shani". */
+export const STAGE_PHOTO = {
+  src: "/shani-speaking.webp",
+  alt: "Shani on stage, speaking about AI to a full lecture hall",
+};
+
+/**
  * Atomic Habits on Spotify. Podcast (the show) comes first, audiobook second.
  */
 export const PODCAST_URL = "https://open.spotify.com/show/1IoRb7aM7p7tKObpxpf6TO";

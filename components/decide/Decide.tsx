@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ArrowRight, ArrowLeft, Plus, X, Check, Sparkles, RotateCcw, MessageCircle } from "lucide-react";
 import { evaluate, CLEAR_YES, ESSENTIALIST_NOTES, LIFE_AREAS, type DecideResult } from "../../lib/decide";
 import { SITE, WHATSAPP_URL } from "../../lib/config";
+import PathNav from "../PathNav";
 
 type Step = "decision" | "criteria" | "options" | "score" | "reveal";
 const STEPS: Step[] = ["decision", "criteria", "options", "score"];
@@ -54,15 +55,8 @@ export default function Decide() {
 
   return (
     <main className="min-h-screen" style={{ backgroundColor: BG, color: "#fff" }}>
-      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0" style={{ background: `radial-gradient(60% 50% at 50% 0%, ${AMBER}12 0%, transparent 70%)` }} />
 
-      <nav className="relative z-10 px-5 py-4 flex items-center justify-between" style={{ borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
-        <a href="/" className="flex items-center gap-2.5">
-          <img src="/logo.webp" alt="Become" width={28} height={28} className="rounded-lg" />
-          <span className="font-extrabold" style={{ fontFamily: "var(--font-outfit)" }}>Become</span>
-        </a>
-        <span className="mono-label" style={{ color: AMBER }}>Decide</span>
-      </nav>
+      <PathNav current="decide" />
 
       <div className="relative z-10 max-w-xl mx-auto px-6 pt-8 pb-24">
         {step !== "reveal" && (

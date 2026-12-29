@@ -34,7 +34,10 @@ npm run lint
 ## Architecture
 
 - `app/layout.tsx` — Outfit + Inter fonts, metadata.
-- `app/page.tsx` — landing (hero, manifesto, the loop, audiobook, CTA). Opens `JoinFlow` modal.
+- `app/page.tsx` — home hub (`components/hub/Hub.tsx` + `hub.css`): a climb from dusk to morning through the three paths, each with a working demo (`Demos.tsx`).
+- `components/motion/Motion.tsx` — all scroll, pointer and door motion, driven by `data-*` attributes. CSS defaults are the finished state.
+- `components/PathNav.tsx`, `lib/paths.ts` — shared header and the single source for the three paths.
+- `lib/config.ts` → `PORTRAIT` — set a photo path to show it in "Meet Shani".
 - `app/checkin/page.tsx` — focus-timer check-in flow.
 - `components/JoinFlow.tsx` — the multi-step survey (identity → long-term → 2-goal cap → schedule → contact → calendar+chat).
 - `components/FocusTimer.tsx` — timer ring + reward screen + confetti.
