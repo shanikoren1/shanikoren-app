@@ -110,6 +110,8 @@ const PERSON_LD = {
     "https://www.linkedin.com/in/shani-koren-hastandart",
     "https://github.com/shanikoren1",
   ],
+  // Shani founded Hastandart, an AI implementation agency with AI workshops for teams
+  affiliation: { "@type": "Organization", name: "Hastandart", url: "https://hastandart.com" },
 };
 
 const FAQ_LD = {
