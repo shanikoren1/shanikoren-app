@@ -30,6 +30,8 @@ const SCENES = [
 ];
 
 const LINKEDIN = "https://www.linkedin.com/in/shani-koren-hastandart";
+// Shani's AI agency: implementation and AI workshops for companies
+const HASTANDART_URL = "https://hastandart.com";
 
 const ROLES = [
   ["AI Optimization", "Taboola"],
@@ -103,7 +105,7 @@ export default function Hub() {
               <h2 id="ai-title">Let AI carry the busywork.</h2>
               <p>I&apos;m building an AI agency. I sit with your team, find the tasks that come back every single day, and put AI to work on them.</p>
               <p>Once you know what to hand over, you get time back for the things that matter. For me, they are these three stones.</p>
-              <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="big-go" data-magnetic>Talk to me about your team <ArrowRight size={22} aria-hidden="true" /></a>
+              <a href={HASTANDART_URL} className="big-go" data-magnetic>See how it works at Hastandart <ArrowRight size={22} aria-hidden="true" /></a>
             </div>
             <RoomDemo />
           </div>
@@ -163,7 +165,12 @@ export default function Hub() {
             </figure>
 
             <dl className="roles">
-              {ROLES.map(([role, place]) => <div key={place} data-reveal><dt>{role}</dt><dd>{place}</dd></div>)}
+              {ROLES.map(([role, place]) => (
+                <div key={place} data-reveal>
+                  <dt>{role}</dt>
+                  <dd>{place === "Hastandart" ? <a href={HASTANDART_URL}>{place}</a> : place}</dd>
+                </div>
+              ))}
             </dl>
           </div>
         </section>
