@@ -2,20 +2,20 @@
 
 @theme inline {
   /* Backgrounds — charcoal black */
-  --color-bg:            #0C0C11;
-  --color-bg-2:          #111119;
-  --color-bg-card:       #17171F;
-  --color-bg-card-2:     #1C1C26;
+  --color-bg:            #24191E;
+  --color-bg-2:          #2D1F25;
+  --color-bg-card:       #35252B;
+  --color-bg-card-2:     #3F2D33;
 
   /* Sunset accent */
-  --color-flame:         #FF6A1A;
-  --color-amber:         #FFB347;
-  --color-orange:        #FF8A1F;
+  --color-flame:         #E5835A;
+  --color-amber:         #F2B56B;
+  --color-orange:        #EDA05F;
 
   /* Text */
   --color-text-white:    #FFFFFF;
-  --color-text-muted:    #9A9AA8;
-  --color-text-subtle:   #8E8E9E;
+  --color-text-muted:    #CDBDB8;
+  --color-text-subtle:   #BFAEAB;
 
   /* Borders */
   --color-border:        rgba(255,255,255,0.07);
@@ -29,7 +29,7 @@
 * { box-sizing: border-box; }
 
 html {
-  background-color: #0C0C11; /* what iOS shows when the page bounces */
+  background-color: #24191E; /* what iOS shows when the page bounces */
   -webkit-tap-highlight-color: transparent;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%; /* stop iOS auto-resizing text */
@@ -44,7 +44,7 @@ input, textarea, select {
 input, textarea, select { scroll-margin-top: 84px; }
 
 body {
-  background-color: #0C0C11;
+  background-color: #24191E;
   color: #F4F4F6;
   font-family: var(--font-inter), 'Inter', sans-serif;
   line-height: 1.7;
@@ -59,7 +59,7 @@ h1, h2, h3, h4 {
 
 /* Sunset gradient helpers */
 .text-sunset {
-  background: linear-gradient(135deg, #FF6A1A 0%, #FFB347 100%);
+  background: linear-gradient(135deg, #E5835A 0%, #F2B56B 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -115,8 +115,8 @@ h1, h2, h3, h4 {
 
 /* Reusable glow + sheen utilities for primary CTAs */
 @keyframes glow-pulse {
-  0%, 100% { box-shadow: 0 10px 40px rgba(255,106,26,0.45); }
-  50%      { box-shadow: 0 14px 60px rgba(255,106,26,0.75); }
+  0%, 100% { box-shadow: 0 10px 40px rgba(229,131,90,0.45); }
+  50%      { box-shadow: 0 14px 60px rgba(229,131,90,0.75); }
 }
 @keyframes sheen {
   0%   { transform: translateX(-120%) skewX(-20deg); }
@@ -164,7 +164,7 @@ h1, h2, h3, h4 {
 /* Accessibility
    Clear, visible keyboard focus everywhere (keyboard + screen-reader users). */
 :focus-visible {
-  outline: 3px solid #FFB347;
+  outline: 3px solid #F2B56B;
   outline-offset: 2px;
   border-radius: 6px;
 }
@@ -210,11 +210,11 @@ h1, h2, h3, h4 {
 }
 .ember::before {
   content: ""; position: absolute; inset: 0; border-radius: 50%;
-  background: #FFF4E0; box-shadow: 0 0 0 4px rgba(255,138,31,.55), 0 0 26px 8px rgba(255,138,31,.5);
+  background: #FFF4E0; box-shadow: 0 0 0 4px rgba(237,160,95,.55), 0 0 26px 8px rgba(237,160,95,.5);
   scale: .5; transition: scale .3s cubic-bezier(.34, 1.5, .64, 1), opacity .3s;
 }
 .ember.lit { opacity: 1; }
-.ember.over::before { scale: 2.1; background: transparent; box-shadow: 0 0 0 1.5px #FFF4E0, 0 0 22px 4px rgba(255,138,31,.45); }
+.ember.over::before { scale: 2.1; background: transparent; box-shadow: 0 0 0 1.5px #FFF4E0, 0 0 22px 4px rgba(237,160,95,.45); }
 
 a, button, label, input { touch-action: manipulation; }
 
@@ -229,7 +229,7 @@ a, button, label, input { touch-action: manipulation; }
 .pathnav nav { display: flex; gap: 4px; }
 .pathnav nav a { padding: 9px 16px; border-radius: 99px; color: #E4E0DC; font-size: 15px; font-weight: 600; line-height: 1.4; transition: background .25s, color .25s; }
 .pathnav nav a:hover { background: color-mix(in srgb, var(--c) 22%, transparent); color: #fff; }
-.pathnav nav a[aria-current] { background: var(--c); color: #0C0C11; }
+.pathnav nav a[aria-current] { background: var(--c); color: #24191E; }
 @media (max-width: 599px) {
   .pathnav .brand span { display: none; }
   .pathnav nav a { padding: 9px 11px; font-size: 14px; }

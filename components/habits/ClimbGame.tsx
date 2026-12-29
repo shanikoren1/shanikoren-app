@@ -99,21 +99,21 @@ export default function ClimbGame({ onStart }: { onStart: () => void }) {
 
   return (
     <div className="climb-game" data-sky={game.life?.sky ?? "clear"} style={{ "--light": light } as React.CSSProperties}>
-      <div className="peak">
+      <div className="climb-peak">
         <svg viewBox="0 0 400 310" role="img" aria-label={`Step ${game.height} of ${TOP} on the way up the mountain`}>
           <circle className="sun" cx="318" cy="96" r="30" />
-          <path d="M0 310 L70 250 L118 262 L196 96 L214 52 L240 92 L262 104 L330 226 L362 214 L400 310Z" fill="#2A1A14" />
-          <path d="M214 52 L240 92 L262 104 L330 226 L362 214 L400 310 H250 L226 214 L240 150Z" fill="#46291B" />
+          <path d="M0 310 L70 250 L118 262 L196 96 L214 52 L240 92 L262 104 L330 226 L362 214 L400 310Z" fill="#57303A" />
+          <path d="M214 52 L240 92 L262 104 L330 226 L362 214 L400 310 H250 L226 214 L240 150Z" fill="#7C4648" />
           <path d="M196 96 L214 52 L240 92 L228 108 L216 98 L206 114Z" fill="#FFE9CF" />
-          {STEPS.map(([sx, sy], i) => <circle key={i} cx={sx} cy={sy} r={i <= game.height ? 4.5 : 3} fill={i <= game.height ? "#FFC24D" : "#8A6A58"} />)}
+          {STEPS.map(([sx, sy], i) => <circle key={i} cx={sx} cy={sy} r={i <= game.height ? 4.5 : 3} fill={i <= game.height ? "#F2C46D" : "#B58A85"} />)}
           {FLAGS.map((f) => (
-            <g key={f} className="flag" data-up={game.height >= f} transform={`translate(${STEPS[f][0]} ${STEPS[f][1]})`}><path d="M0 0 V-24" stroke="#FFF4E0" strokeWidth="2.5" /><path d="M0 -24 L15 -18.5 L0 -13Z" fill="#FF6F91" /></g>
+            <g key={f} className="flag" data-up={game.height >= f} transform={`translate(${STEPS[f][0]} ${STEPS[f][1]})`}><path d="M0 0 V-24" stroke="#FFF4E0" strokeWidth="2.5" /><path d="M0 -24 L15 -18.5 L0 -13Z" fill="#E8877F" /></g>
           ))}
-          <g className="flag" data-up={won} transform="translate(214 54)"><path d="M0 0 V-32" stroke="#FFF4E0" strokeWidth="3" /><path d="M0 -32 L22 -24 L0 -16Z" fill="#FF8A1F" /></g>
+          <g className="flag" data-up={won} transform="translate(214 54)"><path d="M0 0 V-32" stroke="#FFF4E0" strokeWidth="3" /><path d="M0 -32 L22 -24 L0 -16Z" fill="#EDA05F" /></g>
           <g className="walker" data-walking={holding} style={{ transform: `translate(${x}px, ${y}px)` }}>
             <g className="body">
               <path d="M-3 -2 L-6 8 M2 -2 L6 8" stroke="#FFF4E0" strokeWidth="3.6" strokeLinecap="round" />
-              <rect x="-6" y="-17" width="11" height="17" rx="5" fill="#FF8A1F" /><rect x="-10.5" y="-15" width="6.5" height="11" rx="3" fill="#FF6F91" />
+              <rect x="-6" y="-17" width="11" height="17" rx="5" fill="#EDA05F" /><rect x="-10.5" y="-15" width="6.5" height="11" rx="3" fill="#E8877F" />
               <circle cx="1" cy="-22.5" r="5.8" fill="#FFF4E0" />
             </g>
           </g>
@@ -136,20 +136,20 @@ export default function ClimbGame({ onStart }: { onStart: () => void }) {
             <p aria-live="polite">
               {game.missed === 0 ? `${game.days} days, and you showed up for every one.` : `It took ${game.days} days. You missed ${game.missed}, and came back.`} That is what makes you {habit.who}.
             </p>
-            <button key="start" type="button" className="go flame" onClick={onStart} data-magnetic>Now do it for real <ArrowRight size={19} aria-hidden="true" /></button>
+            <button key="start" type="button" className="play-go flame" onClick={onStart} data-magnetic>Now do it for real <ArrowRight size={19} aria-hidden="true" /></button>
             <button type="button" className="quiet" onClick={() => { setHabit(null); setGame(FRESH); }}><RotateCcw size={16} aria-hidden="true" /> Climb again</button>
           </>
         ) : (
           <>
             <p className="count"><strong>Day {game.days}</strong><span>{TOP - game.height} {TOP - game.height === 1 ? "step" : "steps"} to the top</span></p>
-            <p className="say" aria-live="polite">{game.life ? <b>{game.life.text}</b> : game.say}</p>
+            <p className="climb-say" aria-live="polite">{game.life ? <b>{game.life.text}</b> : game.say}</p>
             {game.life ? (
               <div className="choice">
-                <button ref={small} type="button" className="go flame" onClick={() => setGame((g) => stepUp(g, true))}><span><small>Just two minutes</small>{habit.tiny}</span></button>
+                <button ref={small} type="button" className="play-go flame" onClick={() => setGame((g) => stepUp(g, true))}><span><small>Just two minutes</small>{habit.tiny}</span></button>
                 <button type="button" className="line-btn" onClick={() => setGame(skip)}>{game.inARow ? "Skip again" : "Skip today"}</button>
               </div>
             ) : (
-              <button key="hold" type="button" className="go flame hold" data-held={holding}
+              <button key="hold" type="button" className="play-go flame hold" data-held={holding}
                 onPointerDown={(e) => { keys.current = false; if (e.button === 0) { e.currentTarget.setPointerCapture(e.pointerId); go(); } }}
                 onPointerUp={stop} onPointerCancel={stop} onContextMenu={(e) => e.preventDefault()}
                 onKeyDown={(e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); keys.current = true; if (!e.repeat) go(); } }} onKeyUp={stop} onBlur={stop}

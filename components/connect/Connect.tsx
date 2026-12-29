@@ -211,7 +211,7 @@ export default function Connect() {
 
   return (
     <main className="camp" data-phase={phase}>
-      <div className="sky" aria-hidden="true" style={{ "--night": phase === "setup" ? 0 : Math.min(answers / FULL_FIRE, 1) } as React.CSSProperties}>
+      <div className="night-sky" aria-hidden="true" style={{ "--night": phase === "setup" ? 0 : Math.min(answers / FULL_FIRE, 1) } as React.CSSProperties}>
         <svg viewBox="0 0 100 100" preserveAspectRatio="none">
           {phase === "done" && answers > 1 && <polyline points={Array.from({ length: Math.min(answers, 60) }, (_, i) => star(i)).sort((a, b) => a.x - b.x).map((s) => `${s.x},${s.y}`).join(" ")} />}
         </svg>
@@ -232,7 +232,7 @@ export default function Connect() {
                 <button type="submit" disabled={!name || people.length >= MAX_PEOPLE}><Plus size={18} aria-hidden="true" /> Add</button>
               </div>
             </form>
-            <button type="button" className="go" onClick={start} disabled={!ready} data-magnetic>Light the fire <ArrowRight size={19} aria-hidden="true" /></button>
+            <button type="button" className="play-go" onClick={start} disabled={!ready} data-magnetic>Light the fire <ArrowRight size={19} aria-hidden="true" /></button>
             <p className="hint" aria-live="polite">{ready ? "Tap a name to take it out of the circle." : people.length ? "One more person and you can start." : "Two people or more. No sign up."}</p>
           </div>
           {circle}
@@ -247,12 +247,12 @@ export default function Connect() {
             <div key={cardKey} className="qcard" data-face={face} data-turn={turn} data-held={!!drag}
               style={drag ? { transform: `translate(${drag.x}px, ${drag.y}px) rotate(${drag.x / 22}deg) scale(${1 - near * 0.12})` } : undefined}
               onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={() => { grab.current = null; setDrag(null); }}>
-              <button type="button" className="back" onClick={open} disabled={turn !== "facedown"} tabIndex={face ? -1 : 0} aria-hidden={face}>
+              <button type="button" className="qback" onClick={open} disabled={turn !== "facedown"} tabIndex={face ? -1 : 0} aria-hidden={face}>
                 <Flame size={30} aria-hidden="true" />
                 <b>{turn === "choosing" ? "And next is" : people[who]}</b>
                 <span>{turn === "choosing" ? "the spark is choosing" : "This one is yours. Tap to turn it over."}</span>
               </button>
-              <div className="front" aria-hidden={!face}>
+              <div className="qfront" aria-hidden={!face}>
                 <b>{people[who]}</b>
                 <p>{card.question}</p>
               </div>
@@ -263,7 +263,7 @@ export default function Connect() {
           {circle}
 
           <div className="camp-actions">
-            <button type="button" className="go" onClick={turn === "facedown" ? open : burn} disabled={turn === "choosing" || turn === "burning"}>
+            <button type="button" className="play-go" onClick={turn === "facedown" ? open : burn} disabled={turn === "choosing" || turn === "burning"}>
               {turn === "open" || turn === "burning" ? <><Flame size={19} aria-hidden="true" /> Answered. Into the fire</> : "Turn the card"}
             </button>
             <button type="button" className="quiet" onClick={swap} disabled={turn !== "open"}><Shuffle size={16} aria-hidden="true" /> Ask me something else</button>
@@ -277,7 +277,7 @@ export default function Connect() {
           <h2>{answers ? `${answers} ${answers === 1 ? "star" : "stars"} you did not have before.` : "The fire is ready when you are."}</h2>
           <p>{answers ? "Each one is a real answer from this circle. Keep asking whenever you are together." : "Even one real question can change an evening."}</p>
           {circle}
-          <button type="button" className="go" onClick={() => again()}><RotateCcw size={18} aria-hidden="true" /> Play again</button>
+          <button type="button" className="play-go" onClick={() => again()}><RotateCcw size={18} aria-hidden="true" /> Play again</button>
           <button type="button" className="quiet" onClick={newGroup}>Start with a new group</button>
           {WHATSAPP_URL && <a className="line-btn" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"><MessageCircle size={17} aria-hidden="true" /> Join the {SITE.name} community</a>}
           <a className="quiet" href="/">Back to the three paths</a>

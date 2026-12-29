@@ -16,8 +16,8 @@ const clamp = (n: number) => Math.max(0, Math.min(100, Math.round(n)));
 function Stone({ i, yes }: { i: number; yes: boolean }) {
   return (
     <svg viewBox="0 0 68 58" aria-hidden="true">
-      <path d={SHAPES[i % SHAPES.length]} fill={yes ? "#FFC24D" : "#6C7088"} />
-      <text x="35" y="38" textAnchor="middle" fill={yes ? "#1C0F0A" : "#fff"}>{LETTER(i)}</text>
+      <path d={SHAPES[i % SHAPES.length]} fill={yes ? "#F2C46D" : "#8A6A73"} />
+      <text x="35" y="38" textAnchor="middle" fill={yes ? "#2B191C" : "#fff"}>{LETTER(i)}</text>
     </svg>
   );
 }
@@ -41,7 +41,7 @@ export function Wall({ options, values, touched, label, onChange }: {
   return (
     <div className="wall-box">
       <div className="wall" ref={wall} style={{ "--ridge": `${CLEAR_YES}%` } as React.CSSProperties}>
-        <div className="ridge" aria-hidden="true"><span>Clear yes</span></div>
+        <div className="yes-ridge" aria-hidden="true"><span>Clear yes</span></div>
         {options.map((o, i) => {
           const v = values[i], yes = v >= CLEAR_YES;
           return (
@@ -79,7 +79,7 @@ export function Drop({ result }: { result: DecideResult }) {
   const falling = result.ranked.filter((r) => !r.passes);
   return (
     <div className="wall drop" aria-hidden="true" style={{ "--ridge": `${CLEAR_YES}%` } as React.CSSProperties}>
-      <div className="ridge"><span>Clear yes</span></div>
+      <div className="yes-ridge"><span>Clear yes</span></div>
       {result.ranked.map((r) => {
         // Ranked best first, so the worst one goes first.
         const order = falling.length - 1 - falling.indexOf(r);

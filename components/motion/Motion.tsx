@@ -12,6 +12,9 @@ import { useEffect } from "react";
  *                    --out: 0 to 1 while the next panel climbs over this one
  *                    --h: its height, so a panel taller than the screen scrolls to its
  *                    end before it pins (without it, nothing pins)
+ *   .run             the empty stretch after a scene. While it passes, the scene stays pinned and
+ *                    gets --go: 0 to 1 plus a "run" event, which is what plays its picture
+ *   data-tone        dark or light: the top bar takes the color of the section under it
  *   data-progress    --p: 0 to 1 while the element travels up the screen
  *   data-reveal      fades up once, only if it starts below the fold
  *   data-lantern     --mx / --my: pointer position inside the element. On a touch screen the
@@ -52,6 +55,11 @@ function start() {
   const scenes = [...document.querySelectorAll<HTMLElement>("[data-scene]")];
   const travellers = [...document.querySelectorAll<HTMLElement>("[data-progress]")];
   const reveals = [...document.querySelectorAll<HTMLElement>("[data-reveal]")];
+  const runs = scenes.map((s) => (s.nextElementSibling?.classList.contains("run") ? s.nextElementSibling : null));
+  const tones = [...document.querySelectorAll<HTMLElement>("[data-tone]")];
+  const bar = document.querySelector<HTMLElement>(".top");
+  const tint = bar && document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  const firstTint = tint?.content;
   const ember = document.querySelector<HTMLElement>(".ember");
   const abort = new AbortController();
   const opts = { passive: true, signal: abort.signal } as const;
@@ -67,10 +75,25 @@ function start() {
       const r = t.getBoundingClientRect();
       return clamp((vh - r.top) / (vh * 0.55 + r.height * 0.5));
     });
+    const gos = runs.map((r) => {
+      if (!r) return 0;
+      const b = r.getBoundingClientRect();
+      return b.height ? clamp((vh - b.top) / b.height) : 0;
+    });
+    const under = tones.filter((t) => t.getBoundingClientRect().top <= 34).pop();
+    if (bar && bar.dataset.on !== (under ? under.style.getPropertyValue("--c") : "")) {
+      const c = under?.style.getPropertyValue("--c") ?? "";
+      bar.dataset.on = c;
+      bar.dataset.over = under?.dataset.tone ?? "photo";
+      bar.style.setProperty("--c", c || "transparent");
+      if (tint) tint.content = c || firstTint!;
+    }
     root.style.setProperty("--scroll", clamp(window.scrollY / vh).toFixed(4));
     scenes.forEach((s, i) => {
       s.style.setProperty("--in", ins[i].toFixed(4));
       s.style.setProperty("--out", (ins[i + 1] ?? 0).toFixed(4));
+      const go = gos[i].toFixed(4);
+      if (s.style.getPropertyValue("--go") !== go) { s.style.setProperty("--go", go); s.dispatchEvent(new Event("run")); }
     });
     travellers.forEach((t, i) => t.style.setProperty("--p", ps[i].toFixed(4)));
   };
@@ -94,7 +117,7 @@ function start() {
     const next = scenes[i + 1]?.getBoundingClientRect().top ?? Infinity;
     if (r.top > 70 && r.bottom < Math.min(next - 60, window.innerHeight)) return;
     const parent = scenes[i].parentElement!.getBoundingClientRect().top + window.scrollY;
-    const top = parent + scenes.slice(0, i).reduce((sum, s) => sum + s.offsetHeight, 0);
+    const top = parent + [...scenes[i].parentElement!.children].slice(0, [...scenes[i].parentElement!.children].indexOf(scenes[i])).reduce((sum, s) => sum + (s.matches(".marker") ? 0 : (s as HTMLElement).offsetHeight), 0);
     const inside = r.top - scenes[i].getBoundingClientRect().top;
     window.scrollTo({ top: top + Math.max(0, inside - window.innerHeight * 0.55), behavior: "instant" });
   }, opts);
@@ -190,7 +213,9 @@ function start() {
     cancelAnimationFrame(pointerFrame);
     ember?.classList.remove("lit", "over");
     root.style.removeProperty("--scroll");
-    scenes.forEach((s) => { s.style.removeProperty("--in"); s.style.removeProperty("--out"); s.style.removeProperty("--h"); });
+    scenes.forEach((s) => { s.style.removeProperty("--in"); s.style.removeProperty("--out"); s.style.removeProperty("--h"); s.style.removeProperty("--go"); });
+    if (bar) { bar.style.removeProperty("--c"); delete bar.dataset.on; delete bar.dataset.over; }
+    if (tint) tint.content = firstTint!;
     travellers.forEach((t) => t.style.removeProperty("--p"));
     reveals.forEach((r) => r.classList.remove("waiting"));
   };

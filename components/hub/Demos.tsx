@@ -1,12 +1,31 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CONNECT_LAYERS } from "../../lib/connectQuestions";
 import { CLEAR_YES } from "../../lib/decide";
 import { SITE } from "../../lib/config";
 import { PATHS } from "../../lib/paths";
 
-/* Small working pieces of each path, so visitors try it before they click through. */
+/* The picture in each scene. Scrolling plays it, on a phone exactly as on a computer,
+   and the visitor's own tap or drag always wins over the scroll. */
+
+const clamp = (n: number, a = 0, b = 1) => Math.min(b, Math.max(a, n));
+
+/** How far the visitor has scrolled through this scene while it is pinned, 0 to 1. */
+function useRun() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [go, setGo] = useState(0);
+  useEffect(() => {
+    const scene = ref.current!.closest<HTMLElement>("[data-scene]")!;
+    const read = () => setGo(Math.round((parseFloat(scene.style.getPropertyValue("--go")) || 0) * 100) / 100);
+    read();
+    scene.addEventListener("run", read);
+    return () => scene.removeEventListener("run", read);
+  }, []);
+  return [ref, go] as const;
+}
+
+/* ---- Communicate: every bit of scroll throws a card and opens a deeper one ---- */
 
 // Walks through the three layers, so the questions open up like they do in the game.
 const QUESTIONS = Array.from({ length: 9 }, (_, i) => {
@@ -15,21 +34,31 @@ const QUESTIONS = Array.from({ length: 9 }, (_, i) => {
 });
 
 export function ConnectDemo() {
-  const [i, setI] = useState(0);
-  const q = QUESTIONS[i % QUESTIONS.length];
+  const [ref, go] = useRun();
+  const [taps, setTaps] = useState(0);
+  const now = Math.floor(clamp(go / 0.92) * 4.99) + taps;
+  const from = useRef<number | null>(null);
   return (
-    <div className="demo deck">
-      <div className="deck-cards">
-        <span aria-hidden="true" /><span aria-hidden="true" />
-        <div key={i} className="deck-top" aria-live="polite">
-          <small>{q.layer}</small>
-          <p>{q.text}</p>
-        </div>
-      </div>
-      <button type="button" className="demo-btn" data-magnetic onClick={() => setI(i + 1)}>Ask another one</button>
+    <div ref={ref} className="demo">
+      <button type="button" className="pile" aria-label={`${QUESTIONS[now % 9].text} Tap for another question.`}
+        onClick={() => setTaps((t) => t + 1)}
+        onTouchStart={(e) => { from.current = e.touches[0].clientX; }}
+        onTouchEnd={(e) => { if (from.current !== null && Math.abs(e.changedTouches[0].clientX - from.current) > 45) setTaps((t) => t + 1); from.current = null; }}>
+        {[-1, 0, 1, 2].filter((d) => now + d >= 0).map((d) => {
+          const q = QUESTIONS[(now + d) % 9];
+          return (
+            <span key={now + d} className="card" data-at={d} data-odd={(now + d) % 2 === 1}>
+              <small>{q.layer}</small>
+              <b>{q.text}</b>
+            </span>
+          );
+        })}
+      </button>
     </div>
   );
 }
+
+/* ---- Build habits: the scroll is the climb, one day per step ---- */
 
 const DAYS = SITE.sprintWeeks * 7;
 export const TRAIL: [number, number][] = [[22, 301], [172, 274], [142, 236], [216, 200], [172, 162], [224, 128], [214, 64]];
@@ -50,65 +79,74 @@ export function onTrail(t: number): [number, number] {
 const STEPS = Array.from({ length: DAYS }, (_, i) => onTrail(i / (DAYS - 1)));
 
 export function HabitsDemo() {
-  const [day, setDay] = useState(5);
-  const done = day >= DAYS;
+  const [ref, go] = useRun();
+  const [extra, setExtra] = useState(0);
+  const day = clamp(1 + Math.floor(clamp(go / 0.9) * (DAYS - 1)) + extra, 1, DAYS);
+  const done = day === DAYS;
   const [x, y] = STEPS[day - 1];
   return (
-    <div className="demo climb">
-      <svg viewBox="0 0 400 310" role="img" aria-label={`Day ${day} of ${DAYS} on the way up the mountain`}>
-        <path d="M0 310 L70 250 L118 262 L196 96 L214 52 L240 92 L262 104 L330 226 L362 214 L400 262 V310Z" fill="#2A1A14" />
-        <path d="M214 52 L240 92 L262 104 L330 226 L362 214 L400 262 V310 H250 L226 214 L240 150Z" fill="#46291B" />
-        <path d="M196 96 L214 52 L240 92 L228 108 L216 98 L206 114Z" fill="#FFE9CF" />
-        {STEPS.map(([sx, sy], i) => (
-          <circle key={i} cx={sx} cy={sy} r={i < day ? 5 : 3.5} fill={i < day ? "#FFC24D" : "#8A6A58"} />
-        ))}
-        <g className="climber" style={{ transform: `translate(${x}px, ${y}px)` }}>
-          <circle r="11" fill="#FF8A1F" stroke="#FFF4E0" strokeWidth="3" />
+    <div ref={ref} className="demo hill" style={{ "--day": (day - 1) / (DAYS - 1) } as React.CSSProperties}>
+      <div className="hill-say">
+        <p><strong>Day {day}</strong>{done ? "You made it up." : `of ${DAYS}`}</p>
+        <button type="button" onClick={() => setExtra(done ? 0 : extra + 1)} disabled={done && extra === 0}>{done ? "At the top" : "I showed up"}</button>
+      </div>
+      <svg viewBox="0 0 400 310" preserveAspectRatio="xMidYMax meet" role="img" aria-label={`Day ${day} of ${DAYS} on the way up the mountain`}>
+        <circle className="hill-sun" cx="300" cy="78" r="38" />
+        <path d="M-900 312 L-620 268 -430 288 -250 240 -90 282 40 256 180 300 330 252 470 284 620 236 800 286 1000 250 1300 312V620H-900Z" fill="#D47F4E" />
+        <path d="M0 312 L70 250 L118 262 L196 96 L214 52 L240 92 L262 104 L330 226 L362 214 L400 312Z" fill="#6E3944" />
+        <path d="M214 52 L240 92 L262 104 L330 226 L362 214 L400 312 H250 L226 214 L240 150Z" fill="#8F4F4F" />
+        <path d="M196 96 L214 52 L240 92 L228 108 L216 98 L206 114Z" fill="#FFF4E3" />
+        {STEPS.map(([sx, sy], i) => <circle key={i} className="foot" cx={sx} cy={sy} r={i < day ? 4.6 : 3} fill={i < day ? "#FBD58C" : "#B58A85"} />)}
+        <g className="top-flag" data-up={done}><path d="M214 54 V20" stroke="#FFF4E3" strokeWidth="3" /><path d="M214 20 L238 28.5 L214 37Z" fill="#C9483F" /></g>
+        <g className="hiker" style={{ transform: `translate(${x}px, ${y}px)` }}>
+          <path d="M-3 -2 L-6 8 M2 -2 L6 8" stroke="#FFF4E3" strokeWidth="3.6" strokeLinecap="round" />
+          <rect x="-6" y="-17" width="11" height="17" rx="5" fill="#EDA05F" /><rect x="-10.5" y="-15" width="6.5" height="11" rx="3" fill="#E8877F" />
+          <circle cx="1" cy="-22.5" r="5.8" fill="#FFF4E3" />
         </g>
       </svg>
-      <p aria-live="polite"><strong>Day {day} of {DAYS}</strong>{done ? "You made it. This is who you are now." : "Every day you show up is one step up."}</p>
-      <button type="button" className="demo-btn" data-magnetic onClick={() => setDay(done ? 1 : day + 1)}>{done ? "Climb again" : "I showed up today"}</button>
     </div>
   );
 }
 
+/* ---- Decide: the scroll lifts the stone over the line, or drag it yourself ---- */
+
 export function DecideDemo() {
-  const [v, setV] = useState(65);
+  const [ref, go] = useRun();
+  const [mine, setMine] = useState<number | null>(null);
+  const wall = useRef<HTMLDivElement>(null);
+  const grip = useRef<number | null>(null);
+  const v = mine ?? Math.round(18 + clamp(go / 0.85) * 74);
   const yes = v >= CLEAR_YES;
+  const at = (clientY: number) => { const r = wall.current!.getBoundingClientRect(); return ((r.bottom - clientY) / r.height) * 100; };
+  const KEYS: Record<string, number> = { ArrowUp: 5, ArrowRight: 5, ArrowDown: -5, ArrowLeft: -5, PageUp: 15, PageDown: -15, Home: -100, End: 100 };
   return (
-    <div className="demo sure" data-yes={yes}>
-      <label htmlFor="sure">Think of something you are deciding. How much do you want it?</label>
-      <output htmlFor="sure">{v}</output>
-      <input id="sure" type="range" min={0} max={100} value={v} onChange={(e) => setV(Number(e.target.value))} style={{ "--v": `${v}%`, "--bar": `${CLEAR_YES}%` } as React.CSSProperties} />
-      <p aria-live="polite"><strong>{yes ? "That is a clear yes." : "Then it is a clear no."}</strong></p>
-      <p className="note">{CLEAR_YES} or more counts as a yes. Everything below it is a no.</p>
+    <div ref={ref} className="demo wish" data-yes={yes} style={{ "--v": v } as React.CSSProperties}>
+      <div className="wish-wall" ref={wall}>
+        <div className="tide" />
+        <div className="line" style={{ bottom: `${CLEAR_YES}%` }}><span>Clear yes</span></div>
+        <p className="wish-say"><span>Think of something you are deciding. How much do you want it?</span><strong>{yes ? "That is a clear yes." : "Not a clear yes? Then it is a no."}</strong></p>
+        <div className="wish-stone" role="slider" tabIndex={0} aria-label="How much do you want it?" aria-valuemin={0} aria-valuemax={100} aria-valuenow={v} aria-orientation="vertical"
+          onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); grip.current = v - at(e.clientY); }}
+          onPointerMove={(e) => { if (grip.current !== null) setMine(Math.round(clamp(at(e.clientY) + grip.current, 0, 100))); }}
+          onPointerUp={() => { grip.current = null; }} onPointerCancel={() => { grip.current = null; }}
+          onKeyDown={(e) => { if (e.key in KEYS) { e.preventDefault(); setMine(clamp(v + KEYS[e.key], 0, 100)); } }}>
+          <svg viewBox="0 0 110 92" aria-hidden="true"><path d="M10 62 Q0 34 20 16 Q42 -2 72 4 Q104 12 108 44 Q110 78 82 88 Q30 98 10 62Z" /></svg>
+          <b>{v}</b>
+        </div>
+      </div>
     </div>
   );
 }
 
 /* ---- Hand the busywork to AI, and the three stones get their place ---- */
 
-const TASKS = [
-  "Copying data",
-  "Weekly reports",
-  "Repeat questions",
-  "Meeting notes",
-  "Chasing updates",
-  "Sorting email",
-];
+const TASKS = ["Copying data", "Weekly reports", "Repeat questions", "Meeting notes", "Chasing updates", "Sorting email"];
 const FLOOR = 372, LAYER = 48, STONE = 96;
-
-// One layer of gravel per task. Fixed numbers, so the server and the browser draw the same thing.
-const GRAVEL = TASKS.map((_, row) =>
-  Array.from({ length: 8 }, (_, i) => ({
-    x: 62 + i * 39.5 + ((row * 17 + i * 11) % 9),
-    y: ((row * 7 + i * 13) % 11) - 5,
-    rx: 19 + ((row * 5 + i * 7) % 5),
-    ry: 17 + ((row * 3 + i * 5) % 6),
-    turn: (row * 41 + i * 67) % 60 - 30,
-    tone: ["#6C7088", "#7F8399", "#5A5E77"][(row + i * 2) % 3],
-  })),
-);
+const SLABS = [
+  "M50 24 Q48 3 78 4 Q200 -3 326 3 Q352 5 351 24 Q350 45 322 44 Q190 48 76 44 Q50 44 50 24Z",
+  "M46 22 Q50 2 82 3 Q210 1 318 4 Q354 6 354 26 Q352 46 318 44 Q200 45 80 45 Q46 44 46 22Z",
+];
+const TONES = ["#D2ABA9", "#E0BFB8", "#C49A9B"];
 const STONES = [
   "M44 88 Q30 60 48 30 Q70 4 140 8 Q250 -4 318 14 Q352 36 344 68 Q336 92 290 94 H92 Q56 96 44 88Z",
   "M74 90 Q52 72 62 40 Q80 8 150 6 Q236 0 296 12 Q330 30 326 62 Q318 92 270 94 H120 Q88 96 74 90Z",
@@ -116,30 +154,42 @@ const STONES = [
 ];
 
 export function RoomDemo() {
-  const [given, setGiven] = useState<boolean[]>(() => TASKS.map(() => false));
+  const [ref, go] = useRun();
+  const [mine, setMine] = useState<Record<number, boolean>>({});
+  const handed = Math.floor(clamp((go - 0.03) / 0.85) * TASKS.length + 0.001);
+  // The top slab leaves first.
+  const given = TASKS.map((_, i) => mine[i] ?? i >= TASKS.length - handed);
   const free = given.filter(Boolean).length;
   const stones = Math.floor(free / 2);
   const left = TASKS.length - free;
-  const toggle = (i: number) => setGiven((g) => g.map((x, j) => (j === i ? !x : x)));
-
+  const toggle = (i: number) => setMine((m) => ({ ...m, [i]: !given[i] }));
   // What is left settles down to the floor.
   const slot = (i: number) => given.slice(0, i).filter((x) => !x).length;
 
   return (
-    <div className="demo room">
+    <div ref={ref} className="demo room">
+      <p className="verdict" aria-live="polite">
+        {free === 0 ? "This is a full day. Keep going, and hand it over."
+          : left === 0 ? "Now there is room for what matters. Tap a stone to open it."
+          : stones === 0 ? "One less thing to carry."
+          : `Now there is room for ${["better communication", "good habits too"][stones - 1]}.`}
+      </p>
       <svg viewBox="0 0 400 392" role="group" aria-label={`Your day: ${left} kinds of busywork, ${stones} of the three important things`}>
         <path className="day" d="M22 14V346Q22 380 56 380H344Q378 380 378 346V14" />
-        {GRAVEL.map((row, i) => (
-          <g key={i} className="gravel" style={given[i]
-            ? { transform: `translate(${i % 2 ? 420 : -420}px, ${FLOOR - 24 - slot(i) * LAYER - 60}px)`, opacity: 0 }
-            : { transform: `translate(0px, ${FLOOR - 24 - slot(i) * LAYER}px)`, transitionDelay: `${slot(i) * 30}ms` }}>
-            {row.map((p, k) => <ellipse key={k} cx={p.x} cy={p.y} rx={p.rx} ry={p.ry} fill={p.tone} transform={`rotate(${p.turn} ${p.x} ${p.y})`} />)}
+        {TASKS.map((t, i) => (
+          <g key={t} className="slab" role="button" tabIndex={given[i] ? -1 : 0} aria-label={`Hand over: ${t}`} aria-hidden={given[i]}
+            onClick={() => toggle(i)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(i); } }}
+            style={given[i]
+              ? { transform: `translate(${i % 2 ? 460 : -460}px, ${FLOOR - (slot(i) + 1) * LAYER - 90}px) rotate(${i % 2 ? 16 : -16}deg)`, opacity: 0, pointerEvents: "none" }
+              : { transform: `translate(0px, ${FLOOR - (slot(i) + 1) * LAYER}px)` }}>
+            <path d={SLABS[i % 2]} fill={TONES[i % 3]} />
+            <text x="200" y="31" textAnchor="middle">{t}</text>
           </g>
         ))}
         {PATHS.map((p, k) => (
           <g key={p.id} className="stone" style={k < stones
             ? { transform: `translate(0px, ${FLOOR - left * LAYER - (k + 1) * STONE}px)` }
-            : { transform: "translate(0px, -240px)", opacity: 0 }}>
+            : { transform: "translate(0px, -240px)", opacity: 0, pointerEvents: "none" }}>
             <a href={p.href} aria-label={p.label} tabIndex={k < stones ? 0 : -1} aria-hidden={k >= stones}>
               <path d={STONES[k]} fill={p.color} />
               <text x="196" y="60" textAnchor="middle">{["Communication", "Good habits", "Decisions"][k]}</text>
@@ -147,17 +197,6 @@ export function RoomDemo() {
           </g>
         ))}
       </svg>
-      <p className="verdict" aria-live="polite">
-        {free === 0 ? "This is a full day. Tap what AI could do for you."
-          : left === 0 ? "Now there is room for what matters. Tap a stone to open it."
-          : stones === 0 ? "One less. Keep going."
-          : `There is room for ${["better communication", "good habits too"][stones - 1]}. Keep going.`}
-      </p>
-      <ul>
-        {TASKS.map((t, i) => (
-          <li key={t}><button type="button" aria-pressed={given[i]} onClick={() => toggle(i)}>{t}</button></li>
-        ))}
-      </ul>
     </div>
   );
 }

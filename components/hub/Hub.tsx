@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { ArrowRight, Linkedin, MessageCircle } from "lucide-react";
 import { SITE, WHATSAPP_URL, PORTRAIT, STAGE_PHOTO } from "../../lib/config";
 import { PATHS } from "../../lib/paths";
@@ -9,21 +10,21 @@ const SCENES = [
   {
     ...PATHS[0],
     title: "Turn the room into a real conversation.",
-    body: "Add the names of everyone who is here and pass one phone around. Each turn asks someone a warm question, and the questions open up as you go.",
+    body: "Pass one phone around. Each turn asks someone a warm question, and the questions open up as you go.",
     needs: "Two people or more. No sign up.",
     Demo: ConnectDemo,
   },
   {
     ...PATHS[1],
     title: "Become someone who shows up.",
-    body: "Choose two habits, give each one a time and a place, and keep them for three weeks with people who cheer you on. Built on the book Atomic Habits.",
+    body: "Choose two habits and keep them for three weeks, with people who cheer you on.",
     needs: "Free. Takes two minutes to set up.",
     Demo: HabitsDemo,
   },
   {
     ...PATHS[2],
     title: "Find the choice you can stand behind.",
-    body: "Write down your real options and the three things you will not compromise on. Score them honestly, and see which one stays a yes on all three.",
+    body: "Name your options and the three things you will not compromise on. See which one holds.",
     needs: "Four short steps, on your own.",
     Demo: DecideDemo,
   },
@@ -84,7 +85,7 @@ export default function Hub() {
               <a key={p.id} href={p.href} className="door" data-door data-magnetic style={css({ "--c": p.color })}>
                 <strong>{p.label}</strong>
                 <span className="what">{p.what}</span>
-                <span className="go">{p.action} <ArrowRight size={19} aria-hidden="true" /></span>
+                <span className="go"><span>{p.action}</span> <ArrowRight size={19} aria-hidden="true" /></span>
               </a>
             ))}
           </div>
@@ -95,22 +96,23 @@ export default function Hub() {
       <div className="ascent">
         {/* An anchor on a pinned panel would jump to wherever it is pinned, so it gets its own marker. */}
         <span id="ai" className="marker" />
-        <section className="scene predawn" data-scene style={css({ "--c": "#232A52" })} aria-labelledby="ai-title">
+        <section className="scene predawn" data-scene data-tone="dark" style={css({ "--c": "#5B3546" })} aria-labelledby="ai-title">
           <Ridge />
           <div className="scene-in">
             <div className="say">
               <p className="topic">AI for teams and organizations</p>
               <h2 id="ai-title">Let AI carry the busywork.</h2>
-              <p>I&apos;m building an AI agency. I sit with your team, find the tasks that come back every single day, and put AI to work on them.</p>
-              <p>Once you know what to hand over, you get time back for the things that matter. For me, they are these three stones.</p>
+              <p>I&apos;m building an AI agency. I sit with your team, find the tasks that come back every day, and put AI to work on them.</p>
               <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="big-go" data-magnetic>Talk to me about your team <ArrowRight size={22} aria-hidden="true" /></a>
             </div>
             <RoomDemo />
           </div>
         </section>
+        <div className="run" style={css({ "--run": "190svh" })} />
 
         {SCENES.map(({ id, href, title, label, body, needs, action, color, Demo }) => (
-          <section key={id} className="scene" data-scene style={css({ "--c": color })} aria-labelledby={`${id}-title`}>
+          <Fragment key={id}>
+          <section className="scene" data-scene data-tone="light" style={css({ "--c": color })} aria-labelledby={`${id}-title`}>
             <Ridge />
             <div className="scene-in">
               <div className="say">
@@ -123,16 +125,18 @@ export default function Hub() {
               <Demo />
             </div>
           </section>
+          <div className="run" style={css({ "--run": id === "habits" ? "170svh" : "130svh" })} />
+          </Fragment>
         ))}
 
         {/* MORNING */}
-        <section id="shani" className="shani" data-scene style={css({ "--c": "#FFF1DC" })}>
+        <section id="shani" className="shani" data-scene data-tone="light" style={css({ "--c": "#FFF4E3" })}>
           <Ridge />
           <div className="shani-in">
             <div className={PORTRAIT ? "who with-photo" : "who"}>
-              {PORTRAIT && <img src={PORTRAIT} alt="Shani Koren" loading="lazy" data-reveal />}
+              {PORTRAIT && <img src={PORTRAIT} alt="Shani Koren" loading="lazy" data-progress />}
               <div>
-                <h2 data-reveal>I study people. I work with AI. I build the bridge between them.</h2>
+                <h2 className="lit" data-progress><span>I study people. </span><span>I work with AI. </span><span>I build the bridge between them.</span></h2>
                 <p data-reveal>I&apos;m Shani Koren. I turn research on how people think and act into simple methods anyone can use.</p>
                 <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="ink-btn" data-magnetic data-reveal>
                   <Linkedin size={18} aria-hidden="true" /> Connect with me on LinkedIn
@@ -141,14 +145,14 @@ export default function Hub() {
             </div>
 
             <svg className="bridge" data-progress viewBox="0 0 1200 250" role="img" aria-label="A bridge drawn between people and AI">
-              <path d="M0 250V112L60 96 150 110 230 104 262 250Z" fill="#FF6F91" />
-              <path d="M1200 250V108L1130 92 1050 112 968 104 938 250Z" fill="#FFC24D" />
-              <g fill="none" stroke="#1B1210" strokeLinecap="round">
+              <path d="M0 250V112L60 96 150 110 230 104 262 250Z" fill="#E8877F" />
+              <path d="M1200 250V108L1130 92 1050 112 968 104 938 250Z" fill="#F2C46D" />
+              <g fill="none" stroke="#2B191C" strokeLinecap="round">
                 <path className="draw" pathLength={1} strokeWidth="7" d="M222 108 Q600 178 978 108" />
                 <path className="draw" pathLength={1} strokeWidth="4" d="M222 40 Q600 176 978 40" />
                 <path strokeWidth="8" d="M222 108V34M978 108V34" />
               </g>
-              <g className="hangers" stroke="#1B1210" strokeWidth="3">
+              <g className="hangers" stroke="#2B191C" strokeWidth="3">
                 {[0.12, 0.22, 0.32, 0.42, 0.58, 0.68, 0.78, 0.88].map((t) => {
                   const x = 222 + 756 * t, k = 2 * t * (1 - t);
                   return <path key={t} style={css({ "--at": String(t) })} d={`M${x} ${Math.round((40 + 136 * k) * 10) / 10}V${Math.round((108 + 70 * k) * 10) / 10}`} />;
@@ -171,7 +175,7 @@ export default function Hub() {
 
       {/* THE TOP: the same mountain, now in full light */}
       {WHATSAPP_URL && (
-        <section id="community" className="summit" data-progress>
+        <section id="community" className="summit" data-progress data-tone="dark" style={css({ "--c": "#452A30" })}>
           <div className="summit-sky" aria-hidden="true" />
           <div className="summit-in" data-reveal>
             <h2>There is a community behind this.</h2>

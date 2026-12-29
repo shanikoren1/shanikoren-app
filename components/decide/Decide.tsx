@@ -19,10 +19,10 @@ const EXAMPLE = {
   options: ["A hike with friends", "Catch up on work", "Sleep until noon"],
 };
 
-const BG = "#0C0C11";
-const CARD = "#15151D";
-const AMBER = "#FFC24D";
-const GRAD = "linear-gradient(135deg, #FFB347 0%, #FFD98C 100%)";
+const BG = "#24191E";
+const CARD = "#35252B";
+const AMBER = "#F2C46D";
+const GRAD = "linear-gradient(135deg, #F2B56B 0%, #FBD58C 100%)";
 
 const input: React.CSSProperties = {
   border: "1.5px solid rgba(255,255,255,0.1)", background: CARD, color: "#fff",
@@ -105,7 +105,7 @@ export default function Decide() {
                 return (
                   <button key={a} onClick={() => setArea(on ? "" : a)}
                     className="px-3.5 py-2 rounded-full text-sm font-semibold transition-all"
-                    style={{ border: on ? "none" : "1.5px solid rgba(255,255,255,0.12)", background: on ? GRAD : "transparent", color: on ? "#0C0C11" : "#C4C4CC", fontFamily: "var(--font-inter)" }}>
+                    style={{ border: on ? "none" : "1.5px solid rgba(255,255,255,0.12)", background: on ? GRAD : "transparent", color: on ? "#24191E" : "#C4C4CC", fontFamily: "var(--font-inter)" }}>
                     {a}
                   </button>
                 );
@@ -123,7 +123,7 @@ export default function Decide() {
             <div className="flex flex-col gap-2.5">
               {criteria.map((c, i) => (
                 <div key={i} className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: "rgba(255,194,77,0.14)", color: AMBER, fontWeight: 700, fontSize: 13, fontFamily: "var(--font-inter)" }}>{i + 1}</div>
+                  <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: "rgba(242,196,109,0.14)", color: AMBER, fontWeight: 700, fontSize: 13, fontFamily: "var(--font-inter)" }}>{i + 1}</div>
                   <input value={c} onChange={(e) => setCriteria((p) => p.map((x, j) => (j === i ? e.target.value : x)))}
                     placeholder={["e.g. Lets me keep learning", "e.g. People I respect", "e.g. Protects my evenings"][i]}
                     className="flex-1 rounded-xl px-4 py-3 outline-none" style={input} />
@@ -141,13 +141,13 @@ export default function Decide() {
             <div className="flex flex-col gap-2.5 mb-4">
               {options.map((o, i) => (
                 <div key={i} className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: "rgba(255,194,77,0.14)", color: AMBER, fontWeight: 700, fontSize: 13, fontFamily: "var(--font-inter)" }}>{String.fromCharCode(65 + i)}</div>
+                  <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: "rgba(242,196,109,0.14)", color: AMBER, fontWeight: 700, fontSize: 13, fontFamily: "var(--font-inter)" }}>{String.fromCharCode(65 + i)}</div>
                   <input value={o} onChange={(e) => setOptions((p) => p.map((x, j) => (j === i ? e.target.value : x)))}
                     onKeyDown={(e) => { if (e.key === "Enter" && i === options.length - 1 && o.trim() && options.length < 6) setOptions((p) => [...p, ""]); }}
                     placeholder={`Option ${String.fromCharCode(65 + i)}`}
                     className="flex-1 rounded-xl px-4 py-3 outline-none" style={input} />
                   {options.length > 2 && (
-                    <button onClick={() => setOptions((p) => p.filter((_, j) => j !== i))} className="w-9 h-9 flex items-center justify-center rounded-lg" style={{ color: "#8E8E9E" }} aria-label="Remove"><X size={16} /></button>
+                    <button onClick={() => setOptions((p) => p.filter((_, j) => j !== i))} className="w-9 h-9 flex items-center justify-center rounded-lg" style={{ color: "#BFAEAB" }} aria-label="Remove"><X size={16} /></button>
                   )}
                 </div>
               ))}
@@ -225,7 +225,7 @@ export default function Decide() {
                 ))}
               </ul>
 
-            <button onClick={restart} className="w-full inline-flex items-center justify-center gap-2 py-4 rounded-xl font-bold transition-all hover:-translate-y-0.5" style={{ background: GRAD, color: "#0C0C11", fontFamily: "var(--font-inter)", fontSize: 16 }}>
+            <button onClick={restart} className="w-full inline-flex items-center justify-center gap-2 py-4 rounded-xl font-bold transition-all hover:-translate-y-0.5" style={{ background: GRAD, color: "#24191E", fontFamily: "var(--font-inter)", fontSize: 16 }}>
               <RotateCcw size={17} /> Work through another decision
             </button>
             {WHATSAPP_URL && (
@@ -246,7 +246,7 @@ function Head({ title, sub }: { title: string; sub: string }) {
   return (
     <div className="mb-6 pl-4" style={{ borderLeft: `4px solid ${AMBER}` }}>
       <h2 className="font-black text-white mb-2" style={{ fontFamily: "var(--font-outfit)", fontSize: "clamp(24px, 6vw, 34px)", lineHeight: 1.1 }}>{title}</h2>
-      <p className="text-base" style={{ color: "#9A9AA8", fontFamily: "var(--font-inter)" }}>{sub}</p>
+      <p className="text-base" style={{ color: "#CDBDB8", fontFamily: "var(--font-inter)" }}>{sub}</p>
     </div>
   );
 }
@@ -255,13 +255,13 @@ function Nav({ onBack, onNext, nextLabel, disabled }: { onBack?: () => void; onN
   return (
     <div className="mt-8 flex items-center gap-3">
       {onBack && (
-        <button onClick={onBack} className="inline-flex items-center gap-1.5 px-4 py-3.5 rounded-xl text-sm font-semibold" style={{ color: "#9A9AA8", fontFamily: "var(--font-inter)" }}>
+        <button onClick={onBack} className="inline-flex items-center gap-1.5 px-4 py-3.5 rounded-xl text-sm font-semibold" style={{ color: "#CDBDB8", fontFamily: "var(--font-inter)" }}>
           <ArrowLeft size={15} /> Back
         </button>
       )}
       <button onClick={onNext} disabled={disabled}
         className="flex-1 inline-flex items-center justify-center gap-2 py-4 rounded-xl font-bold transition-all hover:-translate-y-0.5 disabled:opacity-40"
-        style={{ background: GRAD, color: "#0C0C11", fontFamily: "var(--font-inter)", fontSize: 15 }}>
+        style={{ background: GRAD, color: "#24191E", fontFamily: "var(--font-inter)", fontSize: 15 }}>
         {nextLabel} <ArrowRight size={16} />
       </button>
     </div>
