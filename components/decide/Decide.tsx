@@ -22,7 +22,7 @@ const EXAMPLE = {
 const BG = "var(--night)";
 const CARD = "var(--night-3)";
 const AMBER = "var(--three)";
-const GRAD = "linear-gradient(135deg, var(--three) 0%, var(--glow) 100%)";
+const GRAD = "linear-gradient(135deg, var(--three) 0%, color-mix(in oklab, var(--three) 70%, white) 100%)";
 
 const input: React.CSSProperties = {
   border: "1.5px solid rgba(255,255,255,0.1)", background: CARD, color: "#fff",

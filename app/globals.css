@@ -5,12 +5,13 @@
 :root {
   --one: #EC8C80;    /* how we communicate */
   --two: #A9D0DF;    /* how we build habits */
-  --three: #F3D896;  /* how we make decisions */
+  --three: #B9CDA0;  /* how we make decisions */
   --deep: #24493F;   /* AI for teams */
   --night: #2C0F19;  /* the opening and the dark pages */
   --ink: #431327;    /* text and buttons on color */
   --cream: #FFF6EA;
-  --glow: #F9DFA6;   /* small lights: stars, footsteps */
+  --glow: #FFD0B0;   /* small lights: stars, footsteps */
+  --sunset: linear-gradient(180deg, #FFD9BC 12%, #FFAE8C 40%, #F47F78 66%, #DE5F7C 92%); /* the big title */
   --peak-a: #2F5F50; --peak-b: #5A8A72; /* the mountain */
   --photo: sepia(.35) hue-rotate(-32deg) saturate(1.05);
 }

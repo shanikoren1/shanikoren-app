@@ -104,7 +104,7 @@ export default function ClimbGame({ onStart }: { onStart: () => void }) {
           <circle className="sun" cx="318" cy="96" r="30" />
           <path d="M0 310 L70 250 L118 262 L196 96 L214 52 L240 92 L262 104 L330 226 L362 214 L400 310Z" fill="var(--peak-a)" />
           <path d="M214 52 L240 92 L262 104 L330 226 L362 214 L400 310 H250 L226 214 L240 150Z" fill="var(--peak-b)" />
-          <path d="M196 96 L214 52 L240 92 L228 108 L216 98 L206 114Z" fill="#FFE9CF" />
+          <path d="M196 96 L214 52 L240 92 L228 108 L216 98 L206 114Z" fill="#FFE3D3" />
           {STEPS.map(([sx, sy], i) => <circle key={i} cx={sx} cy={sy} r={i <= game.height ? 4.5 : 3} fill={i <= game.height ? "var(--three)" : "var(--foot)"} />)}
           {FLAGS.map((f) => (
             <g key={f} className="flag" data-up={game.height >= f} transform={`translate(${STEPS[f][0]} ${STEPS[f][1]})`}><path d="M0 0 V-24" stroke="var(--cream)" strokeWidth="2.5" /><path d="M0 -24 L15 -18.5 L0 -13Z" fill="var(--one)" /></g>
