@@ -72,7 +72,7 @@
 .room { display: flex; flex-direction: column; }
 .room .verdict { min-height: 2.5em; margin-bottom: 14px; font: 700 clamp(19px, 1.9vw, 24px)/1.25 var(--font-outfit), sans-serif; text-align: center; text-wrap: balance; }
 .room svg { flex: 1; min-height: 0; contain: size; width: 100%; }
-.day { fill: color-mix(in srgb, var(--night) 34%, transparent); stroke: var(--jar); stroke-width: 4; stroke-linecap: round; }
+.day { fill: color-mix(in oklab, var(--deep) 74%, black); stroke: var(--jar); stroke-width: 4; stroke-linecap: round; }
 .slab { cursor: pointer; transition: transform .7s cubic-bezier(.5, 0, .25, 1), opacity .55s .1s; }
 .slab text { font: 600 21px var(--font-inter), sans-serif; fill: var(--ink); }
 .stone { transition: transform .8s cubic-bezier(.3, 1.35, .5, 1) .12s, opacity .2s .12s; }
@@ -219,3 +219,5 @@
 }
 
 @media (prefers-reduced-motion: no-preference) { .run { height: var(--run); } }
+
+.hub [data-tone="light"] :focus-visible { outline-color: var(--ink); }

@@ -3,35 +3,35 @@
 /* The whole site is colored from these. To change the palette, change only the first block
    (and themeColor in app/layout.tsx, which has to be a plain value equal to --night). */
 :root {
-  --one: #E8877F;    /* how we communicate */
-  --two: #EDA05F;    /* how we build habits */
-  --three: #F2C46D;  /* how we make decisions */
-  --deep: #5B3546;   /* AI for teams */
-  --night: #24191E;  /* the opening and the dark pages */
-  --ink: #2B191C;    /* text and buttons on color */
-  --cream: #FFF4E3;
-  --glow: #FBD58C;   /* small lights: stars, footsteps */
-  --peak-a: #6E3944; --peak-b: #8F4F4F;
-  --photo: saturate(.8);
+  --one: #EC8C80;    /* how we communicate */
+  --two: #A9D0DF;    /* how we build habits */
+  --three: #F3D896;  /* how we make decisions */
+  --deep: #24493F;   /* AI for teams */
+  --night: #2C0F19;  /* the opening and the dark pages */
+  --ink: #431327;    /* text and buttons on color */
+  --cream: #FFF6EA;
+  --glow: #F9DFA6;   /* small lights: stars, footsteps */
+  --peak-a: #2F5F50; --peak-b: #5A8A72; /* the mountain */
+  --photo: sepia(.35) hue-rotate(-32deg) saturate(1.05);
 }
 :root {
   --one-soft: color-mix(in oklab, var(--one) 62%, white);
   --one-pale: color-mix(in oklab, var(--one) 45%, white);
   --one-deep: color-mix(in oklab, var(--one) 42%, var(--ink));
-  --gold-2: color-mix(in oklab, var(--two) 50%, var(--three));
-  --flame: color-mix(in oklab, var(--two) 88%, var(--one));
+  --gold-2: color-mix(in oklab, var(--two) 72%, white);
+  --flame: var(--two);
   --camp-ground: color-mix(in oklab, var(--one) 16%, var(--night));
   --seat: color-mix(in oklab, var(--one) 32%, var(--night));
-  --climb-start: color-mix(in oklab, var(--deep) 65%, var(--night));
-  --climb-end: color-mix(in oklab, var(--peak-b) 92%, var(--two));
+  --climb-start: color-mix(in oklab, var(--two) 26%, #10222B);
+  --climb-end: color-mix(in oklab, var(--two) 42%, #0F3444);
   --yes-area: color-mix(in oklab, var(--three) 38%, var(--night));
-  --wall: color-mix(in oklab, var(--deep) 52%, var(--night));
+  --wall: color-mix(in oklab, var(--three) 11%, var(--night));
   --hint: color-mix(in oklab, var(--three) 20%, var(--night));
   --night-2: color-mix(in oklab, var(--night) 95%, white);
   --night-3: color-mix(in oklab, var(--night) 90%, white);
   --night-4: color-mix(in oklab, var(--night) 85%, white);
   --mute: color-mix(in oklab, var(--cream) 72%, var(--night));
-  --summit: color-mix(in oklab, var(--deep) 50%, var(--night));
+  --summit: var(--night);
   --foot: color-mix(in oklab, var(--peak-b) 55%, var(--cream));
   --card-2: color-mix(in oklab, var(--one) 22%, var(--cream));
   --card-3: color-mix(in oklab, var(--one) 38%, var(--cream));
@@ -41,9 +41,9 @@
   --jar: color-mix(in oklab, var(--deep) 22%, var(--cream));
   --hills: color-mix(in oklab, var(--two) 78%, var(--peak-a));
   --tide: color-mix(in oklab, var(--three) 62%, white);
-  --tide-yes: color-mix(in oklab, var(--two) 92%, white);
+  --tide-yes: var(--one-soft);
   --ink-2: color-mix(in oklab, var(--ink) 84%, var(--cream));
-  --rock: color-mix(in oklab, var(--deep) 50%, #9A9296);
+  --rock: color-mix(in oklab, var(--night) 42%, #C4B0B2);
 }
 
 @theme inline {
