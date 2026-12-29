@@ -3,18 +3,17 @@
 /* The whole site is colored from these. To change the palette, change only the first block
    (and themeColor in app/layout.tsx, which has to be a plain value equal to --night). */
 :root {
-  --one: #EC8C80;    /* how we communicate */
+  --one: #FAA85A;    /* how we communicate: the amber of the title */
   --two: #A9D0DF;    /* how we build habits */
   --three: #B9CDA0;  /* how we make decisions */
   --deep: #24493F;   /* AI for teams */
   --night: #2C0F19;  /* the opening and the dark pages */
   --ink: #431327;    /* text and buttons on color */
   --cream: #FFF6EA;
-  --glow: #FFD0B0;   /* small lights: stars, footsteps */
+  --glow: #FFCB92;   /* small lights: stars, footsteps */
   --sunset: linear-gradient(135deg, #FF6A1A 0%, #FFB347 50%, #FFF4E0 100%); /* the big title, its original colors */
   --peak-a: #2F5F50; --peak-b: #5A8A72; /* the mountain */
-  --photo-top: sepia(.18) hue-rotate(-14deg) saturate(1); /* the opening photo */
-  --photo: sepia(.35) hue-rotate(-32deg) saturate(1.05);
+  --photo: sepia(.18) hue-rotate(-14deg) saturate(1); /* every mountain photo */
 }
 :root {
   --one-soft: color-mix(in oklab, var(--one) 62%, white);
@@ -262,6 +261,7 @@ h1, h2, h3, h4 {
   scale: .5; transition: scale .3s cubic-bezier(.34, 1.5, .64, 1), opacity .3s;
 }
 .ember.lit { opacity: 1; }
+.ember.touch::before { scale: 3.4; background: transparent; box-shadow: 0 0 0 1px color-mix(in srgb, var(--cream) 80%, transparent), 0 0 26px 8px color-mix(in srgb, var(--cream) 40%, transparent); }
 .ember.over::before { scale: 2.1; background: transparent; box-shadow: 0 0 0 1.5px var(--cream), 0 0 22px 4px color-mix(in srgb, var(--two) 45%, transparent); }
 
 a, button, label, input { touch-action: manipulation; }

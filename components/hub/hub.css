@@ -20,8 +20,8 @@
 /* The stage keeps the photo's own proportions, so the word always meets the peak. */
 .stage { position: absolute; top: 0; left: 50%; width: max(104vw, 124svh); aspect-ratio: 1376 / 768; transform: translateX(-48.2%); container-type: inline-size; }
 .hero .sky, .hero .peak { position: absolute; inset: 0; background-size: 100% 100%; }
-.hero .sky { z-index: auto; background-image: url("/mountain-hero.webp"); filter: var(--photo-top); -webkit-mask: linear-gradient(#000 58%, transparent 84%); mask: linear-gradient(#000 58%, transparent 84%); transform: translateY(calc(var(--scroll, 0) * 12%)); }
-.hero .peak { overflow: visible; background-image: url("/mountain-ridge.webp"); filter: var(--photo-top) brightness(.85); -webkit-mask: linear-gradient(#000 74%, transparent 98%); mask: linear-gradient(#000 74%, transparent 98%); }
+.hero .sky { z-index: auto; background-image: url("/mountain-hero.webp"); filter: var(--photo); -webkit-mask: linear-gradient(#000 58%, transparent 84%); mask: linear-gradient(#000 58%, transparent 84%); transform: translateY(calc(var(--scroll, 0) * 12%)) scale(calc(1 + var(--scroll, 0) * .1)); }
+.hero .peak { overflow: visible; background-image: url("/mountain-ridge.webp"); filter: var(--photo) brightness(.85); -webkit-mask: linear-gradient(#000 74%, transparent 98%); mask: linear-gradient(#000 74%, transparent 98%); }
 .stage.front { pointer-events: none; }
 .stage.front::after { content: ""; position: absolute; inset: 55% 0 -1px; background: linear-gradient(transparent, var(--night) 92%); }
 .hero h1 { position: absolute; left: 48.2%; bottom: 60.5%; margin: 0 0 -.14em; padding: .14em .05em; font-size: min(21cqw, 27vw); font-weight: 900; line-height: .74; letter-spacing: -.045em; color: transparent; background: var(--sunset) text; transform: translate(-50%, calc(var(--scroll, 0) * 46%)); animation: word-rise 1.3s cubic-bezier(.16, 1, .3, 1) .1s backwards; }
@@ -65,7 +65,6 @@
 .needs { margin-top: 14px; font-size: 16px; }
 
 /* ---- the pictures: part of the landscape, not boxes on top of it ---- */
-.run { height: 0; }
 .demo { position: relative; min-width: 0; height: min(70svh, 600px); transform: translateY(calc((1 - var(--in)) * 90px)); }
 .demo svg { overflow: visible; }
 
@@ -73,9 +72,14 @@
 .room .verdict { min-height: 2.5em; margin-bottom: 14px; font: 700 clamp(19px, 1.9vw, 24px)/1.25 var(--font-outfit), sans-serif; text-align: center; text-wrap: balance; }
 .room svg { flex: 1; min-height: 0; contain: size; width: 100%; }
 .day { fill: color-mix(in oklab, var(--deep) 74%, black); stroke: var(--jar); stroke-width: 4; stroke-linecap: round; }
-.slab { cursor: pointer; transition: transform .7s cubic-bezier(.5, 0, .25, 1), opacity .55s .1s; }
+/* Short transitions: long enough to smooth the scroll, short enough to feel held by the finger */
+.room svg { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.slab { cursor: grab; transition: transform .32s cubic-bezier(.2, .8, .3, 1), opacity .3s; }
+.slab[data-held="true"] { transition: none; cursor: grabbing; }
 .slab text { font: 600 21px var(--font-inter), sans-serif; fill: var(--ink); }
-.stone { transition: transform .8s cubic-bezier(.3, 1.35, .5, 1) .12s, opacity .2s .12s; }
+.stone { transition: transform .4s cubic-bezier(.3, 1.3, .5, 1), opacity .2s; }
+.stone > a { display: block; transform-origin: 196px 50px; } .stone[data-here="true"] > a { animation: land .5s cubic-bezier(.3, 1.5, .5, 1); }
+@keyframes land { 30% { transform: scale(1.05, .9); } 65% { transform: scale(.98, 1.04); } }
 .stone text { font-family: var(--font-outfit), sans-serif; font-weight: 800; font-size: 27px; fill: var(--ink); }
 .slab:focus-visible, .stone a:focus-visible { outline: none; }
 .slab:focus-visible path, .stone a:focus-visible path { stroke: #fff; stroke-width: 5; }
@@ -84,21 +88,26 @@
 .stone a:hover path { filter: brightness(1.05); }
 
 .pile { position: absolute; inset: 0; margin: auto; width: min(100%, 440px); height: min(100%, 330px); cursor: pointer; touch-action: pan-y; }
-.card { position: absolute; inset: 8% 4% 10%; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; padding: clamp(20px, 2.4vw, 30px); border-radius: 26px; background: var(--cream); color: var(--ink); text-align: left; box-shadow: 0 18px 40px -18px rgba(110,35,25, .4); transition: transform .65s cubic-bezier(.3, 1.1, .4, 1), opacity .5s, background .5s; }
+.card { position: absolute; inset: 8% 4% 10%; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; padding: clamp(20px, 2.4vw, 30px); border-radius: 26px; background: var(--cream); color: var(--ink); text-align: left; box-shadow: 0 18px 40px -18px rgba(110,35,25, .4); transition: transform .38s cubic-bezier(.2, .8, .3, 1), opacity .3s, background .4s; }
 .card small { font-size: 16px; font-weight: 600; color: var(--one-deep); }
 .card b { font: 700 clamp(23px, 2.4vw, 32px)/1.16 var(--font-outfit), sans-serif; letter-spacing: -.02em; }
 .card[data-at="0"] { z-index: 3; }
-.card[data-at="1"] { z-index: 2; transform: rotate(-4deg) translateY(6px); background: var(--card-2); }
-.card[data-at="2"] { z-index: 1; transform: rotate(5deg) translateY(12px) scale(.98); background: var(--card-3); }
-.card[data-at="1"] > *, .card[data-at="2"] > * { visibility: hidden; }
-.card[data-at="-1"] { z-index: 4; transform: translate(-130%, -34%) rotate(-24deg); opacity: 0; pointer-events: none; }
-.card[data-at="-1"][data-odd="true"] { transform: translate(130%, -34%) rotate(24deg); }
+.card[data-at="1"] { z-index: 2; background: var(--card-2); }
+.card[data-at="2"] { z-index: 1; background: var(--card-3); }
+.card > * { transition: opacity .3s; } .card[data-at="1"]:not([data-next="true"]) > *, .card[data-at="2"] > * { opacity: 0; }
+.card[data-next="true"] { background: var(--cream); }
+.card small { display: flex; justify-content: space-between; } .card small i { font-style: normal; opacity: .75; }
+.card[data-at="-1"] { z-index: 4; pointer-events: none; }
+.pile[data-held="true"] .card { transition: none; }
 
 .hill { align-self: end; margin-bottom: -40px; }
-.hill svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.hill-sun { fill: var(--glow); transform: translateY(calc((1 - var(--day)) * 190px)); transition: transform .7s ease-out; }
+.hill svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; touch-action: pan-y; }
+.mount { pointer-events: auto; cursor: pointer; touch-action: pan-y; }
+.cloud { fill: var(--cream); opacity: .75; transform: translateX(calc(var(--day) * 60px)); transition: transform .4s ease-out; } .cloud.low { opacity: .5; transform: translateX(calc(var(--day) * 90px - 60px)); }
+.hills { transform: translateX(calc(var(--day) * -40px)); transition: transform .4s ease-out; }
+.hill-sun { fill: var(--glow); transform: translateY(calc((1 - var(--day)) * 190px)); transition: transform .4s ease-out; }
 .foot { transition: fill .3s; }
-.hiker { transition: transform .5s cubic-bezier(.3, 1.2, .5, 1); }
+.hiker { pointer-events: none; transition: transform .28s ease-out; } .hiker path { transform-origin: 0 -4px; transition: transform .2s; }
 .top-flag path { transform-origin: 214px 54px; transform: scale(0); transition: transform .5s .25s cubic-bezier(.34, 1.7, .64, 1); }
 .top-flag[data-up="true"] path { transform: none; }
 .hill-say { position: absolute; z-index: 1; left: 0; top: 0; }
@@ -111,6 +120,8 @@
 .wish-wall { position: absolute; inset: 34px 0 0; }
 .tide { position: absolute; inset: auto 0 0; height: calc(var(--v) * 1%); border-radius: 26px 26px 0 0; background: var(--tide); transition: height .25s ease-out, background .4s; }
 .wish[data-yes="true"] .tide { background: var(--tide-yes); }
+.wish[data-yes="true"] .wish-stone::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 4px solid var(--cream); animation: ring .8s ease-out both; }
+@keyframes ring { from { transform: scale(.8); opacity: 1; } to { transform: scale(2.1); opacity: 0; } }
 .tide::after { content: ""; position: absolute; inset: calc(100% - 1px) 0 -240px; background: inherit; }
 .line { position: absolute; left: 0; right: 0; border-top: 3px dashed var(--ink); }
 .line span { position: absolute; left: 20px; bottom: 6px; font: 800 17px/1.2 var(--font-outfit), sans-serif; }
@@ -183,6 +194,8 @@
   .roles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bridge text { font-size: 54px; }
 }
+/* Without a mouse to come closer, the lecture photo pans across the room as it passes */
+@media (hover: none) { .stage-photo img { object-position: calc(var(--p) * 62%) 50%; } }
 @media (max-width: 599px) {
   .top nav a:first-child, .top nav a:last-child { display: none; }
   .hero-body { padding-top: 40svh; }
@@ -216,10 +229,15 @@
   .hero-body, .scene-in, .shani-in, .end { padding-inline: max(4vw, 20px, env(safe-area-inset-left), env(safe-area-inset-right)); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero h1, .door, .deck-top { animation: none; }
+  .hero h1, .door, .deck-top, .stone > a { animation: none !important; } .wish-stone::before { content: none !important; }
   .hub * { transition: none !important; }
 }
 
-@media (prefers-reduced-motion: no-preference) { .run { height: var(--run); } }
+.run { height: var(--run); }
+/* One flick of a thumb goes further than a mouse wheel, so the phone gets more road */
+@media (max-width: 899px) { .run { height: calc(var(--run) * 1.4); } }
+
+/* How far through the pinned picture the scroll is */
+.top::after { content: ""; position: absolute; inset: auto 0 0; height: 3px; background: currentColor; transform: scaleX(var(--go, 0)); transform-origin: 0 50%; }
 
 .hub [data-tone="light"] :focus-visible { outline-color: var(--ink); }
