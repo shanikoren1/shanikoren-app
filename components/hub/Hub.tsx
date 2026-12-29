@@ -1,9 +1,10 @@
 import { Fragment } from "react";
-import { ArrowRight, ArrowUpRight, Linkedin, Mail, MessageCircle, Phone } from "lucide-react";
-import { SITE, WHATSAPP_URL, PORTRAIT, STAGE_PHOTO, PHONE, EMAIL } from "../../lib/config";
+import { ArrowRight, Linkedin, Mail, MessageCircle, Phone } from "lucide-react";
+import { SITE, WHATSAPP_URL, PORTRAIT, STAGE_PHOTO, PHONE, EMAIL, HASTANDART_URL } from "../../lib/config";
 import { PATHS } from "../../lib/paths";
 import Motion from "../motion/Motion";
-import { BridgeDemo, ConnectDemo, HabitsDemo, DecideDemo, RoomDemo } from "./Demos";
+import { ConnectDemo, HabitsDemo, DecideDemo, RoomDemo } from "./Demos";
+import ContactForm from "./ContactForm";
 import "./hub.css";
 
 const SCENES = [
@@ -31,8 +32,6 @@ const SCENES = [
 ];
 
 const LINKEDIN = "https://www.linkedin.com/in/shani-koren-hastandart";
-// Shani's AI agency: implementation and AI workshops for companies
-const HASTANDART_URL = "https://hastandart.com";
 
 const ROLES = [
   ["AI Optimization", "Taboola"],
@@ -49,6 +48,25 @@ function Ridge() {
     <svg className="ridge" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true">
       <path className="far" d="M0 150V96L130 58 210 78 360 22 450 60 560 44 700 98 850 40 930 66 1060 14 1180 70 1290 48 1440 92V150Z" />
       <path className="near" d="M0 151V120L90 104 200 126 330 78 420 108 540 92 660 132 800 100 905 118 1040 66 1130 104 1250 90 1350 122 1440 108V151Z" />
+    </svg>
+  );
+}
+
+/** The edge between AI and Shani: two hills and a light bridge that draws itself with the scroll. */
+function Bridge() {
+  return (
+    <svg className="bridge" data-progress viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <g className="cables" fill="none" strokeLinecap="round">
+        <path className="draw" pathLength={1} d="M340 160Q450 130 520 44Q720 220 920 44Q990 130 1100 160" />
+        <path className="posts" d="M520 240V44M920 240V44" />
+        {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => {
+          const t = n / 10, x = 520 + 400 * t, u = (x - 440) / 560;
+          return <path key={n} className="hanger" style={css({ "--at": String(t) })} d={`M${x} ${(44 + 352 * t * (1 - t)).toFixed(1)}V${(168 - 40 * u * (1 - u)).toFixed(1)}`} />;
+        })}
+        <path className="draw deck" pathLength={1} d="M436 169Q720 148 1004 169" />
+      </g>
+      <path className="hills" d="M-2000 340V130L-420 84 -210 142 0 104 150 150 290 122 440 166 500 252 610 290 720 300 830 290 940 252 1000 166 1140 126 1290 152 1440 98 1640 144 1850 90 3440 134V340Z" />
+      <circle className="spark" r="9" />
     </svg>
   );
 }
@@ -113,20 +131,19 @@ export default function Hub() {
         </section>
         <div className="run" style={css({ "--run": "190svh" })} />
 
-        {/* WHO IS TALKING: Shani crosses from people to AI, before she explains the three paths */}
-        <span id="shani" className="stop" />
-        <section className="scene meet" data-scene data-tone="light" style={css({ "--c": "var(--cream)" })} aria-labelledby="shani-title">
-          <Ridge />
-          <div className="scene-in">
-            <div className={PORTRAIT ? "me with-photo" : "me"}>
-              {PORTRAIT && <img src={PORTRAIT} alt="Shani Koren" />}
-              <h2 id="shani-title" className="lit"><span>I study people. </span><span>I work with AI. </span><span>I build the bridge between them.</span></h2>
-              <p>I&apos;m Shani Koren. I turn research on how people think and act into simple methods anyone can use.</p>
+        {/* THE BRIDGE: it draws itself while the page moves from AI to Shani, and leads to the agency */}
+        <section id="shani" className="talk shani" data-scene data-tone="light" style={css({ "--c": "var(--cream)" })} aria-labelledby="shani-title">
+          <Bridge />
+          <div className="talk-in">
+            {PORTRAIT && <img className="portrait" src={PORTRAIT} alt="Shani Koren" data-reveal />}
+            <div className="talk-say">
+              <h2 id="shani-title" data-reveal>I build the bridge between people and AI.</h2>
+              <p data-reveal>I&apos;m Shani Koren. At Hastandart, my AI agency, I find the work that repeats every week, hand it to AI, and stay with your team until it feels easy. You get your time back.</p>
+              <a href={HASTANDART_URL} className="big-go agency" data-magnetic>Visit my AI agency <ArrowRight size={24} aria-hidden="true" /></a>
+              <p className="or"><a href="#talk">Or talk to me first</a></p>
             </div>
-            <BridgeDemo />
           </div>
         </section>
-        <div className="run" style={css({ "--run": "170svh" })} />
 
         <section id="talk" className="talk" data-scene data-tone="dark" style={css({ "--c": "var(--ink)" })} aria-labelledby="talk-title">
           <Ridge />
@@ -135,16 +152,15 @@ export default function Hub() {
               <img src={STAGE_PHOTO.src} alt={STAGE_PHOTO.alt} loading="lazy" />
             </figure>
             <div className="talk-say">
-              <h2 id="talk-title" data-reveal>Let&apos;s talk about your team.</h2>
-              <p data-reveal>Tell me what takes up most of your day. We&apos;ll find a time to meet, and see what AI can take off your hands.</p>
+              <h2 id="talk-title" data-reveal>Let&apos;s find a time to talk.</h2>
+              <p data-reveal>Hebrew, English or Spanish, whatever is comfortable.</p>
+              <ContactForm email={EMAIL} />
               <div className="ways">
-                {PHONE && <a href={`https://wa.me/${PHONE.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" className="way first" data-magnetic data-reveal><MessageCircle size={24} aria-hidden="true" /><span><b>WhatsApp me</b>{PHONE}</span></a>}
-                {PHONE && <a href={`tel:${PHONE.replace(/[^+\d]/g, "")}`} className="way" data-magnetic data-reveal><Phone size={24} aria-hidden="true" /><span><b>Call me</b>{PHONE}</span></a>}
-                <a href={`mailto:${EMAIL}?subject=${encodeURIComponent("Let's find a time to talk")}`} className={PHONE ? "way" : "way first"} data-magnetic data-reveal><Mail size={24} aria-hidden="true" /><span><b>Set a time with me</b>Write me an email</span></a>
-                <a href={HASTANDART_URL} className="way" data-magnetic data-reveal><ArrowUpRight size={24} aria-hidden="true" /><span><b>See my AI work</b>hastandart.com</span></a>
-                <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="way" data-magnetic data-reveal><Linkedin size={24} aria-hidden="true" /><span><b>Connect with me</b>LinkedIn</span></a>
+                {PHONE && <a href={`https://wa.me/${PHONE.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" className="way" data-magnetic><MessageCircle size={20} aria-hidden="true" /> WhatsApp</a>}
+                {PHONE && <a href={`tel:${PHONE.replace(/[^+\d]/g, "")}`} className="way" data-magnetic><Phone size={20} aria-hidden="true" /> Call</a>}
+                <a href={`mailto:${EMAIL}`} className="way" data-magnetic><Mail size={20} aria-hidden="true" /> Email</a>
+                <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="way" data-magnetic><Linkedin size={20} aria-hidden="true" /> LinkedIn</a>
               </div>
-              <p className="langs" data-reveal>We can talk in Hebrew, English or Spanish.</p>
             </div>
             <dl className="roles">
               {ROLES.map(([role, place]) => (
