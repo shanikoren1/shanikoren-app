@@ -42,7 +42,7 @@ export const HASTANDART_URL = "https://hastandart.com";
  *   PHONE: write it with the country code, for example "+972 50 000 0000".
  *   While it is empty the WhatsApp and call buttons do not show.
  */
-export const PHONE: string = "";
+export const PHONE: string = "+972 54 521 2666";
 export const EMAIL = "hastandart11@gmail.com";
 
 /**
