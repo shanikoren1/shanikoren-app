@@ -9,6 +9,7 @@ import {
 import { SITE, WHATSAPP_URL, AUDIOBOOK_URL, PODCAST_URL } from "../../lib/config";
 import PathNav from "../PathNav";
 import Motion from "../motion/Motion";
+import ClimbGame from "./ClimbGame";
 import type { FocusGoal } from "../../lib/goals";
 
 const HUB_KEY = "become_member";
@@ -32,6 +33,7 @@ const TRUTHS = [
 
 export default function HabitsLanding() {
   const [showJoin, setShowJoin] = useState(false);
+  const [climbing, setClimbing] = useState(false);
   const [hubData, setHubData] = useState<{ firstName: string; focus: FocusGoal[] } | null>(null);
   const [joinInitial, setJoinInitial] = useState<{ step: "done"; focus: FocusGoal[]; firstName: string } | null>(null);
 
@@ -46,6 +48,12 @@ export default function HabitsLanding() {
         if (parsed?.focus) setHubData(parsed);
       }
     } catch { /* ignore */ }
+  }, []);
+
+  useEffect(() => {
+    const seen = new IntersectionObserver(([en]) => setClimbing(en.isIntersecting), { rootMargin: "0px 0px -25% 0px" });
+    seen.observe(document.getElementById("climb")!);
+    return () => seen.disconnect();
   }, []);
 
   function openHub() {
@@ -89,8 +97,14 @@ export default function HabitsLanding() {
               <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
             </button>
           </div>
-          <p className="mono-label mt-4" style={{ color: "rgba(255,255,255,0.45)" }}>Free. Takes two minutes.</p>
+          <a href="#climb" className="mt-5 inline-block font-semibold text-white underline underline-offset-4" style={{ fontSize: 16, textShadow: "0 2px 14px rgba(0,0,0,.7)" }}>Or try the climb first</a>
+          <p className="mono-label mt-4" style={{ color: "rgba(255,255,255,0.7)" }}>Free. Takes two minutes.</p>
         </div>
+      </section>
+
+      {/* TRY IT: the whole sprint as a one-minute climb */}
+      <section id="climb" className="px-4 sm:px-6 pt-4 pb-10" style={{ backgroundColor: "#0C0C11" }}>
+        <ClimbGame onStart={open} />
       </section>
 
       {/* ONE-SENTENCE INTRO */}
@@ -199,27 +213,6 @@ export default function HabitsLanding() {
         </div>
       </section>
 
-      {/* JOURNEY — streak card (the version Shani preferred) */}
-      <section className="py-20 px-6" style={{ backgroundColor: "#0C0C11" }}>
-        <div data-reveal className="max-w-3xl mx-auto rounded-3xl overflow-hidden" style={{ border: "1px solid rgba(255,255,255,0.07)" }}>
-          <div className="relative px-7 pt-8 pb-7" style={{ backgroundImage: "linear-gradient(180deg, rgba(12,12,17,0.5), #15151D), url('/mountain-hero.webp')", backgroundSize: "cover", backgroundPosition: "center" }}>
-            <span className="mono-label" style={{ color: "#FFB347" }}>Your journey</span>
-            <h2 className="font-black text-white mt-2" style={{ fontFamily: "var(--font-outfit)", fontSize: "clamp(26px, 5vw, 40px)" }}>Watch yourself climb.</h2>
-          </div>
-          <div className="px-7 py-7" style={{ background: "#15151D" }}>
-            <div className="mb-2">
-              <span className="mono-label block mb-2" style={{ color: "#8E8E9E" }}>Current streak</span>
-              <span className="font-black text-white inline-flex items-center" style={{ fontFamily: "var(--font-outfit)", fontSize: "clamp(40px, 11vw, 60px)", lineHeight: 1 }}>
-                <Flame size={42} className="mr-2.5" color="#FF8A1F" />23 days
-              </span>
-            </div>
-            <p className="text-sm mt-4" style={{ color: "#9A9AA8", fontFamily: "var(--font-inter)" }}>
-              Every focus session and every cheer stacks up. The mountain gets smaller as you get bigger.
-            </p>
-          </div>
-        </div>
-      </section>
-
       {/* FOOTER */}
       <footer className="pt-16 pb-10 px-6 text-center" style={{ backgroundColor: "#0C0C11", borderTop: "1px solid rgba(255,255,255,0.06)" }}>
         <p className="text-sunset font-black mb-5" style={{ fontFamily: "var(--font-outfit)", fontSize: "clamp(56px, 16vw, 140px)", lineHeight: 0.9, letterSpacing: "-0.04em" }}>{SITE.name}</p>
@@ -231,8 +224,8 @@ export default function HabitsLanding() {
         </p>
       </footer>
 
-      {/* Sticky CTA (mobile) */}
-      {!showJoin && (
+      {/* Sticky CTA (mobile), out of the way while the climb is on screen */}
+      {!showJoin && !climbing && (
         <div className="fixed bottom-0 inset-x-0 z-40 p-4 sm:hidden" style={{ paddingBottom: "calc(16px + env(safe-area-inset-bottom))", background: "linear-gradient(180deg, rgba(12,12,17,0) 0%, rgba(12,12,17,0.9) 40%)" }}>
           {hubData ? (
             <button onClick={openHub}

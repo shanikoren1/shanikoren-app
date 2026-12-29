@@ -32,10 +32,10 @@ export function ConnectDemo() {
 }
 
 const DAYS = SITE.sprintWeeks * 7;
-const TRAIL: [number, number][] = [[22, 301], [172, 274], [142, 236], [216, 200], [172, 162], [224, 128], [214, 64]];
+export const TRAIL: [number, number][] = [[22, 301], [172, 274], [142, 236], [216, 200], [172, 162], [224, 128], [214, 64]];
 
 /** The point a given share of the way up the trail. */
-function onTrail(t: number): [number, number] {
+export function onTrail(t: number): [number, number] {
   const legs = TRAIL.slice(1).map((p, i) => Math.hypot(p[0] - TRAIL[i][0], p[1] - TRAIL[i][1]));
   let left = t * legs.reduce((a, b) => a + b, 0);
   for (let i = 0; i < legs.length; i++) {
@@ -127,7 +127,7 @@ export function RoomDemo() {
 
   return (
     <div className="demo room">
-      <svg viewBox="0 0 400 392" role="img" aria-label={`Your day: ${left} kinds of busywork, ${stones} of the three important things`}>
+      <svg viewBox="0 0 400 392" role="group" aria-label={`Your day: ${left} kinds of busywork, ${stones} of the three important things`}>
         <path className="day" d="M22 14V346Q22 380 56 380H344Q378 380 378 346V14" />
         {GRAVEL.map((row, i) => (
           <g key={i} className="gravel" style={given[i]
@@ -140,14 +140,16 @@ export function RoomDemo() {
           <g key={p.id} className="stone" style={k < stones
             ? { transform: `translate(0px, ${FLOOR - left * LAYER - (k + 1) * STONE}px)` }
             : { transform: "translate(0px, -240px)", opacity: 0 }}>
-            <path d={STONES[k]} fill={p.color} />
-            <text x="196" y="60" textAnchor="middle">{["Communication", "Good habits", "Decisions"][k]}</text>
+            <a href={p.href} aria-label={p.label} tabIndex={k < stones ? 0 : -1} aria-hidden={k >= stones}>
+              <path d={STONES[k]} fill={p.color} />
+              <text x="196" y="60" textAnchor="middle">{["Communication", "Good habits", "Decisions"][k]}</text>
+            </a>
           </g>
         ))}
       </svg>
       <p className="verdict" aria-live="polite">
         {free === 0 ? "This is a full day. Tap what AI could do for you."
-          : left === 0 ? "Now there is room for what matters."
+          : left === 0 ? "Now there is room for what matters. Tap a stone to open it."
           : stones === 0 ? "One less. Keep going."
           : `There is room for ${["better communication", "good habits too"][stones - 1]}. Keep going.`}
       </p>

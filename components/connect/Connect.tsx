@@ -1,228 +1,288 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
-import { Plus, X, ArrowRight, Check, Users, Heart, RotateCcw, MessageCircle } from "lucide-react";
+import { useState, useEffect, useRef, useCallback } from "react";
+import { Plus, X, ArrowRight, Flame, Shuffle, RotateCcw, MessageCircle } from "lucide-react";
 import { CONNECT_LAYERS } from "../../lib/connectQuestions";
 import { SITE, WHATSAPP_URL } from "../../lib/config";
 import PathNav from "../PathNav";
+import "../play/play.css";
+
+/**
+ * The question game, played around a campfire. A spark picks who is next, they turn the
+ * card, answer out loud, and throw the card into the fire. Every answer feeds the fire
+ * and lights a star, and the questions open up as it grows.
+ */
 
 type Phase = "setup" | "play" | "done";
+type Turn = "choosing" | "facedown" | "open" | "burning";
 
-const BG = "#0C0C11";
-const CARD = "#15151D";
-const CORAL = "#FF6F91";
-const GRAD = "linear-gradient(135deg, #FF6F91 0%, #FFB347 100%)";
-const WARMTH_TARGET = 12;
+const MAX_PEOPLE = 12;
+const FULL_FIRE = 12; // answers until the fire is at its biggest
+const THROW = 80; // pixels down that count as "into the fire"
+const SWAP = 110; // pixels sideways that count as "ask me something else"
 
-interface Current { person: string; layerIdx: number; question: string; }
+interface Card { layerIdx: number; question: string }
+
+const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const buzz = (ms: number) => { try { navigator.vibrate?.(ms); } catch { /* not supported */ } };
+
+/** Star places are fixed by their number, so the sky never jumps around. */
+const star = (i: number) => ({ x: 6 + ((i * 37 + 11) % 89), y: 8 + ((i * 53 + 7) % 80) });
+
+/** Seats on a half circle around the fire, in percent of the stage. */
+function seat(i: number, n: number) {
+  const a = Math.PI * (n === 1 ? 0.5 : 1 - i / (n - 1));
+  return { left: `${50 + Math.cos(a) * 41}%`, bottom: `${10 + Math.sin(a) * 58}%` };
+}
 
 export default function Connect() {
   const [phase, setPhase] = useState<Phase>("setup");
-  const [names, setNames] = useState<string[]>(["", ""]);
-  const [round, setRound] = useState(0);
-  const [current, setCurrent] = useState<Current | null>(null);
-  const [usedByLayer, setUsedByLayer] = useState<Record<string, number[]>>({});
-  const [celebrating, setCelebrating] = useState(false);
+  const [people, setPeople] = useState<string[]>([]);
+  const [typed, setTyped] = useState("");
+  const [turn, setTurn] = useState<Turn>("choosing");
+  const [who, setWho] = useState(0);
+  const [queue, setQueue] = useState<number[]>([]);
+  const [answers, setAnswers] = useState(0);
+  const [card, setCard] = useState<Card | null>(null);
+  const [cardKey, setCardKey] = useState(0);
+  const [drag, setDrag] = useState<{ x: number; y: number } | null>(null);
+  const [sparks, setSparks] = useState<number[]>([]);
+  const used = useRef<Record<string, number[]>>({});
+  const grab = useRef<{ x: number; y: number; moved: boolean } | null>(null);
+  const timers = useRef<number[]>([]);
+  const nameBox = useRef<HTMLInputElement>(null);
 
-  const validNames = names.map((n) => n.trim()).filter(Boolean);
+  const later = (fn: () => void, ms: number) => { timers.current.push(window.setTimeout(fn, ms)); };
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
-  function setName(i: number, v: string) {
-    setNames((p) => p.map((n, idx) => (idx === i ? v : n)));
+  // ---- setting up ----
+  const name = typed.trim();
+  const ready = people.length + (name ? 1 : 0) >= 2;
+
+  function addPerson() {
+    if (!name || people.length >= MAX_PEOPLE) return;
+    setPeople([...people, name]);
+    setTyped("");
+    nameBox.current?.focus();
   }
-  function addName() { setNames((p) => [...p, ""]); }
-  function removeName(i: number) { setNames((p) => (p.length <= 2 ? p : p.filter((_, idx) => idx !== i))); }
 
-  // Compute the person + question for a given round, drawing from the right depth layer.
-  const advanceTo = useCallback((r: number, names: string[], used: Record<string, number[]>) => {
-    const n = names.length;
-    const person = names[r % n];
-    const roundsPerLayer = Math.max(n, 3);
-    const layerIdx = Math.min(CONNECT_LAYERS.length - 1, Math.floor(r / roundsPerLayer));
+  // ---- playing ----
+  const draw = useCallback((answered: number, count: number): Card => {
+    const perLayer = Math.max(count, 3);
+    const layerIdx = Math.min(CONNECT_LAYERS.length - 1, Math.floor(answered / perLayer));
     const layer = CONNECT_LAYERS[layerIdx];
-    const all = layer.questions.map((_, i) => i);
-    let usedForLayer = used[layer.id] ?? [];
-    let pool = all.filter((i) => !usedForLayer.includes(i));
-    if (pool.length === 0) { usedForLayer = []; pool = all; }
-    const qi = pool[Math.floor(Math.random() * pool.length)];
-    setUsedByLayer({ ...used, [layer.id]: [...usedForLayer, qi] });
-    setCurrent({ person, layerIdx, question: layer.questions[qi] });
-    setRound(r);
+    let seen = used.current[layer.id] ?? [];
+    let pool = layer.questions.map((_, i) => i).filter((i) => !seen.includes(i));
+    if (!pool.length) { seen = []; pool = layer.questions.map((_, i) => i); }
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    used.current[layer.id] = [...seen, pick];
+    return { layerIdx, question: layer.questions[pick] };
   }, []);
 
+  /** Everyone gets one turn per lap, in a surprising order, and nobody twice in a row. */
+  const nextTurn = useCallback((group: string[], waiting: number[], last: number, answered: number) => {
+    let line = waiting;
+    if (!line.length) {
+      line = group.map((_, i) => i);
+      for (let i = line.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [line[i], line[j]] = [line[j], line[i]]; }
+      if (line[0] === last && line.length > 1) line.push(line.shift()!);
+    }
+    const [chosen, ...rest] = line;
+    setQueue(rest);
+    setCard(draw(answered, group.length));
+    setCardKey((k) => k + 1);
+
+    if (still()) { setWho(chosen); setTurn("facedown"); return; }
+    // The spark runs around the circle, slows down, and lands on the chosen one.
+    setTurn("choosing");
+    const n = group.length;
+    const hops = n * (n < 5 ? 2 : 1) + 1;
+    let at = 0;
+    for (let h = 0; h <= hops; h++) {
+      const seatNow = (((chosen - (hops - h)) % n) + n) % n;
+      later(() => { setWho(seatNow); if (h === hops) { buzz(18); setTurn("facedown"); } }, at);
+      at += 55 + (h / hops) ** 3 * 230;
+    }
+  }, [draw]);
+
   function start() {
-    if (validNames.length < 2) return;
-    setUsedByLayer({});
-    advanceTo(0, validNames, {});
-    setPhase("play");
+    const group = name ? [...people, name].slice(0, MAX_PEOPLE) : people;
+    if (group.length < 2) return;
+    setPeople(group); setTyped("");
+    again(group);
   }
-
-  const handleDone = useCallback(() => {
-    if (celebrating) return;
-    setCelebrating(true);
-    window.setTimeout(() => {
-      advanceTo(round + 1, validNames, usedByLayer);
-      setCelebrating(false);
-    }, 950);
-  }, [celebrating, round, validNames, usedByLayer, advanceTo]);
-
-  function playAgain() {
-    setNames(["", ""]);
-    setRound(0);
-    setCurrent(null);
-    setUsedByLayer({});
-    setPhase("setup");
+  function again(group = people) {
+    timers.current.forEach(clearTimeout);
+    used.current = {};
+    setAnswers(0); setPhase("play");
+    window.scrollTo({ top: 0, behavior: "instant" });
+    nextTurn(group, [], -1, 0);
   }
+  function newGroup() { timers.current.forEach(clearTimeout); setPeople([]); setPhase("setup"); }
+  function finish() { timers.current.forEach(clearTimeout); setPhase("done"); window.scrollTo({ top: 0, behavior: "instant" }); }
 
-  // Spacebar / Enter triggers Done during play, for a shared screen.
+  const crackle = useCallback(() => {
+    if (still()) return;
+    const id = Date.now() + Math.random();
+    setSparks((s) => [...s.slice(-3), id]);
+    later(() => setSparks((s) => s.filter((x) => x !== id)), 1100);
+  }, []);
+
+  const open = useCallback(() => { setTurn("open"); buzz(10); }, []);
+  const burn = useCallback(() => {
+    if (turn !== "open") return;
+    setTurn("burning"); setDrag(null);
+    const total = answers + 1;
+    later(() => { setAnswers(total); crackle(); buzz(30); }, still() ? 0 : 420);
+    later(() => nextTurn(people, queue, who, total), still() ? 60 : 1150);
+  }, [turn, answers, people, queue, who, nextTurn, crackle]);
+  const swap = useCallback(() => {
+    if (turn !== "open") return;
+    setDrag(null); setCard(draw(answers, people.length)); setCardKey((k) => k + 1);
+  }, [turn, answers, people.length, draw]);
+
+  // Space or Enter moves the game on, for a shared screen. Focused buttons keep their own keys.
   useEffect(() => {
     if (phase !== "play") return;
-    const h = (e: KeyboardEvent) => {
-      if (e.key === " " || e.key === "Enter") { e.preventDefault(); handleDone(); }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.repeat || (e.key !== " " && e.key !== "Enter") || (e.target as Element).closest("a, button")) return;
+      e.preventDefault();
+      if (turn === "facedown") open(); else burn();
     };
-    window.addEventListener("keydown", h);
-    return () => window.removeEventListener("keydown", h);
-  }, [phase, handleDone]);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [phase, turn, open, burn]);
 
-  const warmth = Math.min(100, Math.round((round / WARMTH_TARGET) * 100));
-  const layer = current ? CONNECT_LAYERS[current.layerIdx] : CONNECT_LAYERS[0];
+  // ---- throwing the card ----
+  function down(e: React.PointerEvent) {
+    if (turn !== "open") return;
+    grab.current = { x: e.clientX, y: e.clientY, moved: false };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  }
+  function move(e: React.PointerEvent) {
+    const g = grab.current;
+    if (!g) return;
+    const x = e.clientX - g.x, y = e.clientY - g.y;
+    if (Math.hypot(x, y) > 6) g.moved = true;
+    if (g.moved) setDrag({ x, y: Math.max(-24, y) });
+  }
+  function up() {
+    const g = grab.current;
+    grab.current = null;
+    if (!g?.moved || !drag) { setDrag(null); return; }
+    if (drag.y > THROW && drag.y > Math.abs(drag.x)) burn();
+    else if (Math.abs(drag.x) > SWAP) swap();
+    else setDrag(null);
+  }
+
+  const layer = CONNECT_LAYERS[card?.layerIdx ?? 0];
+  const heat = phase === "setup" ? 0.25 + Math.min(people.length, 6) * 0.05 : 0.45 + Math.min(answers / FULL_FIRE, 1) * 0.55;
+  const near = drag ? Math.max(0, Math.min(1, drag.y / THROW)) : 0;
+  const face = turn === "open" || turn === "burning";
+
+  const circle = (
+    <div className="circle" style={{ "--heat": heat + near * 0.12 } as React.CSSProperties}>
+      {people.map((p, i) => (
+        <div key={i} className="seat" data-on={phase === "play" && who === i} data-many={people.length > 7} style={seat(i, people.length)}>
+          {phase === "setup"
+            ? <button type="button" onClick={() => setPeople(people.filter((_, j) => j !== i))} aria-label={`Remove ${p}`}><b>{[...p][0]?.toUpperCase()}</b><X size={13} aria-hidden="true" /></button>
+            : <b aria-hidden="true">{[...p][0]?.toUpperCase()}</b>}
+          <span>{p}</span>
+        </div>
+      ))}
+      <button type="button" className="fire" onClick={crackle} aria-label="Poke the fire">
+        <svg viewBox="0 0 200 220" aria-hidden="true">
+          <g className="flames">
+            <path className="f1" d="M100 8 C122 52 168 78 166 132 C165 176 136 198 100 198 C64 198 35 176 34 132 C33 98 56 88 62 56 C76 66 82 76 84 88 C98 66 104 38 100 8Z" />
+            <path className="f2" d="M104 62 C118 92 146 108 144 146 C143 178 124 196 100 196 C76 196 57 178 58 148 C59 126 74 118 80 98 C88 106 92 112 94 120 C102 104 106 84 104 62Z" />
+            <path className="f3" d="M101 112 C110 130 126 142 125 164 C124 184 114 196 100 196 C86 196 76 184 77 166 C78 150 92 140 101 112Z" />
+          </g>
+          <path d="M30 206 L160 178 L166 192 L36 220Z" fill="#5B3524" /><path d="M170 206 L40 178 L34 192 L164 220Z" fill="#7A4A31" />
+          <circle cx="37" cy="213" r="7" fill="#C98A5C" /><circle cx="163" cy="213" r="7" fill="#C98A5C" />
+        </svg>
+        {sparks.map((id) => (
+          <span key={id} className="sparks" aria-hidden="true">
+            {Array.from({ length: 9 }, (_, i) => <i key={i} style={{ "--sx": `${(i - 4) * 19 + (i % 3) * 6}px`, "--sy": `${-120 - ((i * 47) % 90)}px`, animationDelay: `${i * 22}ms` } as React.CSSProperties} />)}
+          </span>
+        ))}
+      </button>
+    </div>
+  );
 
   return (
-    <main className="min-h-screen" style={{ backgroundColor: BG, color: "#fff" }}>
+    <main className="camp" data-phase={phase}>
+      <div className="sky" aria-hidden="true" style={{ "--night": phase === "setup" ? 0 : Math.min(answers / FULL_FIRE, 1) } as React.CSSProperties}>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+          {phase === "done" && answers > 1 && <polyline points={Array.from({ length: Math.min(answers, 60) }, (_, i) => star(i)).sort((a, b) => a.x - b.x).map((s) => `${s.x},${s.y}`).join(" ")} />}
+        </svg>
+        {Array.from({ length: Math.min(answers, 60) }, (_, i) => <i key={i} style={{ left: `${star(i).x}%`, top: `${star(i).y}%` }} />)}
+      </div>
 
       <PathNav current="connect" />
 
-      <div className="relative z-10 max-w-xl mx-auto px-6 pt-10 pb-24">
-        {/* SETUP */}
-        {phase === "setup" && (
-          <div className="lift-in">
-            <div className="mb-8">
-              <span className="mono-label" style={{ color: CORAL }}>A question game</span>
-              <h1 className="font-black mt-2 mb-3" style={{ fontFamily: "var(--font-outfit)", fontSize: "clamp(34px, 8vw, 56px)", lineHeight: 1.02, letterSpacing: "-0.03em" }}>
-                Turn the room into a real conversation.
-              </h1>
-              <p className="text-base leading-relaxed" style={{ color: "#C4C4CC", fontFamily: "var(--font-inter)" }}>
-                Add everyone who is here. One phone, passed around. It asks a different person a warm question each turn, and the questions open up as you go. Answer out loud, tap done, keep going.
-              </p>
-            </div>
-
-            <label className="mono-label block mb-3" style={{ color: "#9A9AA8" }}>Who is playing?</label>
-            <div className="flex flex-col gap-2.5 mb-4">
-              {names.map((n, i) => (
-                <div key={i} className="flex items-center gap-2">
-                  <div aria-hidden="true" className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: "rgba(255,111,145,0.12)", color: CORAL, fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: 13 }}>{i + 1}</div>
-                  <input value={n} onChange={(e) => setName(i, e.target.value)}
-                    onKeyDown={(e) => { if (e.key === "Enter" && i === names.length - 1 && n.trim()) addName(); }}
-                    aria-label={`Participant name ${i + 1}`}
-                    placeholder={`Name ${i + 1}`} autoCapitalize="words"
-                    className="flex-1 rounded-xl px-4 py-3 outline-none"
-                    style={{ border: "1.5px solid rgba(255,255,255,0.1)", background: CARD, color: "#fff", fontFamily: "var(--font-inter)", fontSize: 16 }} />
-                  {names.length > 2 && (
-                    <button onClick={() => removeName(i)} className="w-9 h-9 flex items-center justify-center rounded-lg" style={{ color: "#8E8E9E" }} aria-label="Remove">
-                      <X size={16} />
-                    </button>
-                  )}
-                </div>
-              ))}
-            </div>
-            <button onClick={addName} className="inline-flex items-center gap-2 text-sm font-semibold mb-8" style={{ color: CORAL, fontFamily: "var(--font-inter)" }}>
-              <Plus size={16} /> Add another person
-            </button>
-
-            <button onClick={start} disabled={validNames.length < 2}
-              className="w-full inline-flex items-center justify-center gap-2.5 py-4 rounded-xl font-bold transition-all hover:-translate-y-0.5 disabled:opacity-40"
-              style={{ background: GRAD, color: "#0C0C11", fontFamily: "var(--font-inter)", fontSize: 16, boxShadow: "0 10px 40px rgba(255,111,145,0.3)" }}>
-              Start the questions <ArrowRight size={18} />
-            </button>
-            <p className="mono-label mt-3 text-center" style={{ color: "#8E8E9E" }}>Two people or more. No sign up.</p>
-          </div>
-        )}
-
-        {/* PLAY */}
-        {phase === "play" && current && (
+      {phase === "setup" && (
+        <div className="camp-setup lift-in">
           <div>
-            {/* warmth meter + round */}
-            <div className="mb-7">
-              <div className="flex items-center justify-between mb-2.5">
-                <span className="mono-label" style={{ color: CORAL }}>{layer.title}</span>
-                <span className="mono-label" style={{ color: "#8E8E9E" }}>Round {round + 1}</span>
+            <h1>Turn the room into a real conversation.</h1>
+            <p>Sit everyone around the fire. One phone, passed around. A spark picks who is next, and the questions open up as the fire grows.</p>
+            <form className="who-form" onSubmit={(e) => { e.preventDefault(); addPerson(); }}>
+              <label htmlFor="player">Who is here?</label>
+              <div>
+                <input id="player" ref={nameBox} value={typed} onChange={(e) => setTyped(e.target.value)} placeholder={people.length ? "And who else?" : "First name"} autoCapitalize="words" autoComplete="off" maxLength={24} enterKeyHint="done" />
+                <button type="submit" disabled={!name || people.length >= MAX_PEOPLE}><Plus size={18} aria-hidden="true" /> Add</button>
               </div>
-              <div className="h-1.5 rounded-full" style={{ background: "rgba(255,255,255,0.08)" }}>
-                <div className="h-full rounded-full" style={{ width: `${warmth}%`, background: GRAD, transition: "width 0.6s ease" }} />
-              </div>
-              <p className="text-xs mt-2" style={{ color: "#8E8E9E", fontFamily: "var(--font-inter)" }}>{layer.subtitle}</p>
-            </div>
-
-            {/* question card */}
-            <div key={round} className="lift-in relative rounded-3xl px-7 py-12 text-center overflow-hidden" style={{ background: CARD, border: `1px solid ${CORAL}3D`, boxShadow: `0 0 70px ${CORAL}1A`, minHeight: 320 }}>
-              {/* celebration */}
-              {celebrating && (
-                <>
-                  <div className="pointer-events-none absolute left-0 right-0 top-0 flex justify-center" aria-hidden>
-                    {Array.from({ length: 22 }).map((_, i) => (
-                      <span key={i} style={{ position: "absolute", left: `${(i / 22) * 100}%`, width: 8, height: 8, borderRadius: 2, background: ["#FF6F91", "#FFB347", "#FF8A1F", "#FFD98C"][i % 4], animation: `confetti-fall 1.3s ease-in ${(i % 6) * 0.1}s both` }} />
-                    ))}
-                  </div>
-                  <span aria-hidden="true" className="rise-away absolute left-1/2 top-1/3 -translate-x-1/2 inline-flex items-center gap-1.5 font-bold" style={{ color: CORAL, fontFamily: "var(--font-outfit)", fontSize: 22 }}>
-                    <Heart size={20} fill={CORAL} /> warmer
-                  </span>
-                </>
-              )}
-
-              <div role="status" aria-live="polite" className={celebrating ? "opacity-30 transition-opacity" : "transition-opacity"}>
-                <p className="mono-label mb-5" style={{ color: CORAL }}>Over to</p>
-                <h2 className="font-black mb-6" style={{ fontFamily: "var(--font-outfit)", fontSize: "clamp(30px, 8vw, 52px)", lineHeight: 1, letterSpacing: "-0.03em", background: GRAD, WebkitBackgroundClip: "text", backgroundClip: "text", WebkitTextFillColor: "transparent" }}>
-                  {current.person}
-                </h2>
-                <p className="text-xl md:text-2xl leading-snug mx-auto" style={{ color: "#fff", fontFamily: "var(--font-outfit)", maxWidth: 420, fontWeight: 600 }}>
-                  {current.question}
-                </p>
-              </div>
-            </div>
-
-            {/* done */}
-            <button onClick={handleDone} disabled={celebrating}
-              className="mt-6 w-full inline-flex items-center justify-center gap-2.5 py-4 rounded-xl font-bold transition-all hover:-translate-y-0.5 disabled:opacity-70"
-              style={{ background: GRAD, color: "#0C0C11", fontFamily: "var(--font-inter)", fontSize: 16, boxShadow: "0 10px 40px rgba(255,111,145,0.3)" }}>
-              <Check size={18} /> Done, next person
-            </button>
-            <button onClick={() => setPhase("done")} className="mt-3 w-full text-sm text-center" style={{ color: "#8E8E9E", fontFamily: "var(--font-inter)" }}>
-              We are warmed up, finish
-            </button>
+            </form>
+            <button type="button" className="go" onClick={start} disabled={!ready} data-magnetic>Light the fire <ArrowRight size={19} aria-hidden="true" /></button>
+            <p className="hint" aria-live="polite">{ready ? "Tap a name to take it out of the circle." : people.length ? "One more person and you can start." : "Two people or more. No sign up."}</p>
           </div>
-        )}
+          {circle}
+        </div>
+      )}
 
-        {/* DONE */}
-        {phase === "done" && (
-          <div className="lift-in pt-6 text-center">
-            <div className="mx-auto mb-6 w-20 h-20 rounded-full flex items-center justify-center soft-pulse" style={{ background: GRAD, boxShadow: "0 12px 50px rgba(255,111,145,0.4)" }}>
-              <Users size={36} color="#0C0C11" />
+      {phase === "play" && card && (
+        <div className="camp-play">
+          <p className="layer"><strong>{layer.title}</strong><span>{layer.subtitle}</span></p>
+
+          <div className="table">
+            <div key={cardKey} className="qcard" data-face={face} data-turn={turn} data-held={!!drag}
+              style={drag ? { transform: `translate(${drag.x}px, ${drag.y}px) rotate(${drag.x / 22}deg) scale(${1 - near * 0.12})` } : undefined}
+              onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={() => { grab.current = null; setDrag(null); }}>
+              <button type="button" className="back" onClick={open} disabled={turn !== "facedown"} tabIndex={face ? -1 : 0} aria-hidden={face}>
+                <Flame size={30} aria-hidden="true" />
+                <b>{turn === "choosing" ? "And next is" : people[who]}</b>
+                <span>{turn === "choosing" ? "the spark is choosing" : "This one is yours. Tap to turn it over."}</span>
+              </button>
+              <div className="front" aria-hidden={!face}>
+                <b>{people[who]}</b>
+                <p>{card.question}</p>
+              </div>
             </div>
-            <h2 className="font-black mb-3" style={{ fontFamily: "var(--font-outfit)", fontSize: "clamp(28px, 7vw, 42px)", lineHeight: 1.05, letterSpacing: "-0.03em" }}>
-              You just built something real.
-            </h2>
-            <p className="text-base leading-relaxed mx-auto mb-9" style={{ color: "#C4C4CC", fontFamily: "var(--font-inter)", maxWidth: 380 }}>
-              The best connections start with a real question. Keep them going whenever you are together.
-            </p>
-
-            <button onClick={playAgain}
-              className="w-full inline-flex items-center justify-center gap-2 py-4 rounded-xl font-bold transition-all hover:-translate-y-0.5"
-              style={{ background: GRAD, color: "#0C0C11", fontFamily: "var(--font-inter)", fontSize: 16 }}>
-              <RotateCcw size={17} /> Play again
-            </button>
-
-            {WHATSAPP_URL && (
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"
-                className="mt-3 w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-xl font-semibold transition-all hover:-translate-y-0.5"
-                style={{ border: `1.5px solid ${CORAL}66`, color: CORAL, fontFamily: "var(--font-inter)", fontSize: 15 }}>
-                <MessageCircle size={16} /> Join the {SITE.name} community
-              </a>
-            )}
-            <a href="/" className="mt-5 inline-block text-sm font-semibold" style={{ color: "#8E8E9E", fontFamily: "var(--font-inter)" }}>
-              Back to the three paths
-            </a>
+            <p className="sr-only" role="status">{turn === "facedown" ? `${people[who]}, it is your turn.` : turn === "open" ? `${people[who]}: ${card.question}` : ""}</p>
           </div>
-        )}
-      </div>
+
+          {circle}
+
+          <div className="camp-actions">
+            <button type="button" className="go" onClick={turn === "facedown" ? open : burn} disabled={turn === "choosing" || turn === "burning"}>
+              {turn === "open" || turn === "burning" ? <><Flame size={19} aria-hidden="true" /> Answered. Into the fire</> : "Turn the card"}
+            </button>
+            <button type="button" className="quiet" onClick={swap} disabled={turn !== "open"}><Shuffle size={16} aria-hidden="true" /> Ask me something else</button>
+            <button type="button" className="quiet" onClick={finish}>Finish</button>
+          </div>
+        </div>
+      )}
+
+      {phase === "done" && (
+        <div className="camp-done lift-in">
+          <h2>{answers ? `${answers} ${answers === 1 ? "star" : "stars"} you did not have before.` : "The fire is ready when you are."}</h2>
+          <p>{answers ? "Each one is a real answer from this circle. Keep asking whenever you are together." : "Even one real question can change an evening."}</p>
+          {circle}
+          <button type="button" className="go" onClick={() => again()}><RotateCcw size={18} aria-hidden="true" /> Play again</button>
+          <button type="button" className="quiet" onClick={newGroup}>Start with a new group</button>
+          {WHATSAPP_URL && <a className="line-btn" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"><MessageCircle size={17} aria-hidden="true" /> Join the {SITE.name} community</a>}
+          <a className="quiet" href="/">Back to the three paths</a>
+        </div>
+      )}
     </main>
   );
 }

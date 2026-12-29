@@ -12,6 +12,7 @@ export const CLEAR_YES = 80; // the bar, per criterion, for a "clear yes"
 
 export interface OptionResult {
   name: string;
+  index: number;    // its place in the original list
   scores: number[]; // per criterion, 0-100
   min: number;      // weakest non-negotiable
   avg: number;      // overall
@@ -30,7 +31,7 @@ export function evaluate(options: string[], scoreMatrix: number[][]): DecideResu
     const scores = scoreMatrix[i] ?? [];
     const min = scores.length ? Math.min(...scores) : 0;
     const avg = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 0;
-    return { name, scores, min, avg, passes: scores.length > 0 && scores.every((s) => s >= CLEAR_YES) };
+    return { name, index: i, scores, min, avg, passes: scores.length > 0 && scores.every((s) => s >= CLEAR_YES) };
   });
 
   const ranked = [...results].sort((a, b) => {

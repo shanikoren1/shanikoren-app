@@ -38,6 +38,8 @@ npm run lint
 - `components/motion/Motion.tsx` — all scroll, pointer and door motion, driven by `data-*` attributes. CSS defaults are the finished state.
 - `components/PathNav.tsx`, `lib/paths.ts` — shared header and the single source for the three paths.
 - `lib/config.ts` → `PORTRAIT` — set a photo path to show it in "Meet Shani".
+- `components/play/play.css` — styles for the three playable paths: `connect/Connect.tsx` (campfire question game), `habits/ClimbGame.tsx` (three weeks in one minute), `decide/Stones.tsx` (lift each option over the clear-yes line).
+- `lib/connectQuestions.ts` — the question bank. Add questions by adding strings to a layer.
 - `app/checkin/page.tsx` — focus-timer check-in flow.
 - `components/JoinFlow.tsx` — the multi-step survey (identity → long-term → 2-goal cap → schedule → contact → calendar+chat).
 - `components/FocusTimer.tsx` — timer ring + reward screen + confetti.

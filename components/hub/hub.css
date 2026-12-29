@@ -173,3 +173,10 @@
   .hero h1, .door, .deck-top { animation: none; }
   .hub * { transition: none !important; }
 }
+
+/* The stones in the jar open their page */
+.stone a { cursor: pointer; }
+.stone a path { transition: filter .2s; }
+.stone a:hover path { filter: brightness(1.12); }
+.stone a:focus-visible { outline: none; }
+.stone a:focus-visible path { stroke: #fff; stroke-width: 5; }
