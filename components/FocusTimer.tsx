@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { Play, Pause, RotateCcw, MessageCircle, Check } from "lucide-react";
 import { WHATSAPP_URL } from "../lib/config";
 
-const FLAME = "linear-gradient(135deg, #FF6A1A 0%, #FFB347 100%)";
+const FLAME = "linear-gradient(135deg, var(--flame) 0%, var(--gold-2) 100%)";
 const DURATIONS = [20, 45, 60];
 
 interface Props { goalLabel: string; }
@@ -52,13 +52,13 @@ export default function FocusTimer({ goalLabel }: Props) {
             strokeDasharray={C} strokeDashoffset={C * (1 - progress)} style={{ transition: "stroke-dashoffset 1s linear" }} />
           <defs>
             <linearGradient id="flame" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#FF6A1A" /><stop offset="100%" stopColor="#FFB347" />
+              <stop offset="0%" stopColor="var(--flame)" /><stop offset="100%" stopColor="var(--gold-2)" />
             </linearGradient>
           </defs>
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
           <span className="font-black text-white" style={{ fontFamily: "var(--font-outfit)", fontSize: 56, letterSpacing: "-0.03em" }}>{mm}:{ss}</span>
-          <span className="mono-label mt-1" style={{ color: "#8E8E9E" }}>{phase === "setup" ? "ready" : phase === "paused" ? "paused" : "stay focused"}</span>
+          <span className="mono-label mt-1" style={{ color: "var(--mute)" }}>{phase === "setup" ? "ready" : phase === "paused" ? "paused" : "stay focused"}</span>
         </div>
       </div>
 
@@ -66,7 +66,7 @@ export default function FocusTimer({ goalLabel }: Props) {
         <div className="flex gap-2.5 mt-8">
           {DURATIONS.map((d) => (
             <button key={d} onClick={() => setMinutes(d)} className="px-5 py-2.5 rounded-xl text-sm font-semibold transition-all"
-              style={{ border: minutes === d ? "1.5px solid #FF8A1F" : "1.5px solid rgba(255,255,255,0.1)", background: minutes === d ? "rgba(255,106,26,0.12)" : "transparent", color: minutes === d ? "#FF8A1F" : "#9A9AA8", fontFamily: "var(--font-inter)" }}>
+              style={{ border: minutes === d ? "1.5px solid var(--two)" : "1.5px solid rgba(255,255,255,0.1)", background: minutes === d ? "color-mix(in srgb, var(--flame) 12%, transparent)" : "transparent", color: minutes === d ? "var(--two)" : "var(--mute)", fontFamily: "var(--font-inter)" }}>
               {d} min
             </button>
           ))}
@@ -76,7 +76,7 @@ export default function FocusTimer({ goalLabel }: Props) {
       <div className="flex items-center gap-3 mt-8">
         {phase === "setup" && (
           <button onClick={() => setPhase("running")} className="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-black transition-all hover:-translate-y-0.5"
-            style={{ background: FLAME, fontFamily: "var(--font-inter)", boxShadow: "0 10px 40px rgba(255,106,26,0.35)" }}>
+            style={{ background: FLAME, fontFamily: "var(--font-inter)", boxShadow: "0 10px 40px color-mix(in srgb, var(--flame) 35%, transparent)" }}>
             <Play size={18} /> Start focus
           </button>
         )}
@@ -86,18 +86,18 @@ export default function FocusTimer({ goalLabel }: Props) {
           </button>
         )}
         {phase === "paused" && (
-          <button onClick={() => setPhase("running")} className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-bold text-black transition-all hover:-translate-y-0.5" style={{ background: FLAME, fontFamily: "var(--font-inter)", boxShadow: "0 10px 40px rgba(255,106,26,0.35)" }}>
+          <button onClick={() => setPhase("running")} className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-bold text-black transition-all hover:-translate-y-0.5" style={{ background: FLAME, fontFamily: "var(--font-inter)", boxShadow: "0 10px 40px color-mix(in srgb, var(--flame) 35%, transparent)" }}>
             <Play size={16} /> Resume
           </button>
         )}
         {phase !== "setup" && (
-          <button onClick={reset} className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl font-semibold transition-all" style={{ color: "#8E8E9E", fontFamily: "var(--font-inter)" }}>
+          <button onClick={reset} className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl font-semibold transition-all" style={{ color: "var(--mute)", fontFamily: "var(--font-inter)" }}>
             <RotateCcw size={16} /> Reset
           </button>
         )}
       </div>
 
-      <p className="mt-8 text-sm text-center max-w-xs" style={{ color: "#9A9AA8", fontFamily: "var(--font-inter)" }}>
+      <p className="mt-8 text-sm text-center max-w-xs" style={{ color: "var(--mute)", fontFamily: "var(--font-inter)" }}>
         Prepare everything you need in front of you, then start. When the timer ends, the celebration begins.
       </p>
     </div>
@@ -111,7 +111,7 @@ function RewardScreen({ goalLabel, minutes, onAgain }: { goalLabel: string; minu
   }, [goalLabel, minutes]);
 
   const confetti = Array.from({ length: 24 });
-  const colors = ["#FF6A1A", "#FFB347", "#FF8A1F", "#FFD98C"];
+  const colors = ["var(--flame)", "var(--gold-2)", "var(--two)", "var(--glow)"];
 
   return (
     <div className="relative flex flex-col items-center text-center">
@@ -121,22 +121,22 @@ function RewardScreen({ goalLabel, minutes, onAgain }: { goalLabel: string; minu
         ))}
       </div>
 
-      <div className="reward-pop mb-6 w-24 h-24 rounded-full flex items-center justify-center" style={{ background: FLAME, boxShadow: "0 12px 50px rgba(255,106,26,0.5)" }}>
-        <Check size={48} color="#0C0C11" strokeWidth={3} />
+      <div className="reward-pop mb-6 w-24 h-24 rounded-full flex items-center justify-center" style={{ background: FLAME, boxShadow: "0 12px 50px color-mix(in srgb, var(--flame) 50%, transparent)" }}>
+        <Check size={48} color="var(--night)" strokeWidth={3} />
       </div>
       <h2 className="font-black text-white mb-2" style={{ fontFamily: "var(--font-outfit)", fontSize: 34, letterSpacing: "-0.03em" }}>You showed up.</h2>
       <p className="text-lg mb-1" style={{ color: "#C4C4CC", fontFamily: "var(--font-inter)" }}>
-        {minutes} focused minutes on <strong style={{ color: "#FF8A1F" }}>{goalLabel}</strong>.
+        {minutes} focused minutes on <strong style={{ color: "var(--two)" }}>{goalLabel}</strong>.
       </p>
-      <p className="text-base mb-8 max-w-sm" style={{ color: "#9A9AA8", fontFamily: "var(--font-inter)" }}>
+      <p className="text-base mb-8 max-w-sm" style={{ color: "var(--mute)", fontFamily: "var(--font-inter)" }}>
         Another vote for who you&apos;re becoming. Now share it so your people can cheer you on.
       </p>
 
       <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-black transition-all hover:-translate-y-0.5 mb-6"
-        style={{ background: FLAME, fontFamily: "var(--font-inter)", fontSize: 16, boxShadow: "0 10px 40px rgba(255,106,26,0.4)" }}>
+        style={{ background: FLAME, fontFamily: "var(--font-inter)", fontSize: 16, boxShadow: "0 10px 40px color-mix(in srgb, var(--flame) 40%, transparent)" }}>
         <MessageCircle size={18} /> Share it with the group
       </a>
-      <button onClick={onAgain} className="inline-flex items-center gap-2 text-sm" style={{ color: "#8E8E9E", fontFamily: "var(--font-inter)" }}>
+      <button onClick={onAgain} className="inline-flex items-center gap-2 text-sm" style={{ color: "var(--mute)", fontFamily: "var(--font-inter)" }}>
         <RotateCcw size={14} /> Another session
       </button>
     </div>

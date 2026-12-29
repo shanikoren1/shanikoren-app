@@ -1,37 +1,37 @@
-import { ArrowRight, Linkedin, MessageCircle } from "lucide-react";
-import { SITE, WHATSAPP_URL, PORTRAIT, STAGE_PHOTO } from "../../lib/config";
+import { Fragment } from "react";
+import { ArrowRight, Linkedin, Mail, MessageCircle, Phone } from "lucide-react";
+import { SITE, WHATSAPP_URL, PORTRAIT, STAGE_PHOTO, PHONE, EMAIL, HASTANDART_URL } from "../../lib/config";
 import { PATHS } from "../../lib/paths";
 import Motion from "../motion/Motion";
 import { ConnectDemo, HabitsDemo, DecideDemo, RoomDemo } from "./Demos";
+import ContactForm from "./ContactForm";
 import "./hub.css";
 
 const SCENES = [
   {
     ...PATHS[0],
     title: "Turn the room into a real conversation.",
-    body: "Add the names of everyone who is here and pass one phone around. Each turn asks someone a warm question, and the questions open up as you go.",
+    body: "Pass one phone around. Each turn asks someone a warm question, and the questions open up as you go.",
     needs: "Two people or more. No sign up.",
     Demo: ConnectDemo,
   },
   {
     ...PATHS[1],
     title: "Become someone who shows up.",
-    body: "Choose two habits, give each one a time and a place, and keep them for three weeks with people who cheer you on. Built on the book Atomic Habits.",
+    body: "Choose two habits and keep them for three weeks, with people who cheer you on.",
     needs: "Free. Takes two minutes to set up.",
     Demo: HabitsDemo,
   },
   {
     ...PATHS[2],
     title: "Find the choice you can stand behind.",
-    body: "Write down your real options and the three things you will not compromise on. Score them honestly, and see which one stays a yes on all three.",
+    body: "Name your options and the three things you will not compromise on. See which one holds.",
     needs: "Four short steps, on your own.",
     Demo: DecideDemo,
   },
 ];
 
 const LINKEDIN = "https://www.linkedin.com/in/shani-koren-hastandart";
-// Shani's AI agency: implementation and AI workshops for companies
-const HASTANDART_URL = "https://hastandart.com";
 
 const ROLES = [
   ["AI Optimization", "Taboola"],
@@ -52,6 +52,25 @@ function Ridge() {
   );
 }
 
+/** The edge between AI and Shani: two hills and a light bridge that draws itself with the scroll. */
+function Bridge() {
+  return (
+    <svg className="bridge" data-progress viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <g className="cables" fill="none" strokeLinecap="round">
+        <path className="draw" pathLength={1} d="M340 160Q450 130 520 44Q720 220 920 44Q990 130 1100 160" />
+        <path className="posts" d="M520 240V44M920 240V44" />
+        {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => {
+          const t = n / 10, x = 520 + 400 * t, u = (x - 440) / 560;
+          return <path key={n} className="hanger" style={css({ "--at": String(t) })} d={`M${x} ${(44 + 352 * t * (1 - t)).toFixed(1)}V${(168 - 40 * u * (1 - u)).toFixed(1)}`} />;
+        })}
+        <path className="draw deck" pathLength={1} d="M436 169Q720 148 1004 169" />
+      </g>
+      <path className="hills" d="M-2000 340V130L-420 84 -210 142 0 104 150 150 290 122 440 166 500 252 610 290 720 300 830 290 940 252 1000 166 1140 126 1290 152 1440 98 1640 144 1850 90 3440 134V340Z" />
+      <circle className="spark" r="9" />
+    </svg>
+  );
+}
+
 export default function Hub() {
   return (
     <main className="hub">
@@ -61,10 +80,11 @@ export default function Hub() {
       <header className="top">
         <a href="/" className="brand" aria-label="Become home"><img src="/logo-mark.webp" alt="" width={34} height={34} /><span>Become</span></a>
         <nav aria-label="On this page">
-          <a href="#paths">The three paths</a>
           <a href="#ai">AI for teams</a>
-          <a href="#shani">Meet Shani</a>
+          <a href="#shani" className="key">Meet Shani</a>
+          <a href="#projects">My projects</a>
           {WHATSAPP_URL && <a href="#community">Community</a>}
+          <a href="#talk" className="key">Let&apos;s talk</a>
         </nav>
       </header>
 
@@ -86,7 +106,7 @@ export default function Hub() {
               <a key={p.id} href={p.href} className="door" data-door data-magnetic style={css({ "--c": p.color })}>
                 <strong>{p.label}</strong>
                 <span className="what">{p.what}</span>
-                <span className="go">{p.action} <ArrowRight size={19} aria-hidden="true" /></span>
+                <span className="go"><span>{p.action}</span> <ArrowRight size={19} aria-hidden="true" /></span>
               </a>
             ))}
           </div>
@@ -97,22 +117,60 @@ export default function Hub() {
       <div className="ascent">
         {/* An anchor on a pinned panel would jump to wherever it is pinned, so it gets its own marker. */}
         <span id="ai" className="marker" />
-        <section className="scene predawn" data-scene style={css({ "--c": "#232A52" })} aria-labelledby="ai-title">
+        <section className="scene predawn" data-scene data-tone="dark" style={css({ "--c": "var(--deep)" })} aria-labelledby="ai-title">
           <Ridge />
           <div className="scene-in">
             <div className="say">
               <p className="topic">AI for teams and organizations</p>
               <h2 id="ai-title">Let AI carry the busywork.</h2>
-              <p>I&apos;m building an AI agency. I sit with your team, find the tasks that come back every single day, and put AI to work on them.</p>
-              <p>Once you know what to hand over, you get time back for the things that matter. For me, they are these three stones.</p>
+              <p>I&apos;m building an AI agency. I sit with your team, find the tasks that come back every day, and put AI to work on them.</p>
               <a href={HASTANDART_URL} className="big-go" data-magnetic>See how it works at Hastandart <ArrowRight size={22} aria-hidden="true" /></a>
             </div>
             <RoomDemo />
           </div>
         </section>
+        <div className="run" style={css({ "--run": "190svh" })} />
+
+        {/* THE BRIDGE: it draws itself while the page moves from AI to Shani, and leads to the agency */}
+        <section id="shani" className="talk shani" data-scene data-tone="light" style={css({ "--c": "var(--cream)" })} aria-labelledby="shani-title">
+          <Bridge />
+          <div className="talk-in">
+            {PORTRAIT && <img className="portrait" src={PORTRAIT} alt="Shani Koren" data-reveal />}
+            <div className="talk-say">
+              <h2 id="shani-title" data-reveal>I build the bridge between people and AI.</h2>
+              <p data-reveal>I&apos;m Shani Koren. At Hastandart, my AI agency, I find the work that repeats every week, hand it to AI, and stay with your team until it feels easy. You get your time back.</p>
+              <div className="calls">
+                <a href={HASTANDART_URL} className="big-go agency" data-magnetic>Visit my AI agency <ArrowRight size={24} aria-hidden="true" /></a>
+                <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="big-go linkedin" data-magnetic><Linkedin size={22} aria-hidden="true" /> See my LinkedIn</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="talk work" data-scene data-tone="dark" style={css({ "--c": "var(--ink)" })} aria-labelledby="projects-title">
+          <Ridge />
+          <div className="work-in">
+            <figure className="stage-photo" data-progress data-reveal>
+              <img src={STAGE_PHOTO.src} alt={STAGE_PHOTO.alt} loading="lazy" />
+            </figure>
+            <dl className="roles">
+              {ROLES.map(([role, place]) => (
+                <div key={place} data-reveal>
+                  <dt>{role}</dt>
+                  <dd>{place === "Hastandart" ? <a href={HASTANDART_URL}>{place}</a> : place}</dd>
+                </div>
+              ))}
+            </dl>
+            <div id="projects" className="projects">
+              <h2 id="projects-title" data-reveal>My projects</h2>
+              <p data-reveal>Let&apos;s focus on the important stuff.</p>
+            </div>
+          </div>
+        </section>
 
         {SCENES.map(({ id, href, title, label, body, needs, action, color, Demo }) => (
-          <section key={id} className="scene" data-scene style={css({ "--c": color })} aria-labelledby={`${id}-title`}>
+          <Fragment key={id}>
+          <section className="scene" data-scene data-tone="light" style={css({ "--c": color })} aria-labelledby={`${id}-title`}>
             <Ridge />
             <div className="scene-in">
               <div className="say">
@@ -125,60 +183,15 @@ export default function Hub() {
               <Demo />
             </div>
           </section>
+          <div className="run" style={css({ "--run": id === "habits" ? "170svh" : "130svh" })} />
+          </Fragment>
         ))}
 
-        {/* MORNING */}
-        <section id="shani" className="shani" data-scene style={css({ "--c": "#FFF1DC" })}>
-          <Ridge />
-          <div className="shani-in">
-            <div className={PORTRAIT ? "who with-photo" : "who"}>
-              {PORTRAIT && <img src={PORTRAIT} alt="Shani Koren" loading="lazy" data-reveal />}
-              <div>
-                <h2 data-reveal>I study people. I work with AI. I build the bridge between them.</h2>
-                <p data-reveal>I&apos;m Shani Koren. I turn research on how people think and act into simple methods anyone can use.</p>
-                <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="ink-btn" data-magnetic data-reveal>
-                  <Linkedin size={18} aria-hidden="true" /> Connect with me on LinkedIn
-                </a>
-              </div>
-            </div>
-
-            <svg className="bridge" data-progress viewBox="0 0 1200 250" role="img" aria-label="A bridge drawn between people and AI">
-              <path d="M0 250V112L60 96 150 110 230 104 262 250Z" fill="#FF6F91" />
-              <path d="M1200 250V108L1130 92 1050 112 968 104 938 250Z" fill="#FFC24D" />
-              <g fill="none" stroke="#1B1210" strokeLinecap="round">
-                <path className="draw" pathLength={1} strokeWidth="7" d="M222 108 Q600 178 978 108" />
-                <path className="draw" pathLength={1} strokeWidth="4" d="M222 40 Q600 176 978 40" />
-                <path strokeWidth="8" d="M222 108V34M978 108V34" />
-              </g>
-              <g className="hangers" stroke="#1B1210" strokeWidth="3">
-                {[0.12, 0.22, 0.32, 0.42, 0.58, 0.68, 0.78, 0.88].map((t) => {
-                  const x = 222 + 756 * t, k = 2 * t * (1 - t);
-                  return <path key={t} style={css({ "--at": String(t) })} d={`M${x} ${Math.round((40 + 136 * k) * 10) / 10}V${Math.round((108 + 70 * k) * 10) / 10}`} />;
-                })}
-              </g>
-              <text x="112" y="196" textAnchor="middle">People</text>
-              <text x="1082" y="196" textAnchor="middle">AI</text>
-            </svg>
-
-            <figure className="stage-photo" data-progress data-reveal>
-              <img src={STAGE_PHOTO.src} alt={STAGE_PHOTO.alt} loading="lazy" />
-            </figure>
-
-            <dl className="roles">
-              {ROLES.map(([role, place]) => (
-                <div key={place} data-reveal>
-                  <dt>{role}</dt>
-                  <dd>{place === "Hastandart" ? <a href={HASTANDART_URL}>{place}</a> : place}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
       </div>
 
       {/* THE TOP: the same mountain, now in full light */}
       {WHATSAPP_URL && (
-        <section id="community" className="summit" data-progress>
+        <section id="community" className="summit" data-progress data-tone="dark" style={css({ "--c": "var(--summit)" })}>
           <div className="summit-sky" aria-hidden="true" />
           <div className="summit-in" data-reveal>
             <h2>There is a community behind this.</h2>
@@ -189,6 +202,24 @@ export default function Hub() {
           </div>
         </section>
       )}
+
+      {/* THE LAST WORD: how to reach her */}
+      <section id="talk" className="talk" data-tone="dark" style={css({ "--c": "var(--ink)" })} aria-labelledby="talk-title">
+        <Ridge />
+        <div className="talk-in">
+          <div className="talk-say">
+            <h2 id="talk-title" data-reveal>Let&apos;s find a time to talk.</h2>
+            <p data-reveal>Tell me what takes up most of your time, and I&apos;ll get back to you. Hebrew, English or Spanish, whatever is comfortable.</p>
+            <div className="ways">
+              {PHONE && <a href={`https://wa.me/${PHONE.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" className="way" data-magnetic><MessageCircle size={20} aria-hidden="true" /> WhatsApp</a>}
+              {PHONE && <a href={`tel:${PHONE.replace(/[^+\d]/g, "")}`} className="way" data-magnetic><Phone size={20} aria-hidden="true" /> Call</a>}
+              <a href={`mailto:${EMAIL}`} className="way" data-magnetic><Mail size={20} aria-hidden="true" /> Email</a>
+              <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="way" data-magnetic><Linkedin size={20} aria-hidden="true" /> LinkedIn</a>
+            </div>
+          </div>
+          <ContactForm email={EMAIL} />
+        </div>
+      </section>
 
       <footer className="end">
         <nav aria-label="The three paths">

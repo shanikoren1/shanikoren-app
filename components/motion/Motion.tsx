@@ -12,11 +12,14 @@ import { useEffect } from "react";
  *                    --out: 0 to 1 while the next panel climbs over this one
  *                    --h: its height, so a panel taller than the screen scrolls to its
  *                    end before it pins (without it, nothing pins)
+ *   .run             the empty stretch after a scene. While it passes, the scene stays pinned and
+ *                    gets --go: 0 to 1 plus a "run" event, which is what plays its picture
+ *   data-tone        dark or light: the top bar takes the color of the section under it
  *   data-progress    --p: 0 to 1 while the element travels up the screen
  *   data-reveal      fades up once, only if it starts below the fold
  *   data-lantern     --mx / --my: pointer position inside the element. On a touch screen the
  *                    light crosses the sky by itself, then follows the finger
- *   data-magnetic    --dx / --dy: leans a few pixels toward the pointer
+ *   data-magnetic    --dx / --dy: leans a few pixels toward the pointer or the finger
  *   a[data-door]     grows into the next page (cross-document view transition)
  */
 export default function Motion() {
@@ -31,8 +34,8 @@ export default function Motion() {
     document.addEventListener("click", onClick);
 
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let stopMotion = still.matches ? () => {} : start();
-    const onPreference = () => { stopMotion(); stopMotion = still.matches ? () => {} : start(); };
+    let stopMotion = start(still.matches);
+    const onPreference = () => { stopMotion(); stopMotion = start(still.matches); };
     still.addEventListener("change", onPreference);
 
     return () => {
@@ -47,11 +50,18 @@ export default function Motion() {
 
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
-function start() {
+/** With reduced motion (quiet) nothing drifts, fades or follows. The scroll still plays the
+    pictures, in whole steps, because otherwise half of the page would never happen. */
+function start(quiet: boolean) {
   const root = document.documentElement;
   const scenes = [...document.querySelectorAll<HTMLElement>("[data-scene]")];
-  const travellers = [...document.querySelectorAll<HTMLElement>("[data-progress]")];
-  const reveals = [...document.querySelectorAll<HTMLElement>("[data-reveal]")];
+  const travellers = [...document.querySelectorAll<HTMLElement>("[data-progress]")].filter(() => !quiet);
+  const reveals = [...document.querySelectorAll<HTMLElement>("[data-reveal]")].filter(() => !quiet);
+  const runs = scenes.map((s) => (s.nextElementSibling?.classList.contains("run") ? s.nextElementSibling : null));
+  const tones = [...document.querySelectorAll<HTMLElement>("[data-tone]")];
+  const bar = document.querySelector<HTMLElement>(".top");
+  const tint = bar && document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  const firstTint = tint?.content;
   const ember = document.querySelector<HTMLElement>(".ember");
   const abort = new AbortController();
   const opts = { passive: true, signal: abort.signal } as const;
@@ -67,10 +77,30 @@ function start() {
       const r = t.getBoundingClientRect();
       return clamp((vh - r.top) / (vh * 0.55 + r.height * 0.5));
     });
-    root.style.setProperty("--scroll", clamp(window.scrollY / vh).toFixed(4));
+    const gos = runs.map((r) => {
+      if (!r) return 0;
+      const b = r.getBoundingClientRect();
+      return b.height ? clamp((vh - b.top) / b.height) : 0;
+    });
+    const under = tones.filter((t) => t.getBoundingClientRect().top <= 34).pop();
+    if (bar && bar.dataset.on !== (under ? under.style.getPropertyValue("--c") : "")) {
+      const c = under?.style.getPropertyValue("--c") ?? "";
+      bar.dataset.on = c;
+      bar.dataset.over = under?.dataset.tone ?? "photo";
+      bar.style.setProperty("--c", c || "transparent");
+      if (tint) tint.content = under ? getComputedStyle(under).getPropertyValue("--c") : firstTint!;
+    }
+    if (!quiet) root.style.setProperty("--scroll", clamp(window.scrollY / vh).toFixed(4));
+    // The line under the top bar shows that the scroll is playing the pinned picture.
+    const at = scenes.findLastIndex((_, i) => ins[i] > 0.9);
+    bar?.style.setProperty("--go", at >= 0 && runs[at] ? gos[at].toFixed(4) : "0");
     scenes.forEach((s, i) => {
-      s.style.setProperty("--in", ins[i].toFixed(4));
-      s.style.setProperty("--out", (ins[i + 1] ?? 0).toFixed(4));
+      if (!quiet) {
+        s.style.setProperty("--in", ins[i].toFixed(4));
+        s.style.setProperty("--out", (ins[i + 1] ?? 0).toFixed(4));
+      }
+      const go = gos[i].toFixed(4);
+      if (s.style.getPropertyValue("--go") !== go) { s.style.setProperty("--go", go); s.dispatchEvent(new Event("run")); }
     });
     travellers.forEach((t, i) => t.style.setProperty("--p", ps[i].toFixed(4)));
   };
@@ -94,7 +124,7 @@ function start() {
     const next = scenes[i + 1]?.getBoundingClientRect().top ?? Infinity;
     if (r.top > 70 && r.bottom < Math.min(next - 60, window.innerHeight)) return;
     const parent = scenes[i].parentElement!.getBoundingClientRect().top + window.scrollY;
-    const top = parent + scenes.slice(0, i).reduce((sum, s) => sum + s.offsetHeight, 0);
+    const top = parent + [...scenes[i].parentElement!.children].slice(0, [...scenes[i].parentElement!.children].indexOf(scenes[i])).reduce((sum, s) => sum + (s.matches(".marker") ? 0 : (s as HTMLElement).offsetHeight), 0);
     const inside = r.top - scenes[i].getBoundingClientRect().top;
     window.scrollTo({ top: top + Math.max(0, inside - window.innerHeight * 0.55), behavior: "instant" });
   }, opts);
@@ -115,7 +145,8 @@ function start() {
 
   // ---- pointer (mouse and trackpad only) ----
   let pointerFrame = 0;
-  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && ember) {
+  const mouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (mouse && ember && !quiet) {
     let x = 0, y = 0, ex = 0, ey = 0, awake = false;
     let pulled: HTMLElement | null = null;
     let lantern: HTMLElement | null = null;
@@ -157,8 +188,9 @@ function start() {
   // ---- touch: the same light, without a mouse ----
   const sky = document.querySelector<HTMLElement>("[data-lantern]");
   let sunFrame = 0;
-  if (sky && !window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  if (sky && !mouse && !quiet) {
     const began = performance.now();
+    let taken = false;
     const light = (x: number, y: number) => {
       sky.style.setProperty("--mx", `${x.toFixed(1)}px`);
       sky.style.setProperty("--my", `${y.toFixed(1)}px`);
@@ -166,17 +198,47 @@ function start() {
     const rise = (now: number) => {
       const t = clamp((now - began) / 3200), e = 1 - (1 - t) ** 3;
       light(sky.offsetWidth * (0.02 + e * 0.8), window.innerHeight * (0.42 - Math.sin(e * Math.PI) * 0.16));
-      sunFrame = t < 1 ? requestAnimationFrame(rise) : 0;
+      // Once it is up it keeps wandering, slowly, for as long as the sky is on screen.
+      if (t === 1) { const w = (now - began - 3200) / 2600; light(sky.offsetWidth * (0.82 - 0.32 * (1 - Math.cos(w))), window.innerHeight * (0.42 - Math.sin(w * 0.7) * 0.1)); }
+      sunFrame = requestAnimationFrame(rise);
     };
     sunFrame = requestAnimationFrame(rise);
+    const visible = new IntersectionObserver(([en]) => { cancelAnimationFrame(sunFrame); if (en.isIntersecting && !taken) sunFrame = requestAnimationFrame(rise); });
+    visible.observe(sky);
+    abort.signal.addEventListener("abort", () => visible.disconnect());
     const finger = (e: TouchEvent) => {
       const r = sky.getBoundingClientRect();
       if (r.bottom < 0) return;
       cancelAnimationFrame(sunFrame);
+      taken = true;
       light(e.touches[0].clientX - r.left, e.touches[0].clientY - r.top);
     };
     sky.addEventListener("touchstart", finger, opts);
     sky.addEventListener("touchmove", finger, opts);
+  }
+  // The finger gets the same ember the mouse has, and buttons lean toward it.
+  if (ember && !mouse && !quiet) {
+    let leaning: HTMLElement | null = null;
+    const touch = (e: TouchEvent) => {
+      const { clientX: x, clientY: y } = e.touches[0];
+      ember.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      if (e.type === "touchstart") {
+        ember.classList.add("lit", "touch");
+        leaning = (e.target as Element).closest<HTMLElement>("[data-magnetic]");
+      }
+      if (!leaning) return;
+      const r = leaning.getBoundingClientRect();
+      leaning.style.setProperty("--dx", `${(clamp((x - r.left) / r.width) * 14 - 7).toFixed(1)}px`);
+      leaning.style.setProperty("--dy", `${(clamp((y - r.top) / r.height) * 10 - 5).toFixed(1)}px`);
+    };
+    const lift = () => {
+      ember.classList.remove("lit");
+      leaning?.style.removeProperty("--dx"); leaning?.style.removeProperty("--dy"); leaning = null;
+    };
+    document.addEventListener("touchstart", touch, opts);
+    document.addEventListener("touchmove", touch, opts);
+    document.addEventListener("touchend", lift, opts);
+    document.addEventListener("touchcancel", lift, opts);
   }
   // iOS shows :active press states only where a touch listener exists.
   document.addEventListener("touchstart", () => {}, opts);
@@ -188,9 +250,11 @@ function start() {
     heights.disconnect();
     cancelAnimationFrame(scrollFrame);
     cancelAnimationFrame(pointerFrame);
-    ember?.classList.remove("lit", "over");
+    ember?.classList.remove("lit", "over", "touch");
     root.style.removeProperty("--scroll");
-    scenes.forEach((s) => { s.style.removeProperty("--in"); s.style.removeProperty("--out"); s.style.removeProperty("--h"); });
+    scenes.forEach((s) => { s.style.removeProperty("--in"); s.style.removeProperty("--out"); s.style.removeProperty("--h"); s.style.removeProperty("--go"); });
+    if (bar) { bar.style.removeProperty("--c"); bar.style.removeProperty("--go"); delete bar.dataset.on; delete bar.dataset.over; }
+    if (tint) tint.content = firstTint!;
     travellers.forEach((t) => t.style.removeProperty("--p"));
     reveals.forEach((r) => r.classList.remove("waiting"));
   };

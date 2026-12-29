@@ -7,7 +7,7 @@ export const PATHS = [
     short: "Communicate",
     what: "A question game for two or more.",
     action: "Start a conversation",
-    color: "#FF6F91",
+    color: "var(--one)",
   },
   {
     id: "habits",
@@ -16,7 +16,7 @@ export const PATHS = [
     short: "Build habits",
     what: "Pick two habits for three weeks.",
     action: "Start a habit",
-    color: "#FF8A1F",
+    color: "var(--two)",
   },
   {
     id: "decide",
@@ -25,7 +25,7 @@ export const PATHS = [
     short: "Decide",
     what: "Bring a choice, find your clear yes.",
     action: "Make a decision",
-    color: "#FFC24D",
+    color: "var(--three)",
   },
 ] as const;
 

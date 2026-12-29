@@ -1,21 +1,68 @@
 @import "tailwindcss";
 
+/* The whole site is colored from these. To change the palette, change only the first block
+   (and themeColor in app/layout.tsx, which has to be a plain value equal to --night). */
+:root {
+  --one: #FAA85A;    /* how we communicate: the amber of the title */
+  --two: #A9D0DF;    /* how we build habits */
+  --three: #B9CDA0;  /* how we make decisions */
+  --deep: #24493F;   /* AI for teams */
+  --night: #2C0F19;  /* the opening and the dark pages */
+  --ink: #431327;    /* text and buttons on color */
+  --cream: #FFF6EA;
+  --glow: #FFCB92;   /* small lights: stars, footsteps */
+  --sunset: linear-gradient(135deg, #FF6A1A 0%, #FFB347 50%, #FFF4E0 100%); /* the big title, its original colors */
+  --peak-a: #2F5F50; --peak-b: #5A8A72; /* the mountain */
+  --photo: sepia(.18) hue-rotate(-14deg) saturate(1); /* every mountain photo */
+}
+:root {
+  --one-soft: color-mix(in oklab, var(--one) 62%, white);
+  --one-pale: color-mix(in oklab, var(--one) 45%, white);
+  --one-deep: color-mix(in oklab, var(--one) 42%, var(--ink));
+  --gold-2: color-mix(in oklab, var(--two) 72%, white);
+  --flame: var(--two);
+  --camp-ground: color-mix(in oklab, var(--one) 16%, var(--night));
+  --seat: color-mix(in oklab, var(--one) 32%, var(--night));
+  --climb-start: color-mix(in oklab, var(--two) 26%, #10222B);
+  --climb-end: color-mix(in oklab, var(--two) 42%, #0F3444);
+  --yes-area: color-mix(in oklab, var(--three) 38%, var(--night));
+  --wall: color-mix(in oklab, var(--three) 11%, var(--night));
+  --hint: color-mix(in oklab, var(--three) 20%, var(--night));
+  --night-2: color-mix(in oklab, var(--night) 95%, white);
+  --night-3: color-mix(in oklab, var(--night) 90%, white);
+  --night-4: color-mix(in oklab, var(--night) 85%, white);
+  --mute: color-mix(in oklab, var(--cream) 72%, var(--night));
+  --summit: var(--night);
+  --foot: color-mix(in oklab, var(--peak-b) 55%, var(--cream));
+  --card-2: color-mix(in oklab, var(--one) 22%, var(--cream));
+  --card-3: color-mix(in oklab, var(--one) 38%, var(--cream));
+  --slab-1: color-mix(in oklab, var(--deep) 36%, var(--cream));
+  --slab-2: color-mix(in oklab, var(--deep) 25%, var(--cream));
+  --slab-3: color-mix(in oklab, var(--deep) 44%, var(--cream));
+  --jar: color-mix(in oklab, var(--deep) 22%, var(--cream));
+  --hills: color-mix(in oklab, var(--two) 78%, var(--peak-a));
+  --tide: color-mix(in oklab, var(--three) 62%, white);
+  --tide-yes: var(--one-soft);
+  --ink-2: color-mix(in oklab, var(--ink) 84%, var(--cream));
+  --rock: color-mix(in oklab, var(--night) 42%, #C4B0B2);
+}
+
 @theme inline {
   /* Backgrounds — charcoal black */
-  --color-bg:            #0C0C11;
-  --color-bg-2:          #111119;
-  --color-bg-card:       #17171F;
-  --color-bg-card-2:     #1C1C26;
+  --color-bg:            var(--night);
+  --color-bg-2:          var(--night-2);
+  --color-bg-card:       var(--night-3);
+  --color-bg-card-2:     var(--night-4);
 
   /* Sunset accent */
-  --color-flame:         #FF6A1A;
-  --color-amber:         #FFB347;
-  --color-orange:        #FF8A1F;
+  --color-flame:         var(--flame);
+  --color-amber:         var(--gold-2);
+  --color-orange:        var(--two);
 
   /* Text */
   --color-text-white:    #FFFFFF;
-  --color-text-muted:    #9A9AA8;
-  --color-text-subtle:   #8E8E9E;
+  --color-text-muted:    var(--mute);
+  --color-text-subtle:   var(--mute);
 
   /* Borders */
   --color-border:        rgba(255,255,255,0.07);
@@ -29,7 +76,7 @@
 * { box-sizing: border-box; }
 
 html {
-  background-color: #0C0C11; /* what iOS shows when the page bounces */
+  background-color: var(--night); /* what iOS shows when the page bounces */
   -webkit-tap-highlight-color: transparent;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%; /* stop iOS auto-resizing text */
@@ -44,7 +91,7 @@ input, textarea, select {
 input, textarea, select { scroll-margin-top: 84px; }
 
 body {
-  background-color: #0C0C11;
+  background-color: var(--night);
   color: #F4F4F6;
   font-family: var(--font-inter), 'Inter', sans-serif;
   line-height: 1.7;
@@ -59,7 +106,7 @@ h1, h2, h3, h4 {
 
 /* Sunset gradient helpers */
 .text-sunset {
-  background: linear-gradient(135deg, #FF6A1A 0%, #FFB347 100%);
+  background: linear-gradient(135deg, var(--flame) 0%, var(--gold-2) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -115,8 +162,8 @@ h1, h2, h3, h4 {
 
 /* Reusable glow + sheen utilities for primary CTAs */
 @keyframes glow-pulse {
-  0%, 100% { box-shadow: 0 10px 40px rgba(255,106,26,0.45); }
-  50%      { box-shadow: 0 14px 60px rgba(255,106,26,0.75); }
+  0%, 100% { box-shadow: 0 10px 40px color-mix(in srgb, var(--flame) 45%, transparent); }
+  50%      { box-shadow: 0 14px 60px color-mix(in srgb, var(--flame) 75%, transparent); }
 }
 @keyframes sheen {
   0%   { transform: translateX(-120%) skewX(-20deg); }
@@ -164,7 +211,7 @@ h1, h2, h3, h4 {
 /* Accessibility
    Clear, visible keyboard focus everywhere (keyboard + screen-reader users). */
 :focus-visible {
-  outline: 3px solid #FFB347;
+  outline: 3px solid var(--gold-2);
   outline-offset: 2px;
   border-radius: 6px;
 }
@@ -210,11 +257,12 @@ h1, h2, h3, h4 {
 }
 .ember::before {
   content: ""; position: absolute; inset: 0; border-radius: 50%;
-  background: #FFF4E0; box-shadow: 0 0 0 4px rgba(255,138,31,.55), 0 0 26px 8px rgba(255,138,31,.5);
+  background: var(--cream); box-shadow: 0 0 0 4px color-mix(in srgb, var(--two) 55%, transparent), 0 0 26px 8px color-mix(in srgb, var(--two) 50%, transparent);
   scale: .5; transition: scale .3s cubic-bezier(.34, 1.5, .64, 1), opacity .3s;
 }
 .ember.lit { opacity: 1; }
-.ember.over::before { scale: 2.1; background: transparent; box-shadow: 0 0 0 1.5px #FFF4E0, 0 0 22px 4px rgba(255,138,31,.45); }
+.ember.touch::before { scale: 3.4; background: transparent; box-shadow: 0 0 0 1px color-mix(in srgb, var(--cream) 80%, transparent), 0 0 26px 8px color-mix(in srgb, var(--cream) 40%, transparent); }
+.ember.over::before { scale: 2.1; background: transparent; box-shadow: 0 0 0 1.5px var(--cream), 0 0 22px 4px color-mix(in srgb, var(--two) 45%, transparent); }
 
 a, button, label, input { touch-action: manipulation; }
 
@@ -229,7 +277,7 @@ a, button, label, input { touch-action: manipulation; }
 .pathnav nav { display: flex; gap: 4px; }
 .pathnav nav a { padding: 9px 16px; border-radius: 99px; color: #E4E0DC; font-size: 15px; font-weight: 600; line-height: 1.4; transition: background .25s, color .25s; }
 .pathnav nav a:hover { background: color-mix(in srgb, var(--c) 22%, transparent); color: #fff; }
-.pathnav nav a[aria-current] { background: var(--c); color: #0C0C11; }
+.pathnav nav a[aria-current] { background: var(--c); color: var(--night); }
 @media (max-width: 599px) {
   .pathnav .brand span { display: none; }
   .pathnav nav a { padding: 9px 11px; font-size: 14px; }

@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Outfit, Inter, Space_Mono } from "next/font/google";
 import "./globals.css";
-import { SITE } from "../lib/config";
+import { SITE, EMAIL, PHONE, HASTANDART_URL } from "../lib/config";
 
 const outfit = Outfit({
   variable: "--font-outfit",
@@ -31,7 +31,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#0C0C11",
+  themeColor: "#2C0F19",
 };
 
 export const metadata: Metadata = {
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   title: `Shani Koren — ${SITE.name} | Connect · Habits · Decide`,
   description: PLATFORM_DESC,
   metadataBase: new URL(BASE_URL),
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", types: { "text/plain": "/llms.txt" } },
   authors: [{ name: "Shani Koren" }],
   robots: {
     index: true,
@@ -84,7 +84,20 @@ const PERSON_LD = {
   name: "Shani Koren",
   alternateName: "שני קורן",
   url: BASE_URL,
-  email: "mailto:shanikoren11@gmail.com",
+  email: `mailto:${EMAIL}`,
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "sales",
+    email: EMAIL,
+    ...(PHONE && { telephone: PHONE }),
+    availableLanguage: ["Hebrew", "English", "Spanish"],
+  },
+  // AI assistants can ask for a meeting here. Details are in /llms.txt
+  potentialAction: {
+    "@type": "CommunicateAction",
+    name: "Ask Shani for a meeting",
+    target: { "@type": "EntryPoint", urlTemplate: `${BASE_URL}/api/contact`, httpMethod: "POST", contentType: "application/json" },
+  },
   jobTitle: "AI Optimization Specialist",
   description:
     "AI Optimization Specialist at Taboola and Psychology & Business student at Reichman University, working at the intersection of psychology and AI (Human-AI Interaction). Founder of Hastandart; leads Innovation & AI events at Reichman (RUEC) and manages the 1,500+ member builders community.",
@@ -111,7 +124,7 @@ const PERSON_LD = {
     "https://github.com/shanikoren1",
   ],
   // Shani founded Hastandart, an AI implementation agency with AI workshops for teams
-  affiliation: { "@type": "Organization", name: "Hastandart", url: "https://hastandart.com" },
+  affiliation: { "@type": "Organization", name: "Hastandart", url: HASTANDART_URL },
 };
 
 const FAQ_LD = {
@@ -155,6 +168,7 @@ export default function RootLayout({
       className={`${outfit.variable} ${inter.variable} ${spaceMono.variable}`}
     >
       <head>
+        <link rel="service-desc" type="application/json" href="/openapi.json" />
         <link rel="preload" as="image" href="/mountain-hero.webp" type="image/webp" />
         <script
           type="application/ld+json"

@@ -13,8 +13,8 @@ interface Props {
   initialFirstName?: string;
 }
 
-const FLAME = "linear-gradient(135deg, #FF6A1A 0%, #FFB347 100%)";
-const FLAME_BAR = "linear-gradient(90deg, #FF6A1A 0%, #FFB347 100%)";
+const FLAME = "linear-gradient(135deg, var(--flame) 0%, var(--gold-2) 100%)";
+const FLAME_BAR = "linear-gradient(90deg, var(--flame) 0%, var(--gold-2) 100%)";
 
 type Step = "longterm" | "shortterm" | "bridge" | "contact" | "done";
 const PROGRESS_STEPS: Step[] = ["longterm", "shortterm", "bridge", "contact"];
@@ -169,14 +169,14 @@ export default function JoinFlow({ onClose, initialStep, initialFocus, initialFi
   const shortList = longTerm.length ? longTerm : GOAL_OPTIONS.map((g) => g.id);
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto overscroll-contain" style={{ backgroundColor: "#0C0C11", WebkitOverflowScrolling: "touch" }}>
+    <div className="fixed inset-0 z-50 overflow-y-auto overscroll-contain" style={{ backgroundColor: "var(--night)", WebkitOverflowScrolling: "touch" }}>
       <div className="sticky top-0 z-10 px-5 py-4 flex items-center justify-between"
-        style={{ paddingTop: "calc(16px + env(safe-area-inset-top))", backgroundColor: "rgba(12,12,17,0.85)", backdropFilter: "blur(12px)", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
+        style={{ paddingTop: "calc(16px + env(safe-area-inset-top))", backgroundColor: "color-mix(in srgb, var(--night) 85%, transparent)", backdropFilter: "blur(12px)", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
         <div className="flex items-center gap-2.5">
           <img src="/logo.webp" alt="Become" width={30} height={30} className="rounded-lg" />
           <span className="font-extrabold text-white" style={{ fontFamily: "var(--font-outfit)" }}>Become</span>
         </div>
-        <button onClick={onClose} className="w-9 h-9 flex items-center justify-center rounded-full transition-all hover:bg-white/10" style={{ color: "#9A9AA8" }}>
+        <button onClick={onClose} className="w-9 h-9 flex items-center justify-center rounded-full transition-all hover:bg-white/10" style={{ color: "var(--mute)" }}>
           <X size={18} />
         </button>
       </div>
@@ -185,8 +185,8 @@ export default function JoinFlow({ onClose, initialStep, initialFocus, initialFi
         {step !== "done" && (
           <div className="mb-8">
             <div className="flex items-center justify-between mb-2.5">
-              <span className="mono-label" style={{ color: "#FF8A1F" }}>Step {progressStep + 1} of {PROGRESS_STEPS.length}</span>
-              <span className="mono-label" style={{ color: "#8E8E9E" }}>{pct}% done</span>
+              <span className="mono-label" style={{ color: "var(--two)" }}>Step {progressStep + 1} of {PROGRESS_STEPS.length}</span>
+              <span className="mono-label" style={{ color: "var(--mute)" }}>{pct}% done</span>
             </div>
             <div className="h-1.5 rounded-full" style={{ background: "rgba(255,255,255,0.08)" }}>
               <div className="h-full rounded-full" style={{ width: `${pct}%`, background: FLAME_BAR, transition: "width 0.4s ease" }} />
@@ -203,11 +203,11 @@ export default function JoinFlow({ onClose, initialStep, initialFocus, initialFi
               {customGoals.map((c) => <GoalCard key={c.id} g={optionFor(c.id)} active={longTerm.includes(c.id)} onClick={() => toggleLongTerm(c.id)} />)}
               <button onClick={() => setAdding(true)}
                 className="flex flex-col items-start gap-3 p-4 rounded-2xl text-left transition-all"
-                style={{ border: "1.5px dashed rgba(255,138,31,0.5)", background: "transparent", minHeight: 92 }}>
-                <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: "rgba(255,106,26,0.12)" }}>
-                  <Plus size={18} color="#FF8A1F" />
+                style={{ border: "1.5px dashed color-mix(in srgb, var(--two) 50%, transparent)", background: "transparent", minHeight: 92 }}>
+                <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: "color-mix(in srgb, var(--flame) 12%, transparent)" }}>
+                  <Plus size={18} color="var(--two)" />
                 </div>
-                <span className="text-sm font-semibold" style={{ color: "#FF8A1F", fontFamily: "var(--font-inter)" }}>Add something else</span>
+                <span className="text-sm font-semibold" style={{ color: "var(--two)", fontFamily: "var(--font-inter)" }}>Add something else</span>
               </button>
             </div>
             {adding && (
@@ -237,7 +237,7 @@ export default function JoinFlow({ onClose, initialStep, initialFocus, initialFi
                 return <GoalCard key={id} g={g} active={active} dimmed={dimmed} onClick={() => toggleFocus(id)} badge={active} />;
               })}
             </div>
-            <p className="mt-5 text-center font-bold mono-label" style={{ color: focusIds.length === 2 ? "#FF8A1F" : "#8E8E9E" }}>
+            <p className="mt-5 text-center font-bold mono-label" style={{ color: focusIds.length === 2 ? "var(--two)" : "var(--mute)" }}>
               {focusIds.length} of 2 picked
             </p>
             <Nav onBack={() => setStep("longterm")} onNext={onShorttermNext} nextLabel="Set my schedule" onSkip={() => goToBridge(longTerm.slice(0, 2).length >= 2 ? longTerm.slice(0, 2) : GOAL_OPTIONS.slice(0, 2).map(g => g.id))} />
@@ -255,20 +255,20 @@ export default function JoinFlow({ onClose, initialStep, initialFocus, initialFi
                 const fs = FIRST_STEPS[f.goalId];
                 const pref = timePrefs[f.goalId];
                 return (
-                  <div key={f.goalId} className="rounded-2xl overflow-hidden" style={{ border: "1px solid rgba(255,138,31,0.25)" }}>
+                  <div key={f.goalId} className="rounded-2xl overflow-hidden" style={{ border: "1px solid color-mix(in srgb, var(--two) 25%, transparent)" }}>
                     {/* Habit header */}
-                    <div className="flex items-center gap-3 px-5 py-4" style={{ background: "rgba(255,106,26,0.08)", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
+                    <div className="flex items-center gap-3 px-5 py-4" style={{ background: "color-mix(in srgb, var(--flame) 8%, transparent)", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
                       <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: FLAME }}>
-                        <Icon size={18} color="#0C0C11" />
+                        <Icon size={18} color="var(--night)" />
                       </div>
                       <span className="font-bold text-white" style={{ fontFamily: "var(--font-outfit)", fontSize: 18 }}>{g.label}</span>
                     </div>
 
-                    <div className="px-5 py-4" style={{ background: "#15151D" }}>
+                    <div className="px-5 py-4" style={{ background: "var(--night-3)" }}>
                       {/* First step tip */}
                       {fs?.firstStepHe && (
-                        <div className="mb-4 p-3 rounded-xl" style={{ background: "rgba(255,106,26,0.08)", border: "1px solid rgba(255,138,31,0.2)" }}>
-                          <p className="text-sm" style={{ color: "#FFB347", fontFamily: "var(--font-inter)", lineHeight: 1.6, direction: "rtl", textAlign: "right" }}>
+                        <div className="mb-4 p-3 rounded-xl" style={{ background: "color-mix(in srgb, var(--flame) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--two) 20%, transparent)" }}>
+                          <p className="text-sm" style={{ color: "var(--gold-2)", fontFamily: "var(--font-inter)", lineHeight: 1.6, direction: "rtl", textAlign: "right" }}>
                             {fs.firstStepHe}
                           </p>
                         </div>
@@ -277,16 +277,16 @@ export default function JoinFlow({ onClose, initialStep, initialFocus, initialFi
                       {/* Morning / Evening toggle for physical habits */}
                       {fs?.askTimePreference && (
                         <div className="mb-4">
-                          <label className="mono-label block mb-2" style={{ color: "#9A9AA8" }}>מתי מתאים לך?</label>
+                          <label className="mono-label block mb-2" style={{ color: "var(--mute)" }}>מתי מתאים לך?</label>
                           <div className="flex gap-2">
                             <button onClick={() => applyTimePref(f.goalId, "morning")}
                               className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-semibold transition-all"
-                              style={{ background: pref === "morning" ? FLAME : "rgba(255,255,255,0.05)", color: pref === "morning" ? "#0C0C11" : "#9A9AA8", border: pref === "morning" ? "none" : "1px solid rgba(255,255,255,0.1)", fontFamily: "var(--font-inter)" }}>
+                              style={{ background: pref === "morning" ? FLAME : "rgba(255,255,255,0.05)", color: pref === "morning" ? "var(--night)" : "var(--mute)", border: pref === "morning" ? "none" : "1px solid rgba(255,255,255,0.1)", fontFamily: "var(--font-inter)" }}>
                               <Sun size={15} /> בוקר
                             </button>
                             <button onClick={() => applyTimePref(f.goalId, "evening")}
                               className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-semibold transition-all"
-                              style={{ background: pref === "evening" ? FLAME : "rgba(255,255,255,0.05)", color: pref === "evening" ? "#0C0C11" : "#9A9AA8", border: pref === "evening" ? "none" : "1px solid rgba(255,255,255,0.1)", fontFamily: "var(--font-inter)" }}>
+                              style={{ background: pref === "evening" ? FLAME : "rgba(255,255,255,0.05)", color: pref === "evening" ? "var(--night)" : "var(--mute)", border: pref === "evening" ? "none" : "1px solid rgba(255,255,255,0.1)", fontFamily: "var(--font-inter)" }}>
                               <Moon size={15} /> ערב
                             </button>
                           </div>
@@ -295,20 +295,20 @@ export default function JoinFlow({ onClose, initialStep, initialFocus, initialFi
 
                       {/* Reminder badge for non-session habits */}
                       {fs?.isReminder && (
-                        <div className="mb-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold" style={{ background: "rgba(255,138,31,0.12)", color: "#FF8A1F", fontFamily: "var(--font-inter)" }}>
+                        <div className="mb-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold" style={{ background: "color-mix(in srgb, var(--two) 12%, transparent)", color: "var(--two)", fontFamily: "var(--font-inter)" }}>
                           ⏰ תזכורת יומית
                         </div>
                       )}
 
                       {/* Days */}
-                      <label className="mono-label block mb-2" style={{ color: "#9A9AA8" }}>Which days?</label>
+                      <label className="mono-label block mb-2" style={{ color: "var(--mute)" }}>Which days?</label>
                       <div className="flex flex-wrap gap-1.5 mb-4">
                         {WEEKDAYS.map((d) => {
                           const on = f.days.includes(d.id);
                           return (
                             <button key={d.id} onClick={() => toggleDay(idx, d.id)}
                               className="w-11 h-10 rounded-lg text-xs font-bold transition-all"
-                              style={{ border: on ? "1.5px solid #FF8A1F" : "1.5px solid rgba(255,255,255,0.1)", background: on ? FLAME : "transparent", color: on ? "#0C0C11" : "#9A9AA8", fontFamily: "var(--font-inter)" }}>
+                              style={{ border: on ? "1.5px solid var(--two)" : "1.5px solid rgba(255,255,255,0.1)", background: on ? FLAME : "transparent", color: on ? "var(--night)" : "var(--mute)", fontFamily: "var(--font-inter)" }}>
                               {d.label}
                             </button>
                           );
@@ -318,14 +318,14 @@ export default function JoinFlow({ onClose, initialStep, initialFocus, initialFi
                       {/* Time + Duration */}
                       <div className="flex gap-3">
                         <div className="flex-1">
-                          <label className="mono-label block mb-2" style={{ color: "#9A9AA8" }}>Time</label>
+                          <label className="mono-label block mb-2" style={{ color: "var(--mute)" }}>Time</label>
                           <input type="time" value={f.time} onChange={(e) => updateFocus(idx, { time: e.target.value })} style={inputStyle} className="w-full rounded-lg px-3 py-2.5 text-sm outline-none" />
                         </div>
                         {!fs?.isReminder && (
                           <div className="flex-1">
-                            <label className="mono-label block mb-2" style={{ color: "#9A9AA8" }}>How long?</label>
+                            <label className="mono-label block mb-2" style={{ color: "var(--mute)" }}>How long?</label>
                             <select value={f.minutes} onChange={(e) => updateFocus(idx, { minutes: Number(e.target.value) })} style={inputStyle} className="w-full rounded-lg px-3 py-2.5 text-sm outline-none">
-                              {[10, 15, 20, 30, 45, 60, 90].map((m) => <option key={m} value={m} style={{ background: "#15151D" }}>{m} min</option>)}
+                              {[10, 15, 20, 30, 45, 60, 90].map((m) => <option key={m} value={m} style={{ background: "var(--night-3)" }}>{m} min</option>)}
                             </select>
                           </div>
                         )}
@@ -354,7 +354,7 @@ export default function JoinFlow({ onClose, initialStep, initialFocus, initialFi
             {error && <p className="mt-4 text-sm text-center" style={{ color: "#F87171" }}>{error}</p>}
             <button onClick={submit} disabled={loading}
               className="mt-6 w-full py-4 rounded-xl font-bold text-black transition-all hover:-translate-y-0.5 disabled:opacity-60"
-              style={{ background: FLAME, fontFamily: "var(--font-inter)", fontSize: 16, boxShadow: "0 10px 40px rgba(255,106,26,0.35)" }}>
+              style={{ background: FLAME, fontFamily: "var(--font-inter)", fontSize: 16, boxShadow: "0 10px 40px color-mix(in srgb, var(--flame) 35%, transparent)" }}>
               {loading ? "Joining..." : "Join Become →"}
             </button>
             <Nav onBack={() => setStep("bridge")} onNext={submit} nextLabel="" onSkip={() => { saveToHub(firstName || "there", focus); setStep("done"); }} skipLabel="Skip, just show me the links" />
@@ -365,13 +365,13 @@ export default function JoinFlow({ onClose, initialStep, initialFocus, initialFi
         {step === "done" && (
           <div className="float-up pt-4">
             <div className="text-center mb-9">
-              <div className="mx-auto mb-5 w-20 h-20 rounded-full flex items-center justify-center reward-pop" style={{ background: FLAME, boxShadow: "0 12px 50px rgba(255,106,26,0.45)" }}>
-                <Check size={38} color="#0C0C11" strokeWidth={3} />
+              <div className="mx-auto mb-5 w-20 h-20 rounded-full flex items-center justify-center reward-pop" style={{ background: FLAME, boxShadow: "0 12px 50px color-mix(in srgb, var(--flame) 45%, transparent)" }}>
+                <Check size={38} color="var(--night)" strokeWidth={3} />
               </div>
               <h2 className="font-black text-white mb-2" style={{ fontFamily: "var(--font-outfit)", fontSize: 30 }}>
                 {firstName ? `Welcome, ${firstName}!` : "Welcome!"}
               </h2>
-              <p className="text-base leading-relaxed mx-auto" style={{ color: "#9A9AA8", fontFamily: "var(--font-inter)", maxWidth: 360 }}>
+              <p className="text-base leading-relaxed mx-auto" style={{ color: "var(--mute)", fontFamily: "var(--font-inter)", maxWidth: 360 }}>
                 You are in. Two quick things to lock it in.
               </p>
             </div>
@@ -384,7 +384,7 @@ export default function JoinFlow({ onClose, initialStep, initialFocus, initialFi
                   <MessageCircle size={17} /> Open WhatsApp group
                 </a>
               ) : (
-                <p className="text-sm text-center py-3 rounded-xl" style={{ color: "#8E8E9E", background: "#101017", border: "1px dashed rgba(255,255,255,0.12)", fontFamily: "var(--font-inter)" }}>
+                <p className="text-sm text-center py-3 rounded-xl" style={{ color: "var(--mute)", background: "var(--night-2)", border: "1px dashed rgba(255,255,255,0.12)", fontFamily: "var(--font-inter)" }}>
                   WhatsApp link coming soon
                 </p>
               )}
@@ -398,24 +398,24 @@ export default function JoinFlow({ onClose, initialStep, initialFocus, initialFi
                     style={{ background: FLAME, fontFamily: "var(--font-inter)", fontSize: 15 }}>
                     <CalendarPlus size={17} /> Add both to my calendar
                   </button>
-                  <p className="text-xs mt-3 text-center" style={{ color: "#8E8E9E", fontFamily: "var(--font-inter)" }}>
+                  <p className="text-xs mt-3 text-center" style={{ color: "var(--mute)", fontFamily: "var(--font-inter)" }}>
                     Google Calendar:{" "}
                     {focus.map((f, i) => (
                       <span key={f.goalId}>
-                        <a href={googleCalendarUrl(f)} target="_blank" rel="noopener noreferrer" style={{ color: "#FF8A1F", textDecoration: "underline" }}>{goalTitle(f)}</a>
+                        <a href={googleCalendarUrl(f)} target="_blank" rel="noopener noreferrer" style={{ color: "var(--two)", textDecoration: "underline" }}>{goalTitle(f)}</a>
                         {i === 0 && " · "}
                       </span>
                     ))}
                   </p>
                 </>
               ) : (
-                <p className="text-sm py-3 text-center rounded-xl" style={{ color: "#8E8E9E", background: "#101017", border: "1px dashed rgba(255,255,255,0.12)", fontFamily: "var(--font-inter)" }}>
+                <p className="text-sm py-3 text-center rounded-xl" style={{ color: "var(--mute)", background: "var(--night-2)", border: "1px dashed rgba(255,255,255,0.12)", fontFamily: "var(--font-inter)" }}>
                   Set your schedule above to turn on calendar export.
                 </p>
               )}
             </ActionStep>
 
-            <button onClick={onClose} className="mt-8 w-full text-sm font-semibold" style={{ color: "#FF8A1F", fontFamily: "var(--font-inter)" }}>
+            <button onClick={onClose} className="mt-8 w-full text-sm font-semibold" style={{ color: "var(--two)", fontFamily: "var(--font-inter)" }}>
               I&apos;m all set
             </button>
           </div>
@@ -429,15 +429,15 @@ const inputStyle: React.CSSProperties = {
   border: "1.5px solid rgba(255,255,255,0.1)",
   color: "#FFFFFF",
   fontFamily: "var(--font-inter)",
-  backgroundColor: "#15151D",
+  backgroundColor: "var(--night-3)",
   fontSize: 16,
 };
 
 function Question({ title, sub }: { title: string; sub: string }) {
   return (
-    <div className="mb-6 pl-4" style={{ borderLeft: "4px solid #FF8A1F" }}>
+    <div className="mb-6 pl-4" style={{ borderLeft: "4px solid var(--two)" }}>
       <h2 className="font-black text-white mb-2" style={{ fontFamily: "var(--font-outfit)", fontSize: "clamp(24px, 6vw, 36px)", lineHeight: 1.1 }}>{title}</h2>
-      <p className="text-base" style={{ color: "#9A9AA8", fontFamily: "var(--font-inter)" }}>{sub}</p>
+      <p className="text-base" style={{ color: "var(--mute)", fontFamily: "var(--font-inter)" }}>{sub}</p>
     </div>
   );
 }
@@ -446,12 +446,12 @@ function ActionStep({ n, title, sub, children, last }: { n: number; title: strin
   return (
     <div className="flex gap-4" style={{ paddingBottom: last ? 0 : 20 }}>
       <div className="flex flex-col items-center">
-        <div className="w-9 h-9 rounded-full flex items-center justify-center font-black text-black flex-shrink-0" style={{ background: "linear-gradient(135deg, #FF6A1A 0%, #FFB347 100%)", fontFamily: "var(--font-outfit)" }}>{n}</div>
+        <div className="w-9 h-9 rounded-full flex items-center justify-center font-black text-black flex-shrink-0" style={{ background: "linear-gradient(135deg, var(--flame) 0%, var(--gold-2) 100%)", fontFamily: "var(--font-outfit)" }}>{n}</div>
         {!last && <div className="w-px flex-1 mt-1" style={{ background: "rgba(255,255,255,0.1)" }} />}
       </div>
       <div className="flex-1 pb-1">
         <h3 className="font-bold text-white mb-1" style={{ fontFamily: "var(--font-outfit)", fontSize: 18 }}>{title}</h3>
-        <p className="text-sm mb-3.5" style={{ color: "#9A9AA8", fontFamily: "var(--font-inter)" }}>{sub}</p>
+        <p className="text-sm mb-3.5" style={{ color: "var(--mute)", fontFamily: "var(--font-inter)" }}>{sub}</p>
         {children}
       </div>
     </div>
@@ -466,14 +466,14 @@ function GoalCard({ g, active, dimmed, onClick, badge }: {
   return (
     <button onClick={onClick} disabled={dimmed}
       className="relative flex flex-col items-start gap-3 p-4 rounded-2xl text-left transition-all disabled:opacity-30 disabled:cursor-not-allowed"
-      style={{ border: active ? "1.5px solid #FF8A1F" : "1.5px solid rgba(255,255,255,0.08)", background: active ? "rgba(255,106,26,0.1)" : "#15151D", minHeight: 92 }}>
-      <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: active ? "linear-gradient(135deg, #FF6A1A 0%, #FFB347 100%)" : "rgba(255,255,255,0.05)" }}>
-        <Icon size={18} color={active ? "#0C0C11" : "#9A9AA8"} />
+      style={{ border: active ? "1.5px solid var(--two)" : "1.5px solid rgba(255,255,255,0.08)", background: active ? "color-mix(in srgb, var(--flame) 10%, transparent)" : "var(--night-3)", minHeight: 92 }}>
+      <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: active ? "linear-gradient(135deg, var(--flame) 0%, var(--gold-2) 100%)" : "rgba(255,255,255,0.05)" }}>
+        <Icon size={18} color={active ? "var(--night)" : "var(--mute)"} />
       </div>
       <span className="text-sm font-semibold" style={{ color: active ? "#fff" : "#C4C4CC", fontFamily: "var(--font-inter)" }}>{g.label}</span>
       {badge && active && (
-        <span className="absolute top-2.5 right-2.5 w-5 h-5 rounded-full flex items-center justify-center" style={{ background: "linear-gradient(135deg, #FF6A1A 0%, #FFB347 100%)" }}>
-          <Check size={12} color="#0C0C11" strokeWidth={3} />
+        <span className="absolute top-2.5 right-2.5 w-5 h-5 rounded-full flex items-center justify-center" style={{ background: "linear-gradient(135deg, var(--flame) 0%, var(--gold-2) 100%)" }}>
+          <Check size={12} color="var(--night)" strokeWidth={3} />
         </span>
       )}
     </button>
@@ -491,20 +491,20 @@ function Nav({ onBack, onNext, nextLabel, onSkip, skipLabel }: {
     <div className="mt-8">
       <div className="flex items-center gap-3">
         {onBack && (
-          <button onClick={onBack} className="inline-flex items-center gap-1.5 px-4 py-3.5 rounded-xl text-sm font-semibold" style={{ color: "#9A9AA8", fontFamily: "var(--font-inter)" }}>
+          <button onClick={onBack} className="inline-flex items-center gap-1.5 px-4 py-3.5 rounded-xl text-sm font-semibold" style={{ color: "var(--mute)", fontFamily: "var(--font-inter)" }}>
             <ArrowLeft size={15} /> Back
           </button>
         )}
         {nextLabel && (
           <button onClick={onNext}
             className="flex-1 inline-flex items-center justify-center gap-2 py-4 rounded-xl font-bold text-black transition-all hover:-translate-y-0.5"
-            style={{ background: "linear-gradient(135deg, #FF6A1A 0%, #FFB347 100%)", fontFamily: "var(--font-inter)", fontSize: 15, boxShadow: "0 10px 40px rgba(255,106,26,0.3)" }}>
+            style={{ background: "linear-gradient(135deg, var(--flame) 0%, var(--gold-2) 100%)", fontFamily: "var(--font-inter)", fontSize: 15, boxShadow: "0 10px 40px color-mix(in srgb, var(--flame) 30%, transparent)" }}>
             {nextLabel} <ArrowRight size={16} />
           </button>
         )}
       </div>
       {onSkip && (
-        <button onClick={onSkip} className="mt-3 w-full text-sm text-center" style={{ color: "#8E8E9E", fontFamily: "var(--font-inter)" }}>
+        <button onClick={onSkip} className="mt-3 w-full text-sm text-center" style={{ color: "var(--mute)", fontFamily: "var(--font-inter)" }}>
           {skipLabel ?? "Skip this step →"}
         </button>
       )}

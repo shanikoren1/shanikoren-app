@@ -36,8 +36,15 @@ npm run lint
 - `app/layout.tsx` — Outfit + Inter fonts, metadata.
 - `app/page.tsx` — home hub (`components/hub/Hub.tsx` + `hub.css`): a climb from dusk to morning through the three paths, each with a working demo (`Demos.tsx`).
 - `components/motion/Motion.tsx` — all scroll, pointer and door motion, driven by `data-*` attributes. CSS defaults are the finished state.
+- Home scenes: each `.scene` is followed by an empty `.run`. The scene stays pinned while the run scrolls by, and `--go` (0 to 1) plays its picture in `Demos.tsx`. The same on phone and desktop, and it moves continuously with the scroll. Taps, swipes and drags win over it. With reduced motion the pictures still play, in whole steps.
+- Site palette: every color comes from the first `:root` block in `app/globals.css` (three path colors, deep, night, ink, cream, glow, peaks, photo filter). The rest is mixed from those. Never write a palette hex in a component. Also update `themeColor` in `app/layout.tsx` to match `--night`. The owner found both neon and pastel wrong, does not want pink or yellow backgrounds, and wants the title to keep its original orange to cream gradient (`--sunset`).
 - `components/PathNav.tsx`, `lib/paths.ts` — shared header and the single source for the three paths.
 - `lib/config.ts` → `PORTRAIT` — set a photo path to show it in "Meet Shani".
+- Home page order, set by the owner: hero, AI, bridge + agency + LinkedIn, wide stage photo, "My projects", the three paths, community, then "Let's talk" last.
+- `lib/config.ts` → `PHONE`, `EMAIL`, `HASTANDART_URL` — contact details. The WhatsApp and call buttons show only when `PHONE` is set.
+- `app/api/contact/route.ts` — meeting requests from the form and from AI agents → Formspree. Agents find it through `/llms.txt`, `/openapi.json` and the JSON-LD; keep the fields in all of them the same.
+- `components/play/play.css` — styles for the three playable paths: `connect/Connect.tsx` (campfire question game), `habits/ClimbGame.tsx` (three weeks in one minute), `decide/Stones.tsx` (lift each option over the clear-yes line).
+- `lib/connectQuestions.ts` — the question bank. Add questions by adding strings to a layer.
 - `app/checkin/page.tsx` — focus-timer check-in flow.
 - `components/JoinFlow.tsx` — the multi-step survey (identity → long-term → 2-goal cap → schedule → contact → calendar+chat).
 - `components/FocusTimer.tsx` — timer ring + reward screen + confetti.

@@ -34,6 +34,17 @@ export const STAGE_PHOTO = {
   alt: "Shani on stage, speaking about AI to a full lecture hall",
 };
 
+/** Shani's AI agency. The bridge on the home page leads here. */
+export const HASTANDART_URL = "https://hastandart.com";
+
+/**
+ * How to reach Shani, shown under "Let's talk about your team".
+ *   PHONE: write it with the country code, for example "+972 50 000 0000".
+ *   While it is empty the WhatsApp and call buttons do not show.
+ */
+export const PHONE: string = "+972 54 521 2666";
+export const EMAIL = "hastandart11@gmail.com";
+
 /**
  * Atomic Habits on Spotify. Podcast (the show) comes first, audiobook second.
  */
@@ -48,7 +59,7 @@ export const AUDIOBOOK_URL = "https://open.spotify.com/episode/2FNSkBN1muPkO88xt
  *   exact script + deploy steps. Leave "" until deployed — the app still works
  *   (it just relies on the Formspree notification below).
  *
- * FORMSPREE_URL: email notification so Shani gets pinged on every join.
+ * FORMSPREE_URL: email notification so Shani gets pinged on every join and every meeting request.
  *   Reuses the existing Hastandart Formspree endpoint by default.
  */
 export const SHEETS_WEBHOOK_URL = "";
