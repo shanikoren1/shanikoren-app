@@ -7,6 +7,8 @@ import {
   Fingerprint, Layers, Flame, Mic, MessageCircle,
 } from "lucide-react";
 import { SITE, WHATSAPP_URL, AUDIOBOOK_URL, PODCAST_URL } from "../../lib/config";
+import PathNav from "../PathNav";
+import Motion from "../motion/Motion";
 import type { FocusGoal } from "../../lib/goals";
 
 const HUB_KEY = "become_member";
@@ -55,19 +57,12 @@ export default function HabitsLanding() {
   return (
     <main style={{ backgroundColor: "#0C0C11" }}>
       {/* NAV */}
-      <nav className="fixed top-0 inset-x-0 z-40 px-4 py-1.5 flex items-center justify-between"
-        style={{ backgroundColor: "rgba(12,12,17,0.72)", backdropFilter: "blur(12px)", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
-        <img src="/logo.webp" alt="Become" className="h-24 w-auto" />
-        <button onClick={open}
-          className="px-5 py-2 rounded-lg text-sm font-bold text-black transition-all hover:-translate-y-0.5"
-          style={{ background: FLAME, fontFamily: "var(--font-inter)", boxShadow: "0 4px 18px rgba(255,106,26,0.35)" }}>
-          Quick habits survey
-        </button>
-      </nav>
+      <Motion />
+      <div className="absolute top-0 inset-x-0 z-40"><PathNav current="habits" /></div>
 
       {/* HERO */}
       <section className="relative flex min-h-screen flex-col items-center justify-center px-6 text-center overflow-hidden">
-        <div className="absolute inset-0 slow-zoom" style={{ backgroundImage: "url('/mountain-hero.webp')", backgroundSize: "cover", backgroundPosition: "center" }} />
+        <div className="absolute inset-0 slow-zoom" style={{ translate: "0 calc(var(--scroll, 0) * 18%)", backgroundImage: "url('/mountain-hero.webp')", backgroundSize: "cover", backgroundPosition: "center" }} />
         <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(12,12,17,0.55) 0%, rgba(12,12,17,0.35) 45%, rgba(12,12,17,0.95) 100%)" }} />
 
         <div className="relative z-10 max-w-3xl mx-auto">
@@ -100,7 +95,7 @@ export default function HabitsLanding() {
 
       {/* ONE-SENTENCE INTRO */}
       <section className="pt-10 pb-10 px-6" style={{ backgroundColor: "#0C0C11" }}>
-        <div className="max-w-2xl mx-auto text-center">
+        <div data-reveal className="max-w-2xl mx-auto text-center">
           <p className="mono-label mb-4" style={{ color: "#FF8A1F" }}>The idea behind it</p>
           <h2 className="font-black text-white" style={{ fontFamily: "var(--font-outfit)", fontSize: "clamp(26px, 5vw, 44px)", lineHeight: 1.15, letterSpacing: "-0.03em" }}>
             After analyzing the book <span className="text-sunset">Atomic Habits</span>, we build a system that actually works.
@@ -111,7 +106,7 @@ export default function HabitsLanding() {
       {/* THE DAILY LOOP — moved up */}
       <section className="py-16 px-6" style={{ backgroundColor: "#111119" }}>
         <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-12">
+          <div data-reveal className="text-center mb-12">
             <p className="mono-label mb-3" style={{ color: "#FF8A1F" }}>How it works, every day</p>
             <h2 className="font-black text-white" style={{ fontFamily: "var(--font-outfit)", fontSize: "clamp(26px, 5vw, 44px)", letterSpacing: "-0.03em" }}>
               Four steps. Every single day.
@@ -121,7 +116,7 @@ export default function HabitsLanding() {
             {LOOP.map((s, i) => {
               const Icon = s.icon;
               return (
-                <div key={s.title} className="rounded-2xl p-5" style={{ background: "#17171F", border: "1px solid rgba(255,255,255,0.07)" }}>
+                <div data-reveal key={s.title} className="rounded-2xl p-5" style={{ background: "#17171F", border: "1px solid rgba(255,255,255,0.07)" }}>
                   <div className="w-11 h-11 rounded-xl flex items-center justify-center mb-4" style={{ background: "rgba(255,106,26,0.12)", border: "1px solid rgba(255,138,31,0.25)" }}><Icon size={20} color="#FF8A1F" /></div>
                   <span className="mono-label block mb-1.5" style={{ color: "#8E8E9E" }}>Step {i + 1}</span>
                   <h3 className="font-bold text-white mb-1.5" style={{ fontFamily: "var(--font-outfit)", fontSize: 18 }}>{s.title}</h3>
@@ -140,7 +135,7 @@ export default function HabitsLanding() {
             {TRUTHS.map((l) => {
               const Icon = l.icon;
               return (
-                <div key={l.tag} className="rounded-2xl p-6" style={{ background: "#15151D", border: "1px solid rgba(255,255,255,0.07)" }}>
+                <div data-reveal key={l.tag} className="rounded-2xl p-6" style={{ background: "#15151D", border: "1px solid rgba(255,255,255,0.07)" }}>
                   <div className="flex items-center gap-3 mb-3">
                     <div className="w-11 h-11 rounded-xl flex items-center justify-center" style={{ background: FLAME }}><Icon size={20} color="#0C0C11" /></div>
                     <span className="mono-label" style={{ color: "#FF8A1F" }}>{l.tag}</span>
@@ -156,7 +151,7 @@ export default function HabitsLanding() {
 
       {/* WHATSAPP */}
       <section className="py-14 px-6" style={{ backgroundColor: "#0C0C11" }}>
-        <div className="max-w-3xl mx-auto rounded-3xl p-7 sm:p-9 flex flex-col sm:flex-row items-center gap-6"
+        <div data-reveal className="max-w-3xl mx-auto rounded-3xl p-7 sm:p-9 flex flex-col sm:flex-row items-center gap-6"
           style={{ background: "rgba(255,106,26,0.06)", border: "1px solid rgba(255,138,31,0.3)", boxShadow: "0 0 50px rgba(255,106,26,0.08)" }}>
           <div className="w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0" style={{ background: FLAME }}>
             <MessageCircle size={26} color="#0C0C11" />
@@ -182,7 +177,7 @@ export default function HabitsLanding() {
 
       {/* LISTEN — podcast first */}
       <section className="py-16 px-6" style={{ backgroundColor: "#0C0C11" }}>
-        <div className="max-w-2xl mx-auto text-center">
+        <div data-reveal className="max-w-2xl mx-auto text-center">
           <h2 className="font-black text-white mb-3" style={{ fontFamily: "var(--font-outfit)", fontSize: "clamp(24px, 4vw, 36px)", letterSpacing: "-0.03em" }}>
             Listen along with us.
           </h2>
@@ -206,7 +201,7 @@ export default function HabitsLanding() {
 
       {/* JOURNEY — streak card (the version Shani preferred) */}
       <section className="py-20 px-6" style={{ backgroundColor: "#0C0C11" }}>
-        <div className="max-w-3xl mx-auto rounded-3xl overflow-hidden" style={{ border: "1px solid rgba(255,255,255,0.07)" }}>
+        <div data-reveal className="max-w-3xl mx-auto rounded-3xl overflow-hidden" style={{ border: "1px solid rgba(255,255,255,0.07)" }}>
           <div className="relative px-7 pt-8 pb-7" style={{ backgroundImage: "linear-gradient(180deg, rgba(12,12,17,0.5), #15151D), url('/mountain-hero.webp')", backgroundSize: "cover", backgroundPosition: "center" }}>
             <span className="mono-label" style={{ color: "#FFB347" }}>Your journey</span>
             <h2 className="font-black text-white mt-2" style={{ fontFamily: "var(--font-outfit)", fontSize: "clamp(26px, 5vw, 40px)" }}>Watch yourself climb.</h2>

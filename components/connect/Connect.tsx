@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import { Plus, X, ArrowRight, Check, Users, Heart, RotateCcw, MessageCircle } from "lucide-react";
 import { CONNECT_LAYERS } from "../../lib/connectQuestions";
 import { SITE, WHATSAPP_URL } from "../../lib/config";
+import PathNav from "../PathNav";
 
 type Phase = "setup" | "play" | "done";
 
@@ -87,17 +88,8 @@ export default function Connect() {
 
   return (
     <main className="min-h-screen" style={{ backgroundColor: BG, color: "#fff" }}>
-      {/* soft atmospheric glow */}
-      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0" style={{ background: `radial-gradient(60% 50% at 50% 0%, ${CORAL}14 0%, transparent 70%)` }} />
 
-      {/* header */}
-      <nav className="relative z-10 px-5 py-4 flex items-center justify-between" style={{ borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
-        <a href="/" className="flex items-center gap-2.5">
-          <img src="/logo.webp" alt="Become" width={28} height={28} className="rounded-lg" />
-          <span className="font-extrabold" style={{ fontFamily: "var(--font-outfit)" }}>Become</span>
-        </a>
-        <span className="mono-label" style={{ color: CORAL }}>Connect</span>
-      </nav>
+      <PathNav current="connect" />
 
       <div className="relative z-10 max-w-xl mx-auto px-6 pt-10 pb-24">
         {/* SETUP */}
