@@ -80,11 +80,11 @@ export default function Hub() {
       <header className="top">
         <a href="/" className="brand" aria-label="Become home"><img src="/logo-mark.webp" alt="" width={34} height={34} /><span>Become</span></a>
         <nav aria-label="On this page">
-          <a href="#paths">The three paths</a>
           <a href="#ai">AI for teams</a>
-          <a href="#shani">Meet Shani</a>
-          <a href="#talk">Let&apos;s talk</a>
+          <a href="#shani" className="key">Meet Shani</a>
+          <a href="#projects">My projects</a>
           {WHATSAPP_URL && <a href="#community">Community</a>}
+          <a href="#talk" className="key">Let&apos;s talk</a>
         </nav>
       </header>
 
@@ -139,29 +139,20 @@ export default function Hub() {
             <div className="talk-say">
               <h2 id="shani-title" data-reveal>I build the bridge between people and AI.</h2>
               <p data-reveal>I&apos;m Shani Koren. At Hastandart, my AI agency, I find the work that repeats every week, hand it to AI, and stay with your team until it feels easy. You get your time back.</p>
-              <a href={HASTANDART_URL} className="big-go agency" data-magnetic>Visit my AI agency <ArrowRight size={24} aria-hidden="true" /></a>
-              <p className="or"><a href="#talk">Or talk to me first</a></p>
+              <div className="calls">
+                <a href={HASTANDART_URL} className="big-go agency" data-magnetic>Visit my AI agency <ArrowRight size={24} aria-hidden="true" /></a>
+                <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="big-go linkedin" data-magnetic><Linkedin size={22} aria-hidden="true" /> See my LinkedIn</a>
+              </div>
             </div>
           </div>
         </section>
 
-        <section id="talk" className="talk" data-scene data-tone="dark" style={css({ "--c": "var(--ink)" })} aria-labelledby="talk-title">
+        <section className="talk work" data-scene data-tone="dark" style={css({ "--c": "var(--ink)" })} aria-labelledby="projects-title">
           <Ridge />
-          <div className="talk-in">
+          <div className="work-in">
             <figure className="stage-photo" data-progress data-reveal>
               <img src={STAGE_PHOTO.src} alt={STAGE_PHOTO.alt} loading="lazy" />
             </figure>
-            <div className="talk-say">
-              <h2 id="talk-title" data-reveal>Let&apos;s find a time to talk.</h2>
-              <p data-reveal>Hebrew, English or Spanish, whatever is comfortable.</p>
-              <ContactForm email={EMAIL} />
-              <div className="ways">
-                {PHONE && <a href={`https://wa.me/${PHONE.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" className="way" data-magnetic><MessageCircle size={20} aria-hidden="true" /> WhatsApp</a>}
-                {PHONE && <a href={`tel:${PHONE.replace(/[^+\d]/g, "")}`} className="way" data-magnetic><Phone size={20} aria-hidden="true" /> Call</a>}
-                <a href={`mailto:${EMAIL}`} className="way" data-magnetic><Mail size={20} aria-hidden="true" /> Email</a>
-                <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="way" data-magnetic><Linkedin size={20} aria-hidden="true" /> LinkedIn</a>
-              </div>
-            </div>
             <dl className="roles">
               {ROLES.map(([role, place]) => (
                 <div key={place} data-reveal>
@@ -170,6 +161,10 @@ export default function Hub() {
                 </div>
               ))}
             </dl>
+            <div id="projects" className="projects">
+              <h2 id="projects-title" data-reveal>My projects</h2>
+              <p data-reveal>Let&apos;s focus on the important stuff.</p>
+            </div>
           </div>
         </section>
 
@@ -207,6 +202,24 @@ export default function Hub() {
           </div>
         </section>
       )}
+
+      {/* THE LAST WORD: how to reach her */}
+      <section id="talk" className="talk" data-tone="dark" style={css({ "--c": "var(--ink)" })} aria-labelledby="talk-title">
+        <Ridge />
+        <div className="talk-in">
+          <div className="talk-say">
+            <h2 id="talk-title" data-reveal>Let&apos;s find a time to talk.</h2>
+            <p data-reveal>Tell me what takes up most of your time, and I&apos;ll get back to you. Hebrew, English or Spanish, whatever is comfortable.</p>
+            <div className="ways">
+              {PHONE && <a href={`https://wa.me/${PHONE.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" className="way" data-magnetic><MessageCircle size={20} aria-hidden="true" /> WhatsApp</a>}
+              {PHONE && <a href={`tel:${PHONE.replace(/[^+\d]/g, "")}`} className="way" data-magnetic><Phone size={20} aria-hidden="true" /> Call</a>}
+              <a href={`mailto:${EMAIL}`} className="way" data-magnetic><Mail size={20} aria-hidden="true" /> Email</a>
+              <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="way" data-magnetic><Linkedin size={20} aria-hidden="true" /> LinkedIn</a>
+            </div>
+          </div>
+          <ContactForm email={EMAIL} />
+        </div>
+      </section>
 
       <footer className="end">
         <nav aria-label="The three paths">
