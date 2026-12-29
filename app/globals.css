@@ -1,21 +1,67 @@
 @import "tailwindcss";
 
+/* The whole site is colored from these. To change the palette, change only the first block
+   (and themeColor in app/layout.tsx, which has to be a plain value equal to --night). */
+:root {
+  --one: #E8877F;    /* how we communicate */
+  --two: #EDA05F;    /* how we build habits */
+  --three: #F2C46D;  /* how we make decisions */
+  --deep: #5B3546;   /* AI for teams */
+  --night: #24191E;  /* the opening and the dark pages */
+  --ink: #2B191C;    /* text and buttons on color */
+  --cream: #FFF4E3;
+  --glow: #FBD58C;   /* small lights: stars, footsteps */
+  --peak-a: #6E3944; --peak-b: #8F4F4F;
+  --photo: saturate(.8);
+}
+:root {
+  --one-soft: color-mix(in oklab, var(--one) 62%, white);
+  --one-pale: color-mix(in oklab, var(--one) 45%, white);
+  --one-deep: color-mix(in oklab, var(--one) 42%, var(--ink));
+  --gold-2: color-mix(in oklab, var(--two) 50%, var(--three));
+  --flame: color-mix(in oklab, var(--two) 88%, var(--one));
+  --camp-ground: color-mix(in oklab, var(--one) 16%, var(--night));
+  --seat: color-mix(in oklab, var(--one) 32%, var(--night));
+  --climb-start: color-mix(in oklab, var(--deep) 65%, var(--night));
+  --climb-end: color-mix(in oklab, var(--peak-b) 92%, var(--two));
+  --yes-area: color-mix(in oklab, var(--three) 38%, var(--night));
+  --wall: color-mix(in oklab, var(--deep) 52%, var(--night));
+  --hint: color-mix(in oklab, var(--three) 20%, var(--night));
+  --night-2: color-mix(in oklab, var(--night) 95%, white);
+  --night-3: color-mix(in oklab, var(--night) 90%, white);
+  --night-4: color-mix(in oklab, var(--night) 85%, white);
+  --mute: color-mix(in oklab, var(--cream) 72%, var(--night));
+  --summit: color-mix(in oklab, var(--deep) 50%, var(--night));
+  --foot: color-mix(in oklab, var(--peak-b) 55%, var(--cream));
+  --card-2: color-mix(in oklab, var(--one) 22%, var(--cream));
+  --card-3: color-mix(in oklab, var(--one) 38%, var(--cream));
+  --slab-1: color-mix(in oklab, var(--deep) 36%, var(--cream));
+  --slab-2: color-mix(in oklab, var(--deep) 25%, var(--cream));
+  --slab-3: color-mix(in oklab, var(--deep) 44%, var(--cream));
+  --jar: color-mix(in oklab, var(--deep) 22%, var(--cream));
+  --hills: color-mix(in oklab, var(--two) 78%, var(--peak-a));
+  --tide: color-mix(in oklab, var(--three) 62%, white);
+  --tide-yes: color-mix(in oklab, var(--two) 92%, white);
+  --ink-2: color-mix(in oklab, var(--ink) 84%, var(--cream));
+  --rock: color-mix(in oklab, var(--deep) 50%, #9A9296);
+}
+
 @theme inline {
   /* Backgrounds — charcoal black */
-  --color-bg:            #24191E;
-  --color-bg-2:          #2D1F25;
-  --color-bg-card:       #35252B;
-  --color-bg-card-2:     #3F2D33;
+  --color-bg:            var(--night);
+  --color-bg-2:          var(--night-2);
+  --color-bg-card:       var(--night-3);
+  --color-bg-card-2:     var(--night-4);
 
   /* Sunset accent */
-  --color-flame:         #E5835A;
-  --color-amber:         #F2B56B;
-  --color-orange:        #EDA05F;
+  --color-flame:         var(--flame);
+  --color-amber:         var(--gold-2);
+  --color-orange:        var(--two);
 
   /* Text */
   --color-text-white:    #FFFFFF;
-  --color-text-muted:    #CDBDB8;
-  --color-text-subtle:   #BFAEAB;
+  --color-text-muted:    var(--mute);
+  --color-text-subtle:   var(--mute);
 
   /* Borders */
   --color-border:        rgba(255,255,255,0.07);
@@ -29,7 +75,7 @@
 * { box-sizing: border-box; }
 
 html {
-  background-color: #24191E; /* what iOS shows when the page bounces */
+  background-color: var(--night); /* what iOS shows when the page bounces */
   -webkit-tap-highlight-color: transparent;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%; /* stop iOS auto-resizing text */
@@ -44,7 +90,7 @@ input, textarea, select {
 input, textarea, select { scroll-margin-top: 84px; }
 
 body {
-  background-color: #24191E;
+  background-color: var(--night);
   color: #F4F4F6;
   font-family: var(--font-inter), 'Inter', sans-serif;
   line-height: 1.7;
@@ -59,7 +105,7 @@ h1, h2, h3, h4 {
 
 /* Sunset gradient helpers */
 .text-sunset {
-  background: linear-gradient(135deg, #E5835A 0%, #F2B56B 100%);
+  background: linear-gradient(135deg, var(--flame) 0%, var(--gold-2) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -115,8 +161,8 @@ h1, h2, h3, h4 {
 
 /* Reusable glow + sheen utilities for primary CTAs */
 @keyframes glow-pulse {
-  0%, 100% { box-shadow: 0 10px 40px rgba(229,131,90,0.45); }
-  50%      { box-shadow: 0 14px 60px rgba(229,131,90,0.75); }
+  0%, 100% { box-shadow: 0 10px 40px color-mix(in srgb, var(--flame) 45%, transparent); }
+  50%      { box-shadow: 0 14px 60px color-mix(in srgb, var(--flame) 75%, transparent); }
 }
 @keyframes sheen {
   0%   { transform: translateX(-120%) skewX(-20deg); }
@@ -164,7 +210,7 @@ h1, h2, h3, h4 {
 /* Accessibility
    Clear, visible keyboard focus everywhere (keyboard + screen-reader users). */
 :focus-visible {
-  outline: 3px solid #F2B56B;
+  outline: 3px solid var(--gold-2);
   outline-offset: 2px;
   border-radius: 6px;
 }
@@ -210,11 +256,11 @@ h1, h2, h3, h4 {
 }
 .ember::before {
   content: ""; position: absolute; inset: 0; border-radius: 50%;
-  background: #FFF4E0; box-shadow: 0 0 0 4px rgba(237,160,95,.55), 0 0 26px 8px rgba(237,160,95,.5);
+  background: var(--cream); box-shadow: 0 0 0 4px color-mix(in srgb, var(--two) 55%, transparent), 0 0 26px 8px color-mix(in srgb, var(--two) 50%, transparent);
   scale: .5; transition: scale .3s cubic-bezier(.34, 1.5, .64, 1), opacity .3s;
 }
 .ember.lit { opacity: 1; }
-.ember.over::before { scale: 2.1; background: transparent; box-shadow: 0 0 0 1.5px #FFF4E0, 0 0 22px 4px rgba(237,160,95,.45); }
+.ember.over::before { scale: 2.1; background: transparent; box-shadow: 0 0 0 1.5px var(--cream), 0 0 22px 4px color-mix(in srgb, var(--two) 45%, transparent); }
 
 a, button, label, input { touch-action: manipulation; }
 
@@ -229,7 +275,7 @@ a, button, label, input { touch-action: manipulation; }
 .pathnav nav { display: flex; gap: 4px; }
 .pathnav nav a { padding: 9px 16px; border-radius: 99px; color: #E4E0DC; font-size: 15px; font-weight: 600; line-height: 1.4; transition: background .25s, color .25s; }
 .pathnav nav a:hover { background: color-mix(in srgb, var(--c) 22%, transparent); color: #fff; }
-.pathnav nav a[aria-current] { background: var(--c); color: #24191E; }
+.pathnav nav a[aria-current] { background: var(--c); color: var(--night); }
 @media (max-width: 599px) {
   .pathnav .brand span { display: none; }
   .pathnav nav a { padding: 9px 11px; font-size: 14px; }

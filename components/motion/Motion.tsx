@@ -86,7 +86,7 @@ function start() {
       bar.dataset.on = c;
       bar.dataset.over = under?.dataset.tone ?? "photo";
       bar.style.setProperty("--c", c || "transparent");
-      if (tint) tint.content = c || firstTint!;
+      if (tint) tint.content = under ? getComputedStyle(under).getPropertyValue("--c") : firstTint!;
     }
     root.style.setProperty("--scroll", clamp(window.scrollY / vh).toFixed(4));
     scenes.forEach((s, i) => {

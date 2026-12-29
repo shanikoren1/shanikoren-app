@@ -37,7 +37,7 @@ npm run lint
 - `app/page.tsx` — home hub (`components/hub/Hub.tsx` + `hub.css`): a climb from dusk to morning through the three paths, each with a working demo (`Demos.tsx`).
 - `components/motion/Motion.tsx` — all scroll, pointer and door motion, driven by `data-*` attributes. CSS defaults are the finished state.
 - Home scenes: each `.scene` is followed by an empty `.run`. The scene stays pinned while the run scrolls by, and `--go` (0 to 1) plays its picture in `Demos.tsx`. The same on phone and desktop. A tap or drag always wins over the scroll.
-- Site palette is a warm sunset: coral `#E8877F`, apricot `#EDA05F`, honey `#F2C46D`, cream `#FFF4E3`, plum `#5B3546`, night `#24191E`, ink `#2B191C`. Not pastel and not neon: the owner found both wrong.
+- Site palette: every color comes from the first `:root` block in `app/globals.css` (three path colors, deep, night, ink, cream, glow, peaks, photo filter). The rest is mixed from those. Never write a palette hex in a component. Also update `themeColor` in `app/layout.tsx` to match `--night`. The owner found both neon and pastel wrong.
 - `components/PathNav.tsx`, `lib/paths.ts` — shared header and the single source for the three paths.
 - `lib/config.ts` → `PORTRAIT` — set a photo path to show it in "Meet Shani".
 - `components/play/play.css` — styles for the three playable paths: `connect/Connect.tsx` (campfire question game), `habits/ClimbGame.tsx` (three weeks in one minute), `decide/Stones.tsx` (lift each option over the clear-yes line).

@@ -211,7 +211,7 @@ export default function Connect() {
 
   return (
     <main className="camp" data-phase={phase}>
-      <div className="night-sky" aria-hidden="true" style={{ "--night": phase === "setup" ? 0 : Math.min(answers / FULL_FIRE, 1) } as React.CSSProperties}>
+      <div className="night-sky" aria-hidden="true" style={{ "--lit": phase === "setup" ? 0 : Math.min(answers / FULL_FIRE, 1) } as React.CSSProperties}>
         <svg viewBox="0 0 100 100" preserveAspectRatio="none">
           {phase === "done" && answers > 1 && <polyline points={Array.from({ length: Math.min(answers, 60) }, (_, i) => star(i)).sort((a, b) => a.x - b.x).map((s) => `${s.x},${s.y}`).join(" ")} />}
         </svg>

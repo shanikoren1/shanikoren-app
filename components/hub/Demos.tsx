@@ -92,16 +92,16 @@ export function HabitsDemo() {
       </div>
       <svg viewBox="0 0 400 310" preserveAspectRatio="xMidYMax meet" role="img" aria-label={`Day ${day} of ${DAYS} on the way up the mountain`}>
         <circle className="hill-sun" cx="300" cy="78" r="38" />
-        <path d="M-900 312 L-620 268 -430 288 -250 240 -90 282 40 256 180 300 330 252 470 284 620 236 800 286 1000 250 1300 312V620H-900Z" fill="#D47F4E" />
-        <path d="M0 312 L70 250 L118 262 L196 96 L214 52 L240 92 L262 104 L330 226 L362 214 L400 312Z" fill="#6E3944" />
-        <path d="M214 52 L240 92 L262 104 L330 226 L362 214 L400 312 H250 L226 214 L240 150Z" fill="#8F4F4F" />
-        <path d="M196 96 L214 52 L240 92 L228 108 L216 98 L206 114Z" fill="#FFF4E3" />
-        {STEPS.map(([sx, sy], i) => <circle key={i} className="foot" cx={sx} cy={sy} r={i < day ? 4.6 : 3} fill={i < day ? "#FBD58C" : "#B58A85"} />)}
-        <g className="top-flag" data-up={done}><path d="M214 54 V20" stroke="#FFF4E3" strokeWidth="3" /><path d="M214 20 L238 28.5 L214 37Z" fill="#C9483F" /></g>
+        <path d="M-900 312 L-620 268 -430 288 -250 240 -90 282 40 256 180 300 330 252 470 284 620 236 800 286 1000 250 1300 312V620H-900Z" fill="var(--hills)" />
+        <path d="M0 312 L70 250 L118 262 L196 96 L214 52 L240 92 L262 104 L330 226 L362 214 L400 312Z" fill="var(--peak-a)" />
+        <path d="M214 52 L240 92 L262 104 L330 226 L362 214 L400 312 H250 L226 214 L240 150Z" fill="var(--peak-b)" />
+        <path d="M196 96 L214 52 L240 92 L228 108 L216 98 L206 114Z" fill="var(--cream)" />
+        {STEPS.map(([sx, sy], i) => <circle key={i} className="foot" cx={sx} cy={sy} r={i < day ? 4.6 : 3} fill={i < day ? "var(--glow)" : "var(--foot)"} />)}
+        <g className="top-flag" data-up={done}><path d="M214 54 V20" stroke="var(--cream)" strokeWidth="3" /><path d="M214 20 L238 28.5 L214 37Z" fill="#C9483F" /></g>
         <g className="hiker" style={{ transform: `translate(${x}px, ${y}px)` }}>
-          <path d="M-3 -2 L-6 8 M2 -2 L6 8" stroke="#FFF4E3" strokeWidth="3.6" strokeLinecap="round" />
-          <rect x="-6" y="-17" width="11" height="17" rx="5" fill="#EDA05F" /><rect x="-10.5" y="-15" width="6.5" height="11" rx="3" fill="#E8877F" />
-          <circle cx="1" cy="-22.5" r="5.8" fill="#FFF4E3" />
+          <path d="M-3 -2 L-6 8 M2 -2 L6 8" stroke="var(--cream)" strokeWidth="3.6" strokeLinecap="round" />
+          <rect x="-6" y="-17" width="11" height="17" rx="5" fill="var(--two)" /><rect x="-10.5" y="-15" width="6.5" height="11" rx="3" fill="var(--one)" />
+          <circle cx="1" cy="-22.5" r="5.8" fill="var(--cream)" />
         </g>
       </svg>
     </div>
@@ -146,7 +146,7 @@ const SLABS = [
   "M50 24 Q48 3 78 4 Q200 -3 326 3 Q352 5 351 24 Q350 45 322 44 Q190 48 76 44 Q50 44 50 24Z",
   "M46 22 Q50 2 82 3 Q210 1 318 4 Q354 6 354 26 Q352 46 318 44 Q200 45 80 45 Q46 44 46 22Z",
 ];
-const TONES = ["#D2ABA9", "#E0BFB8", "#C49A9B"];
+const TONES = ["var(--slab-1)", "var(--slab-2)", "var(--slab-3)"];
 const STONES = [
   "M44 88 Q30 60 48 30 Q70 4 140 8 Q250 -4 318 14 Q352 36 344 68 Q336 92 290 94 H92 Q56 96 44 88Z",
   "M74 90 Q52 72 62 40 Q80 8 150 6 Q236 0 296 12 Q330 30 326 62 Q318 92 270 94 H120 Q88 96 74 90Z",

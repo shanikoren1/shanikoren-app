@@ -16,8 +16,8 @@ const clamp = (n: number) => Math.max(0, Math.min(100, Math.round(n)));
 function Stone({ i, yes }: { i: number; yes: boolean }) {
   return (
     <svg viewBox="0 0 68 58" aria-hidden="true">
-      <path d={SHAPES[i % SHAPES.length]} fill={yes ? "#F2C46D" : "#8A6A73"} />
-      <text x="35" y="38" textAnchor="middle" fill={yes ? "#2B191C" : "#fff"}>{LETTER(i)}</text>
+      <path d={SHAPES[i % SHAPES.length]} fill={yes ? "var(--three)" : "var(--rock)"} />
+      <text x="35" y="38" textAnchor="middle" fill={yes ? "var(--ink)" : "#fff"}>{LETTER(i)}</text>
     </svg>
   );
 }

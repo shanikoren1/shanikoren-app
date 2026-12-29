@@ -102,19 +102,19 @@ export default function ClimbGame({ onStart }: { onStart: () => void }) {
       <div className="climb-peak">
         <svg viewBox="0 0 400 310" role="img" aria-label={`Step ${game.height} of ${TOP} on the way up the mountain`}>
           <circle className="sun" cx="318" cy="96" r="30" />
-          <path d="M0 310 L70 250 L118 262 L196 96 L214 52 L240 92 L262 104 L330 226 L362 214 L400 310Z" fill="#57303A" />
-          <path d="M214 52 L240 92 L262 104 L330 226 L362 214 L400 310 H250 L226 214 L240 150Z" fill="#7C4648" />
+          <path d="M0 310 L70 250 L118 262 L196 96 L214 52 L240 92 L262 104 L330 226 L362 214 L400 310Z" fill="var(--peak-a)" />
+          <path d="M214 52 L240 92 L262 104 L330 226 L362 214 L400 310 H250 L226 214 L240 150Z" fill="var(--peak-b)" />
           <path d="M196 96 L214 52 L240 92 L228 108 L216 98 L206 114Z" fill="#FFE9CF" />
-          {STEPS.map(([sx, sy], i) => <circle key={i} cx={sx} cy={sy} r={i <= game.height ? 4.5 : 3} fill={i <= game.height ? "#F2C46D" : "#B58A85"} />)}
+          {STEPS.map(([sx, sy], i) => <circle key={i} cx={sx} cy={sy} r={i <= game.height ? 4.5 : 3} fill={i <= game.height ? "var(--three)" : "var(--foot)"} />)}
           {FLAGS.map((f) => (
-            <g key={f} className="flag" data-up={game.height >= f} transform={`translate(${STEPS[f][0]} ${STEPS[f][1]})`}><path d="M0 0 V-24" stroke="#FFF4E0" strokeWidth="2.5" /><path d="M0 -24 L15 -18.5 L0 -13Z" fill="#E8877F" /></g>
+            <g key={f} className="flag" data-up={game.height >= f} transform={`translate(${STEPS[f][0]} ${STEPS[f][1]})`}><path d="M0 0 V-24" stroke="var(--cream)" strokeWidth="2.5" /><path d="M0 -24 L15 -18.5 L0 -13Z" fill="var(--one)" /></g>
           ))}
-          <g className="flag" data-up={won} transform="translate(214 54)"><path d="M0 0 V-32" stroke="#FFF4E0" strokeWidth="3" /><path d="M0 -32 L22 -24 L0 -16Z" fill="#EDA05F" /></g>
+          <g className="flag" data-up={won} transform="translate(214 54)"><path d="M0 0 V-32" stroke="var(--cream)" strokeWidth="3" /><path d="M0 -32 L22 -24 L0 -16Z" fill="var(--two)" /></g>
           <g className="walker" data-walking={holding} style={{ transform: `translate(${x}px, ${y}px)` }}>
             <g className="body">
-              <path d="M-3 -2 L-6 8 M2 -2 L6 8" stroke="#FFF4E0" strokeWidth="3.6" strokeLinecap="round" />
-              <rect x="-6" y="-17" width="11" height="17" rx="5" fill="#EDA05F" /><rect x="-10.5" y="-15" width="6.5" height="11" rx="3" fill="#E8877F" />
-              <circle cx="1" cy="-22.5" r="5.8" fill="#FFF4E0" />
+              <path d="M-3 -2 L-6 8 M2 -2 L6 8" stroke="var(--cream)" strokeWidth="3.6" strokeLinecap="round" />
+              <rect x="-6" y="-17" width="11" height="17" rx="5" fill="var(--two)" /><rect x="-10.5" y="-15" width="6.5" height="11" rx="3" fill="var(--one)" />
+              <circle cx="1" cy="-22.5" r="5.8" fill="var(--cream)" />
             </g>
           </g>
         </svg>

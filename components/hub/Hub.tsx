@@ -96,7 +96,7 @@ export default function Hub() {
       <div className="ascent">
         {/* An anchor on a pinned panel would jump to wherever it is pinned, so it gets its own marker. */}
         <span id="ai" className="marker" />
-        <section className="scene predawn" data-scene data-tone="dark" style={css({ "--c": "#5B3546" })} aria-labelledby="ai-title">
+        <section className="scene predawn" data-scene data-tone="dark" style={css({ "--c": "var(--deep)" })} aria-labelledby="ai-title">
           <Ridge />
           <div className="scene-in">
             <div className="say">
@@ -130,7 +130,7 @@ export default function Hub() {
         ))}
 
         {/* MORNING */}
-        <section id="shani" className="shani" data-scene data-tone="light" style={css({ "--c": "#FFF4E3" })}>
+        <section id="shani" className="shani" data-scene data-tone="light" style={css({ "--c": "var(--cream)" })}>
           <Ridge />
           <div className="shani-in">
             <div className={PORTRAIT ? "who with-photo" : "who"}>
@@ -145,14 +145,14 @@ export default function Hub() {
             </div>
 
             <svg className="bridge" data-progress viewBox="0 0 1200 250" role="img" aria-label="A bridge drawn between people and AI">
-              <path d="M0 250V112L60 96 150 110 230 104 262 250Z" fill="#E8877F" />
-              <path d="M1200 250V108L1130 92 1050 112 968 104 938 250Z" fill="#F2C46D" />
-              <g fill="none" stroke="#2B191C" strokeLinecap="round">
+              <path d="M0 250V112L60 96 150 110 230 104 262 250Z" fill="var(--one)" />
+              <path d="M1200 250V108L1130 92 1050 112 968 104 938 250Z" fill="var(--three)" />
+              <g fill="none" stroke="var(--ink)" strokeLinecap="round">
                 <path className="draw" pathLength={1} strokeWidth="7" d="M222 108 Q600 178 978 108" />
                 <path className="draw" pathLength={1} strokeWidth="4" d="M222 40 Q600 176 978 40" />
                 <path strokeWidth="8" d="M222 108V34M978 108V34" />
               </g>
-              <g className="hangers" stroke="#2B191C" strokeWidth="3">
+              <g className="hangers" stroke="var(--ink)" strokeWidth="3">
                 {[0.12, 0.22, 0.32, 0.42, 0.58, 0.68, 0.78, 0.88].map((t) => {
                   const x = 222 + 756 * t, k = 2 * t * (1 - t);
                   return <path key={t} style={css({ "--at": String(t) })} d={`M${x} ${Math.round((40 + 136 * k) * 10) / 10}V${Math.round((108 + 70 * k) * 10) / 10}`} />;
@@ -175,7 +175,7 @@ export default function Hub() {
 
       {/* THE TOP: the same mountain, now in full light */}
       {WHATSAPP_URL && (
-        <section id="community" className="summit" data-progress data-tone="dark" style={css({ "--c": "#452A30" })}>
+        <section id="community" className="summit" data-progress data-tone="dark" style={css({ "--c": "var(--summit)" })}>
           <div className="summit-sky" aria-hidden="true" />
           <div className="summit-in" data-reveal>
             <h2>There is a community behind this.</h2>
