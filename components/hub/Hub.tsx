@@ -1,9 +1,9 @@
 import { Fragment } from "react";
-import { ArrowRight, Linkedin, MessageCircle } from "lucide-react";
-import { SITE, WHATSAPP_URL, PORTRAIT, STAGE_PHOTO } from "../../lib/config";
+import { ArrowRight, ArrowUpRight, Linkedin, Mail, MessageCircle, Phone } from "lucide-react";
+import { SITE, WHATSAPP_URL, PORTRAIT, STAGE_PHOTO, PHONE, EMAIL } from "../../lib/config";
 import { PATHS } from "../../lib/paths";
 import Motion from "../motion/Motion";
-import { ConnectDemo, HabitsDemo, DecideDemo, RoomDemo } from "./Demos";
+import { BridgeDemo, ConnectDemo, HabitsDemo, DecideDemo, RoomDemo } from "./Demos";
 import "./hub.css";
 
 const SCENES = [
@@ -65,6 +65,7 @@ export default function Hub() {
           <a href="#paths">The three paths</a>
           <a href="#ai">AI for teams</a>
           <a href="#shani">Meet Shani</a>
+          <a href="#talk">Let&apos;s talk</a>
           {WHATSAPP_URL && <a href="#community">Community</a>}
         </nav>
       </header>
@@ -112,6 +113,50 @@ export default function Hub() {
         </section>
         <div className="run" style={css({ "--run": "190svh" })} />
 
+        {/* WHO IS TALKING: Shani crosses from people to AI, before she explains the three paths */}
+        <span id="shani" className="stop" />
+        <section className="scene meet" data-scene data-tone="light" style={css({ "--c": "var(--cream)" })} aria-labelledby="shani-title">
+          <Ridge />
+          <div className="scene-in">
+            <div className={PORTRAIT ? "me with-photo" : "me"}>
+              {PORTRAIT && <img src={PORTRAIT} alt="Shani Koren" />}
+              <h2 id="shani-title" className="lit"><span>I study people. </span><span>I work with AI. </span><span>I build the bridge between them.</span></h2>
+              <p>I&apos;m Shani Koren. I turn research on how people think and act into simple methods anyone can use.</p>
+            </div>
+            <BridgeDemo />
+          </div>
+        </section>
+        <div className="run" style={css({ "--run": "170svh" })} />
+
+        <section id="talk" className="talk" data-scene data-tone="dark" style={css({ "--c": "var(--ink)" })} aria-labelledby="talk-title">
+          <Ridge />
+          <div className="talk-in">
+            <figure className="stage-photo" data-progress data-reveal>
+              <img src={STAGE_PHOTO.src} alt={STAGE_PHOTO.alt} loading="lazy" />
+            </figure>
+            <div className="talk-say">
+              <h2 id="talk-title" data-reveal>Let&apos;s talk about your team.</h2>
+              <p data-reveal>Tell me what takes up most of your day. We&apos;ll find a time to meet, and see what AI can take off your hands.</p>
+              <div className="ways">
+                {PHONE && <a href={`https://wa.me/${PHONE.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" className="way first" data-magnetic data-reveal><MessageCircle size={24} aria-hidden="true" /><span><b>WhatsApp me</b>{PHONE}</span></a>}
+                {PHONE && <a href={`tel:${PHONE.replace(/[^+\d]/g, "")}`} className="way" data-magnetic data-reveal><Phone size={24} aria-hidden="true" /><span><b>Call me</b>{PHONE}</span></a>}
+                <a href={`mailto:${EMAIL}?subject=${encodeURIComponent("Let's find a time to talk")}`} className={PHONE ? "way" : "way first"} data-magnetic data-reveal><Mail size={24} aria-hidden="true" /><span><b>Set a time with me</b>Write me an email</span></a>
+                <a href={HASTANDART_URL} className="way" data-magnetic data-reveal><ArrowUpRight size={24} aria-hidden="true" /><span><b>See my AI work</b>hastandart.com</span></a>
+                <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="way" data-magnetic data-reveal><Linkedin size={24} aria-hidden="true" /><span><b>Connect with me</b>LinkedIn</span></a>
+              </div>
+              <p className="langs" data-reveal>We can talk in Hebrew, English or Spanish.</p>
+            </div>
+            <dl className="roles">
+              {ROLES.map(([role, place]) => (
+                <div key={place} data-reveal>
+                  <dt>{role}</dt>
+                  <dd>{place === "Hastandart" ? <a href={HASTANDART_URL}>{place}</a> : place}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
         {SCENES.map(({ id, href, title, label, body, needs, action, color, Demo }) => (
           <Fragment key={id}>
           <section className="scene" data-scene data-tone="light" style={css({ "--c": color })} aria-labelledby={`${id}-title`}>
@@ -131,53 +176,6 @@ export default function Hub() {
           </Fragment>
         ))}
 
-        {/* MORNING */}
-        <section id="shani" className="shani" data-scene data-tone="light" style={css({ "--c": "var(--cream)" })}>
-          <Ridge />
-          <div className="shani-in">
-            <div className={PORTRAIT ? "who with-photo" : "who"}>
-              {PORTRAIT && <img src={PORTRAIT} alt="Shani Koren" loading="lazy" data-progress />}
-              <div>
-                <h2 className="lit" data-progress><span>I study people. </span><span>I work with AI. </span><span>I build the bridge between them.</span></h2>
-                <p data-reveal>I&apos;m Shani Koren. I turn research on how people think and act into simple methods anyone can use.</p>
-                <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="ink-btn" data-magnetic data-reveal>
-                  <Linkedin size={18} aria-hidden="true" /> Connect with me on LinkedIn
-                </a>
-              </div>
-            </div>
-
-            <svg className="bridge" data-progress viewBox="0 0 1200 250" role="img" aria-label="A bridge drawn between people and AI">
-              <path d="M0 250V112L60 96 150 110 230 104 262 250Z" fill="var(--one)" />
-              <path d="M1200 250V108L1130 92 1050 112 968 104 938 250Z" fill="var(--three)" />
-              <g fill="none" stroke="var(--ink)" strokeLinecap="round">
-                <path className="draw" pathLength={1} strokeWidth="7" d="M222 108 Q600 178 978 108" />
-                <path className="draw" pathLength={1} strokeWidth="4" d="M222 40 Q600 176 978 40" />
-                <path strokeWidth="8" d="M222 108V34M978 108V34" />
-              </g>
-              <g className="hangers" stroke="var(--ink)" strokeWidth="3">
-                {[0.12, 0.22, 0.32, 0.42, 0.58, 0.68, 0.78, 0.88].map((t) => {
-                  const x = 222 + 756 * t, k = 2 * t * (1 - t);
-                  return <path key={t} style={css({ "--at": String(t) })} d={`M${x} ${Math.round((40 + 136 * k) * 10) / 10}V${Math.round((108 + 70 * k) * 10) / 10}`} />;
-                })}
-              </g>
-              <text x="112" y="196" textAnchor="middle">People</text>
-              <text x="1082" y="196" textAnchor="middle">AI</text>
-            </svg>
-
-            <figure className="stage-photo" data-progress data-reveal>
-              <img src={STAGE_PHOTO.src} alt={STAGE_PHOTO.alt} loading="lazy" />
-            </figure>
-
-            <dl className="roles">
-              {ROLES.map(([role, place]) => (
-                <div key={place} data-reveal>
-                  <dt>{role}</dt>
-                  <dd>{place === "Hastandart" ? <a href={HASTANDART_URL}>{place}</a> : place}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
       </div>
 
       {/* THE TOP: the same mountain, now in full light */}

@@ -35,6 +35,14 @@ export const STAGE_PHOTO = {
 };
 
 /**
+ * How to reach Shani, shown under "Let's talk about your team".
+ *   PHONE: write it with the country code, for example "+972 50 000 0000".
+ *   While it is empty the WhatsApp and call buttons do not show.
+ */
+export const PHONE: string = "";
+export const EMAIL = "shanikoren11@gmail.com";
+
+/**
  * Atomic Habits on Spotify. Podcast (the show) comes first, audiobook second.
  */
 export const PODCAST_URL = "https://open.spotify.com/show/1IoRb7aM7p7tKObpxpf6TO";
