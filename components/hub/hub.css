@@ -136,6 +136,8 @@
 .who p { font-size: clamp(17px, 1.5vw, 20px); line-height: 1.6; max-width: 34em; margin-bottom: 26px; }
 .ink-btn, .light-btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 26px; border-radius: 99px; font-weight: 600; font-size: 17px; line-height: 1.3; translate: var(--dx, 0) var(--dy, 0); transition: translate .35s cubic-bezier(.22, 1, .36, 1), scale .15s, opacity .7s, transform .7s; }
 .ink-btn { background: var(--ink); color: #fff; }
+.roles dd a { color: inherit; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.roles dd a:hover { text-decoration-thickness: 3px; }
 .bridge { --p: 1; width: 100%; height: auto; margin-block: clamp(28px, 4vw, 52px); overflow: visible; }
 .bridge .draw { stroke-dasharray: 1.001; stroke-dashoffset: calc((1 - var(--p)) * 1px); }
 .bridge .hangers path { opacity: clamp(0, (var(--p) - var(--at)) * 9, 1); }
